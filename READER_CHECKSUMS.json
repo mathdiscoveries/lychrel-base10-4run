@@ -30,9 +30,9 @@
       "path": "LychrelBase10NoGo/receipt.json",
       "source_sha256": "92a3b4bfc00ad563ea919515e095845780a0115a23049b1435ae6b2f1b3fb443",
       "source_lines": 6149,
-      "reader_sha256": "21085cfd04e0f8bdb149dbc6ab098835484ea18475c40bfc794098532439e39d",
-      "reader_lines": 6141,
-      "summary": "8 internal workflow fields removed"
+      "reader_sha256": "77587758453172785fe6d7cb14a1c82651a12e931f4d69f370f1e075c0e9af3c",
+      "reader_lines": 6140,
+      "summary": "9 internal workflow fields removed"
     },
     {
       "path": "README.md",
