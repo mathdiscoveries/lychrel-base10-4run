@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: software
+message: "Planned release citation metadata for this Lean 4 formalization package. The repository-code and url fields record planned publication destinations; neither the standalone GitHub repository nor the companion site page has been published yet (github_repo: null, published_on_site: false, palomar_status: not_submitted)."
+title: "Base-10 Lychrel Multi-Run Carry-Transducer No-Go (Theorems 1-4)"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v1.0.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/lychrel-base10-4run"
+url: "https://mathdiscoveries.org/results/lychrel-base10-4run"

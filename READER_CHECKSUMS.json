@@ -1,0 +1,54 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "387505536207cc3bccc392ce959493ac384cfe1c5c726d203541e94c938d9043",
+      "source_lines": 1007,
+      "reader_sha256": "88e6109b008a28ba21caf414d6a0be8b6a007ce095e5d015e823ec6a9fb6891c",
+      "reader_lines": 789,
+      "summary": "blank lines and doc comments compacted"
+    },
+    {
+      "path": "LychrelBase10NoGo/fidelity-packet.json",
+      "source_sha256": "8dd522cfbe7fb021ec8a0f37936b00ae932e015284d980fbb8f974bb01976a7a",
+      "source_lines": 1707,
+      "reader_sha256": "9538c86385f77ee19df2ba11d809328ccc12e4e62afcb2d2b261def5bf95839b",
+      "reader_lines": 1707,
+      "summary": "1 internal workflow field removed"
+    },
+    {
+      "path": "LychrelBase10NoGo/fidelity.json",
+      "source_sha256": "861ad0bb38e4c982640094e01a0718066846a092f3d3f23595ffe15a7e4bdcd1",
+      "source_lines": 596,
+      "reader_sha256": "f85d1715dcb454791b2d8d3c6da31ff07f53051796e7c7b1ed24d6d85322cb47",
+      "reader_lines": 550,
+      "summary": "10 internal workflow fields removed"
+    },
+    {
+      "path": "LychrelBase10NoGo/receipt.json",
+      "source_sha256": "92a3b4bfc00ad563ea919515e095845780a0115a23049b1435ae6b2f1b3fb443",
+      "source_lines": 6149,
+      "reader_sha256": "21085cfd04e0f8bdb149dbc6ab098835484ea18475c40bfc794098532439e39d",
+      "reader_lines": 6141,
+      "summary": "8 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "bef8076ad6bc3f732e3fd4c5ff02fd7ad55fdb7cb62f18e4026b2b3691ab977b",
+      "source_lines": 25,
+      "reader_sha256": "74f994986605184af1d9b4e394dca5311497d8df6f2bc33ccc89ca42eaa7fa6b",
+      "reader_lines": 27,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "97a855c04421017fde322d72203128106b661ce13d14f61aa10e6f2007804a0d",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Base-10 Lychrel Multi-Run Carry-Transducer No-Go (Theorems 1-4)"
+  description: "This Lean 4 + Mathlib package formalizes structural and carry-transducer no-go theorems for 1-parameter k-run periodic Lychrel templates W_0(m) = A_0 d_1^{c_1 m + e_1} ... d_k^{c_k m + e_k} A_k under base-b reverse-and-add R_b^p(W_0(m)) = W_0(m + Delta). Across all bases b >= 2, it proves all-time Lychrel induction, Lemma 2.1 (global length growth), and outer (0, 0)/(b - 1, b - 1) impossibility. Across all even bases b >= 2, it proves Theorem 1 (outermost and palindromic-slope band rigidity) and outer rotation soundness. In Base 10, it proves Theorem 2 (period-8 quantization of (01)^r via a unique 3-column SFT 4-cycle, contrasted with Base-6 self-loops), Theorem 3 (OUTER_PROP mod-9 charge and slope quantization), 2*Lambda <= p, unconditional no-go across p in {1..7, 9, 10, 13} and 21/22 of p = 8, p = 11, 12 witnesses, buffer-one junction eliminations, and three positive controls. With four atomic BFS predicates in HighStateAutomatonCerts10Spec, it rules out all Base-10 k-run templates for 1 <= p <= 15. Planned companion page: https://mathdiscoveries.org/results/lychrel-base10-4run"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11Y55"]
+
+sources:
+  - title: "Milestone 1 (S1): Exact Multi-Run Carry-Transducer Theory & All-Width Base-10 Obstruction Suite (Technical Report and Canonical Claim Ledger)"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/lychrel-base10-4run"
+    type: other
+    location: "https://mathdiscoveries.org/results/lychrel-base10-4run"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Technical research report (m1-report.md) and canonical claim ledger (sources/claims.md) stating and proving in writing the compared statements formalized in this package. No manuscript PDF or TeX paper has been authored (paper.status: none); the URL above is the planned companion catalog destination page (not yet published). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Base-4 1-run reverse-and-add Lychrel family (CYCLE2, 1996)"
+    authors:
+      - "David Seal"
+    type: other
+    relationship: background
+    note: "Classic base-4 1-run reverse-and-add Lychrel family formalized here strictly as a positive calibration control (`seal_1996_base4_cycle2_closes`)."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (34 compared theorems; 33 unconditional pure-kernel theorems and 1 master 1 <= p <= 15 theorem explicitly parameterized by HighStateAutomatonCerts10Spec; zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research systems"
+      tool_setup: "AI research systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud VM"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "33 of 34 compared theorems are proved unconditionally in pure-kernel Lean 4 (zero sorry, zero native_decide, standard axioms only), including buffer-one junction soundness at p = 11 and 12, and buffer-two center soundness at p = 11. The 34th theorem (`base10_no_krun_template_le_15_nogo`) explicitly takes `HighStateAutomatonCerts10Spec` as a named hypothesis containing four purely atomic finite-automaton BFS reachability facts (`outer_p8_p14_p15_empty`, `outer_p11_unique`, `outer_p12_unique`, `p11_center_empty`; selected high-state searches of 18,061-244,785 states within the 2,138-necklace domain at p in {8, 11, 12, 14, 15}, where the p = 8 field ranges over all 22 representatives even though C25 already handles 21) that exceed pure-kernel unmemoized tree whnf without native_decide (independently verified in C/Python; see BARRIERS.md). Higher-period experimental sweeps at p in {16, 22, 24} are excluded from the formalized statements. No claim settles whether 196 or any base-10 integer is Lychrel."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via LychrelBase10NoGo/Verify.lean (248 declarations) and LychrelBase10NoGo/Sanity.lean (200 theorems in Sanity.lean: 81 affirmative definition tests, 81 negative definition tests, 27 non-vacuity witnesses, and 11 private helper theorems; zero sorry, zero native_decide, standard axioms only). Batch #70 compiled the package and the Palomar Comparator matched 34/34 statements. The catalog records no registry submission. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "LychrelBase10NoGo"
+  theorems:
+    - name: "krun_template_all_lychrel"
+      informal: "All-time Lychrel induction: every valid closed k-run template avoiding palindromes across phases 0 <= t < p yields base-b Lychrel numbers for all m >= m_0."
+    - name: "global_growth_identity_spec"
+      informal: "Lemma 2.1: concrete step overflows of any valid closed k-run template stabilize to bits in {0, 1} summing to (sum c_j) * Delta >= k * Delta."
+    - name: "even_base_band_rigidity_fast"
+      informal: "Theorem 1 Part 1: in every even base b >= 2 and period p >= 1, the outermost growing run pair of any valid closed k-run template is locked to extremal {0, b - 1} OUTER_PROP or symDigitMap-periodic OUTER_SYM."
+    - name: "base10_non_extremal_prop_obstruction"
+      informal: "Theorem 1 Base-10 corollary: no valid Base-10 k-run template with non-extremal PROP outer digits (u_0 + v_0 = 9, {u_0, v_0} != {0, 9}) closes."
+    - name: "palindromic_slope_band_rigidity"
+      informal: "Theorem 1 Part 2: under palindromic slopes c_i = c_{k-1-i} in any even base b >= 2, every mirror-paired run is locked to extremal {0, b - 1} or symDigitMap-periodic identical digits."
+    - name: "base10_symDigitMap_orbits"
+      informal: "Base-10 symDigitMap orbit partition: fixed points 0 and 9, 2-cycle {3, 6}, and 6-cycle {1, 2, 4, 8, 7, 5}."
+    - name: "outer_zero_zero_impossible"
+      informal: "All-base outer (0, 0) impossibility: across every base b >= 2 and period p >= 1, no valid closed k-run template has outermost run digits (0, 0)."
+    - name: "outer_max_max_impossible"
+      informal: "All-base outer (b - 1, b - 1) impossibility: across every base b >= 2 and period p >= 1, no valid closed k-run template has outermost run digits (b - 1, b - 1)."
+    - name: "krun_alt10_induces_closed_p2_walk_spec"
+      informal: "Theorem 2 soundness for (1, 0)^r: any valid closed base-b k-run template of period 2*r with stabilized overflow (1, 0)^r induces an r-periodic closed walk in P2Edge b."
+    - name: "krun_alt01_induces_closed_p2_walk_spec"
+      informal: "Theorem 2 soundness for (0, 1)^r: any valid closed base-b k-run template of period 2*r with stabilized overflow (0, 1)^r induces an r-periodic closed walk in P2Edge b."
+    - name: "base10_alt01_sft_four_cycle"
+      informal: "Theorem 2 Part 2: every r-periodic closed walk in P2Edge 10 collapses to a cyclic shift of the unique directed 4-cycle and forces 4 | r."
+    - name: "base10_alt01_eight_dvd_period_obstruction"
+      informal: "Theorem 2 Part 1: no valid Base-10 k-run template of period 2*r not divisible by 8 with stabilized alternating overflow (1, 0)^r or (0, 1)^r closes."
+    - name: "base6_alt01_fixed_point_exists"
+      informal: "Theorem 2 Part 3a: ((5, 4), (2, 1), (2, 2)) and ((5, 4), (2, 1), (2, 3)) are period-1 self-loops in P2Edge 6."
+    - name: "base6_alt01_closed_walk_every_r"
+      informal: "Theorem 2 Part 3b: an r-periodic closed walk in P2Edge 6 exists for every r >= 1."
+    - name: "mod9_charge_quantization_obstruction"
+      informal: "Theorem 3 Part B: no valid Base-10 OUTER_PROP k-run template violating ((2^p - 1) * S_9(W_0(m_0))) = mu * Delta in ZMod 9 closes."
+    - name: "mod9_slope_quantization_obstruction"
+      informal: "Theorem 3 Part A: no valid Base-10 OUTER_PROP k-run template violating ((2^p - 1) * mu) = 0 in ZMod 9 closes."
+    - name: "mod9_inner_slope_nonzero_obstruction_of_odd"
+      informal: "Theorem 3 Corollary 1: at any odd period p, no valid Base-10 OUTER_PROP k-run template with mu != 0 mod 9 closes."
+    - name: "mod9_slope_mul_delta_nonzero_obstruction_of_six_dvd"
+      informal: "Theorem 3 Corollary 2a: whenever 6 | p, no valid Base-10 OUTER_PROP k-run template with mu * Delta != 0 mod 9 closes across any finite blocks."
+    - name: "three_run_central_digit_obstruction_of_six_dvd"
+      informal: "Theorem 3 Corollary 2b: for 3-run Base-10 OUTER_PROP templates with 6 | p and coprime(c_2 * Delta, 9), central digits in {1..8} cannot close."
+    - name: "base10_p11_p12_stream_charges_verified"
+      informal: "Exterior carry charges mod 9 vanish on Base-10 p = 12 streams 0x5a9, 0x95a, 0xa95 and equal 3 on Base-10 p = 11 stream 0x665."
+    - name: "base10_two_lambda_gt_period_obstruction"
+      informal: "Universal Base-10 carry-budget obstruction: no valid Base-10 k-run template with 2 * Lambda > p closes."
+    - name: "base10_no_krun_period_1"
+      informal: "Period-1 Base-10 no-go: no valid Base-10 k-run template closes at p = 1."
+    - name: "outer_rotation_soundness_spec"
+      informal: "Theorem 4 Step 1: every valid closed even-base k-run template induces a non-empty ValidOuterWalk to isOuterAnyHit on every cyclic rotation of its overflow vector."
+    - name: "base10_no_krun_small_tree_periods_nogo"
+      informal: "Theorem 4A: unconditional Base-10 k-run no-go across all 10 strict-tree periods p in {1, 2, 3, 4, 5, 6, 7, 9, 10, 13} for arbitrary widths."
+    - name: "base10_p8_non_alt01_outer_empty"
+      informal: "Unconditional Base-10 p = 8 outer emptiness across all 21/22 non-(01)^4 canonical necklaces with 2 * Lambda <= 8."
+    - name: "base10_p11_p12_outer_witnesses_exist"
+      informal: "Constructive 29-column (p = 11) and 53-column (p = 12) Base-10 OUTER_PROP ValidOuterWalk witnesses."
+    - name: "slope_budget_p11_lambda4"
+      informal: "Slope decomposition at p = 11, Lambda = 4: k <= 4, and k >= 3 or asymmetric k = 2 forces min(c_1, c_k) * Delta = 1."
+    - name: "slope_budget_p12_lambda3"
+      informal: "Slope decomposition at p = 12, Lambda = 3: k <= 3, symmetric k = 2 is impossible, and every k >= 2 forces Delta = 1 and min(c_1, c_k) * Delta = 1."
+    - name: "base10_p11_0x665_no_long_junction_walk"
+      informal: "Unconditional strict-tree elimination on Base-10 p = 11 stream 0x665 at d_buf = 1: no ValidJunctionWalk of length >= 5 exists."
+    - name: "base10_p12_streams_no_long_junction_walk"
+      informal: "Unconditional strict-tree elimination on all three Base-10 p = 12 streams at d_buf = 1: no ValidJunctionWalk of length >= 4 exists."
+    - name: "duncan_base2_tworun_lychrel"
+      informal: "Positive control: Duncan Base-2 2-run family (10 1^m 01 0^m)_2 satisfies IsLychrelTemplate 4 1 for some m_0."
+    - name: "seal_1996_base4_cycle2_closes"
+      informal: "Positive control: Seal (1996) Base-4 CYCLE2 1-run family is valid and closes on N at p = 6, Delta = 3."
+    - name: "as4_base2_fourrun_zerodrift_closes"
+      informal: "Positive control: Base-2 2-growing-run zero-drift inner-shield family is valid and closes on N at p = 4, Delta = 1."
+    - name: "base10_no_krun_template_le_15_nogo"
+      informal: "Theorem 4 Master (1 <= p <= 15): given HighStateAutomatonCerts10Spec, no valid Base-10 k-run template of arbitrary widths closes at any period p <= 15."

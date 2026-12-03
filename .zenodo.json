@@ -1,0 +1,29 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Base-10 Lychrel Multi-Run Carry-Transducer No-Go (Theorems 1-4)",
+  "description": "Lean 4 + Mathlib formalization (lychrel-base10-4run; zero sorry, zero native_decide, standard axioms only): 33 of 34 compared theorems are proved unconditionally in pure-kernel Lean 4, and the master 1 <= p <= 15 theorem base10_no_krun_template_le_15_nogo is parameterized by four atomic finite-automaton BFS predicates in HighStateAutomatonCerts10Spec. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "number theory",
+    "Lychrel numbers"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/lychrel-base10-4run",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. Archival metadata staged ahead of publication; the linked companion result URL is a planned destination not yet published."
+}
