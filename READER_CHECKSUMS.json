@@ -3,14 +3,6 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
-      "path": "Challenge.lean",
-      "source_sha256": "387505536207cc3bccc392ce959493ac384cfe1c5c726d203541e94c938d9043",
-      "source_lines": 1007,
-      "reader_sha256": "88e6109b008a28ba21caf414d6a0be8b6a007ce095e5d015e823ec6a9fb6891c",
-      "reader_lines": 789,
-      "summary": "blank lines and doc comments compacted"
-    },
-    {
       "path": "LychrelBase10NoGo/fidelity-packet.json",
       "source_sha256": "8dd522cfbe7fb021ec8a0f37936b00ae932e015284d980fbb8f974bb01976a7a",
       "source_lines": 1707,
