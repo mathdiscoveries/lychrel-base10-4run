@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "LychrelBase10NoGo/Verify.lean",
   "declarations_verified": 248,
   "axioms_stdout_sha256": "1091128f405629c71e491bd75a3148314266c1012a7ece3a54750168cc6cb736",
@@ -4250,7 +4249,6 @@
         "statement": "LychrelBase10NoGo.outerRootState [false, true] = { phases := [{ a := 0, c := 0, pBuf := 0 }, { a := 0, c := 1, pBuf := 1 }], fifo := [] }"
       }
     ],
-    "bridges": [],
     "cited_hypotheses": [
       "LychrelBase10NoGo.HighStateAutomatonCerts10Spec"
     ],
