@@ -18,18 +18,18 @@ sources:
   - title: "Milestone 1 (S1): Exact Multi-Run Carry-Transducer Theory & All-Width Base-10 Obstruction Suite (Technical Report and Canonical Claim Ledger)"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/lychrel-base10-4run"
+    id: "https://doi.org/10.5281/zenodo.24802023"
     type: other
-    location: "https://mathdiscoveries.org/results/lychrel-base10-4run"
+    location: "https://doi.org/10.5281/zenodo.24802023"
     relationship: formalizes
     author_endorsement: participated
-    note: "Technical research report (m1-report.md) and canonical claim ledger (sources/claims.md) stating and proving in writing the compared statements formalized in this package. No manuscript PDF or TeX paper has been authored (paper.status: none); the URL above is the planned companion catalog destination page (not yet published). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Technical research report (m1-report.md) and canonical claim ledger (sources/claims.md) stating and proving in writing the compared statements formalized in this package. No manuscript PDF or TeX paper has been authored (paper.status: none); the URL above is the planned companion catalog destination page (not yet published). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/lychrel-base10-4run."
   - title: "Base-4 1-run reverse-and-add Lychrel family (CYCLE2, 1996)"
     authors:
       - "David Seal"
     type: other
-    relationship: background
-    note: "Classic base-4 1-run reverse-and-add Lychrel family formalized here strictly as a positive calibration control (`seal_1996_base4_cycle2_closes`)."
+    relationship: independently-proves
+    note: "Classic base-4 1-run reverse-and-add Lychrel family independently proved here strictly as a positive calibration control (`seal_1996_base4_cycle2_closes`)."
 
 related_formalizations: []
 
