@@ -1,11 +1,11 @@
-# Base-10 Lychrel Multi-Run Carry-Transducer No-Go (Theorems 1–4)
+# Carry-Transducer No-Go Theorems for Base-10 Multi-Run Lychrel Templates
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
 - **Author / Maintainer:** Tyler B. Hughes
-- **Planned companion page (not yet published):** https://mathdiscoveries.org/results/lychrel-base10-4run
-- **Planned standalone repository (not yet published):** https://github.com/mathdiscoveries/lychrel-base10-4run
-- **Current catalog location:** `findings/lychrel-base10-4run/lean` (`published_on_site: false`, `github_repo: null`, `palomar_status: not_submitted`, `paper.status: none`)
+- **Companion preprint:** https://doi.org/10.5281/zenodo.24802023
+- **Companion page:** https://mathdiscoveries.org/results/lychrel-base10-4run
+- **Repository:** https://github.com/mathdiscoveries/lychrel-base10-4run
 - **License:** Apache-2.0
 
 ## Build and Check
@@ -22,6 +22,6 @@ lake build
 
 ## Provenance and Review Status
 
-Generated and checked by AI systems. No human mathematician has yet refereed the proof. Local Batch #70 compiled the package and the Palomar Comparator matched 34/34 statements; no Palomar Registry submission has been filed yet (`palomar_status: not_submitted`). Once submitted, independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
+Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
 
 Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.

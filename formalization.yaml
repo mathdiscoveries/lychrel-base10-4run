@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "Base-10 Lychrel Multi-Run Carry-Transducer No-Go (Theorems 1-4)"
-  description: "This Lean 4 + Mathlib package formalizes structural and carry-transducer no-go theorems for 1-parameter k-run periodic Lychrel templates W_0(m) = A_0 d_1^{c_1 m + e_1} ... d_k^{c_k m + e_k} A_k under base-b reverse-and-add R_b^p(W_0(m)) = W_0(m + Delta). Across all bases b >= 2, it proves all-time Lychrel induction, Lemma 2.1 (global length growth), and outer (0, 0)/(b - 1, b - 1) impossibility. Across all even bases b >= 2, it proves Theorem 1 (outermost and palindromic-slope band rigidity) and outer rotation soundness. In Base 10, it proves Theorem 2 (period-8 quantization of (01)^r via a unique 3-column SFT 4-cycle, contrasted with Base-6 self-loops), Theorem 3 (OUTER_PROP mod-9 charge and slope quantization), 2*Lambda <= p, unconditional no-go across p in {1..7, 9, 10, 13} and 21/22 of p = 8, p = 11, 12 witnesses, buffer-one junction eliminations, and three positive controls. With four atomic BFS predicates in HighStateAutomatonCerts10Spec, it rules out all Base-10 k-run templates for 1 <= p <= 15. Planned companion page: https://mathdiscoveries.org/results/lychrel-base10-4run"
+  name: "Carry-Transducer No-Go Theorems for Base-10 Multi-Run Lychrel Templates"
+  description: "This Lean 4 + Mathlib package formalizes structural and carry-transducer no-go theorems for 1-parameter k-run periodic Lychrel templates W_0(m) = A_0 d_1^{c_1 m + e_1} ... d_k^{c_k m + e_k} A_k under base-b reverse-and-add R_b^p(W_0(m)) = W_0(m + Delta). Across all bases b >= 2, it proves all-time Lychrel induction, Lemma 2.1 (global length growth), and outer (0, 0)/(b - 1, b - 1) impossibility. Across all even bases b >= 2, it proves Theorem 1 (outermost and palindromic-slope band rigidity) and outer rotation soundness. In Base 10, it proves Theorem 2 (period-8 quantization of (01)^r via a unique 3-column SFT 4-cycle, contrasted with Base-6 self-loops), Theorem 3 (OUTER_PROP mod-9 charge and slope quantization), 2*Lambda <= p, unconditional no-go across p in {1..7, 9, 10, 13} and 21/22 of p = 8, p = 11, 12 witnesses, buffer-one junction eliminations, and three positive controls. With four atomic BFS predicates in HighStateAutomatonCerts10Spec, it rules out all Base-10 k-run templates for 1 <= p <= 15. Companion page: https://mathdiscoveries.org/results/lychrel-base10-4run"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -15,23 +15,50 @@ classification:
   msc2020: ["11A63", "11Y55"]
 
 sources:
-  - title: "Milestone 1 (S1): Exact Multi-Run Carry-Transducer Theory & All-Width Base-10 Obstruction Suite (Technical Report and Canonical Claim Ledger)"
+  - title: "Carry-Transducer No-Go Theorems for Base-10 Multi-Run Lychrel Templates"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24802023"
-    type: other
+    type: paper
     location: "https://doi.org/10.5281/zenodo.24802023"
     relationship: formalizes
     author_endorsement: participated
-    note: "Technical research report (m1-report.md) and canonical claim ledger (sources/claims.md) stating and proving in writing the compared statements formalized in this package. No manuscript PDF or TeX paper has been authored (paper.status: none); the URL above is the planned companion catalog destination page (not yet published). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/lychrel-base10-4run."
-  - title: "Base-4 1-run reverse-and-add Lychrel family (CYCLE2, 1996)"
+    note: "Companion preprint (Zenodo concept DOI 10.5281/zenodo.24802023, version DOI 10.5281/zenodo.24802024; companion page https://mathdiscoveries.org/results/lychrel-base10-4run). It states and proves in writing the 34 compared statements formalized in this Lean 4 + Mathlib package (33 unconditional pure-kernel theorems and 1 master 1 <= p <= 15 theorem parameterized by four atomic finite-automaton BFS predicates in HighStateAutomatonCerts10Spec). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Palindromes by Addition"
     authors:
-      - "David Seal"
+      - "C. W. Trigg"
+    id: "https://doi.org/10.1080/0025570X.1967.11975758"
+    type: paper
+    location: "Mathematics Magazine 40 (1967), no. 1, 26-28"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Early systematic study of base-10 reverse-and-add trajectories and the 196 Lychrel problem."
+  - title: "Proofs similar to base 2 for base 4, 11, 17 and 26 (Base-4 CYCLE2, 1996)"
+    authors:
+      - "David J. Seal"
+    id: "https://www.mathpages.com/home/dseal.htm"
     type: other
+    location: "https://www.mathpages.com/home/dseal.htm"
     relationship: independently-proves
-    note: "Classic base-4 1-run reverse-and-add Lychrel family independently proved here strictly as a positive calibration control (`seal_1996_base4_cycle2_closes`)."
+    author_endorsement: not-contacted
+    note: "Classic base-4 1-run reverse-and-add Lychrel family (CYCLE2, 1996) independently proved here strictly as a positive calibration control (`seal_1996_base4_cycle2_closes`)."
+  - title: "OEIS Sequence A058042: Trajectory of binary number 10110 under Reverse and Add in base 2"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A058042"
+    type: other
+    location: "https://oeis.org/A058042"
+    relationship: background
+    author_endorsement: n/a
+    note: "Archival record of the classical binary 2-run Lychrel family (10 1^m 01 0^m)_2 (Duncan / Sprague / Brockhaus) included as positive calibration control `duncan_base2_tworun_lychrel`."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/taco-jpg/p196-algorithm"
+    relationship: independent
+    note: "Prior GitHub repository with Lean 4 formalizations (including CertificateCarryBudget.lean) establishing 2*Lambda <= p, 6-cycle mod-9 quantization, folded-pairword (01)^r -> 8 | p, and folded-pairword K = 7 window-relaxation exclusions on p in {11, 12, 22}. This package uses independent unfolded digit-level definitions and extends the analysis to arbitrary k-run non-palindromic-slope Even-Base Band Rigidity (Theorem 1), unfolded depth-3 SFT paired with the Base-6 period-1 self-loop contrast (Theorem 2), all-period OUTER_PROP inner-slope mod-9 quantization (Theorem 3), and unfolded strict-tree carry-transducer certificates for 1 <= p <= 15 (Theorem 4)."
+  - id: "https://github.com/dew-web/lychrel-self-similar"
+    relationship: independent
+    note: "Prior repository by Y. Kusayama (2026) proving 2-run PROP exhaustion (p <= 23) and 1-run uniform exhaustion (p <= 22) in base 10. This package uses independent Lean 4 unfolded carry-transducer definitions covering arbitrary k-run (k >= 1) 1-parameter templates across all bases b >= 2, proving unconditional even-base band rigidity, Base-10 vs Base-6 period-8 SFT separation, mod-9 quantization, and all-width 1 <= p <= 15 no-go."
 
 status:
   scope: "Lean 4 + Mathlib formalization (34 compared theorems; 33 unconditional pure-kernel theorems and 1 master 1 <= p <= 15 theorem explicitly parameterized by HighStateAutomatonCerts10Spec; zero sorry, zero native_decide, standard axioms only)."
@@ -60,7 +87,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems"
-  notes: "Checked via LychrelBase10NoGo/Verify.lean (248 declarations) and LychrelBase10NoGo/Sanity.lean (200 theorems in Sanity.lean: 81 affirmative definition tests, 81 negative definition tests, 27 non-vacuity witnesses, and 11 private helper theorems; zero sorry, zero native_decide, standard axioms only). Batch #70 compiled the package and the Palomar Comparator matched 34/34 statements. The catalog records no registry submission. No human mathematician has yet refereed the proof."
+  notes: "Checked via LychrelBase10NoGo/Verify.lean (248 declarations) and LychrelBase10NoGo/Sanity.lean (200 theorems in Sanity.lean: 81 affirmative definition tests, 81 negative definition tests, 27 non-vacuity witnesses, and 11 private helper theorems; zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "LychrelBase10NoGo"
