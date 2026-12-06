@@ -452,7 +452,6 @@
       "different": 0,
       "unformalized": 2
     },
-    "auditors_count": 1,
     "errors": [],
     "unformalized_claims": [
       {
@@ -5919,8 +5918,6 @@
     "lakefile.toml": "3bfe2c138c9e77671ecc860aa3041245f8e83f412e47ed501cc9c32862039fd0"
   },
   "allow_native_decide": false,
-  "fidelity_mode": true,
-  "fidelity_graded": true,
   "audit": {
     "ok": true
   },

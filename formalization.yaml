@@ -70,15 +70,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research systems"
-      tool_setup: "AI research systems."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud VM"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "33 of 34 compared theorems are proved unconditionally in pure-kernel Lean 4 (zero sorry, zero native_decide, standard axioms only), including buffer-one junction soundness at p = 11 and 12, and buffer-two center soundness at p = 11. The 34th theorem (`base10_no_krun_template_le_15_nogo`) explicitly takes `HighStateAutomatonCerts10Spec` as a named hypothesis containing four purely atomic finite-automaton BFS reachability facts (`outer_p8_p14_p15_empty`, `outer_p11_unique`, `outer_p12_unique`, `p11_center_empty`; selected high-state searches of 18,061-244,785 states within the 2,138-necklace domain at p in {8, 11, 12, 14, 15}, where the p = 8 field ranges over all 22 representatives even though C25 already handles 21) that exceed pure-kernel unmemoized tree whnf without native_decide (independently verified in C/Python; see BARRIERS.md). Higher-period experimental sweeps at p in {16, 22, 24} are excluded from the formalized statements. No claim settles whether 196 or any base-10 integer is Lychrel."
@@ -86,8 +86,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Checked via LychrelBase10NoGo/Verify.lean (248 declarations) and LychrelBase10NoGo/Sanity.lean (200 theorems in Sanity.lean: 81 affirmative definition tests, 81 negative definition tests, 27 non-vacuity witnesses, and 11 private helper theorems; zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via LychrelBase10NoGo/Verify.lean (248 declarations) and LychrelBase10NoGo/Sanity.lean (200 theorems in Sanity.lean: 81 affirmative definition tests, 81 negative definition tests, 27 non-vacuity witnesses, and 11 private helper theorems; zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. An automated statement-fidelity assessment mapped the 34 formal Lean theorem statements against their informal mathematical statements; the pinned LychrelBase10NoGo/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "LychrelBase10NoGo"

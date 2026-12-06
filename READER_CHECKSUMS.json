@@ -8,23 +8,23 @@
       "source_lines": 1707,
       "reader_sha256": "9538c86385f77ee19df2ba11d809328ccc12e4e62afcb2d2b261def5bf95839b",
       "reader_lines": 1707,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "LychrelBase10NoGo/fidelity.json",
       "source_sha256": "861ad0bb38e4c982640094e01a0718066846a092f3d3f23595ffe15a7e4bdcd1",
       "source_lines": 596,
-      "reader_sha256": "f85d1715dcb454791b2d8d3c6da31ff07f53051796e7c7b1ed24d6d85322cb47",
-      "reader_lines": 550,
-      "summary": "10 internal workflow fields removed"
+      "reader_sha256": "5764166f92a96e0716c47262777aff3ab62943c9a5b11be2b46f0eebc07a632b",
+      "reader_lines": 544,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "LychrelBase10NoGo/receipt.json",
       "source_sha256": "92a3b4bfc00ad563ea919515e095845780a0115a23049b1435ae6b2f1b3fb443",
       "source_lines": 6149,
-      "reader_sha256": "987821357ca4ec46041375ca98eee6f26db532f582fe32675d2966c22f94384d",
-      "reader_lines": 6138,
-      "summary": "11 internal workflow fields removed"
+      "reader_sha256": "1699fd5eb055827e0e5b8013158e0a9dd54db943a24ba9646f2b924a334cfcfa",
+      "reader_lines": 6135,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
@@ -40,7 +40,7 @@
       "source_lines": 96,
       "reader_sha256": "97a855c04421017fde322d72203128106b661ce13d14f61aa10e6f2007804a0d",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     }
   ]
 }

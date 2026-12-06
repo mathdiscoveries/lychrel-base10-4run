@@ -56,7 +56,7 @@ Self-contained pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization 
 - `lean/LychrelBase10NoGo/MainTheorems.lean` — Wrappers aligning all `34` compared theorem signatures in `Challenge.lean` (`krun_template_all_lychrel` through `base10_no_krun_template_le_15_nogo`).
 - `lean/LychrelBase10NoGo/Sanity.lean` — 200 theorems in `Sanity.lean`: 81 affirmative definition tests, 81 negative definition tests, 27 non-vacuity witnesses, and 11 private helper theorems (covering all `81` non-Sort defs/inductives and all `27` binder-bearing compared theorems in `Challenge.lean`).
 - `lean/LychrelBase10NoGo/Verify.lean` — Kernel `#print axioms` audit across 100% (`248 / 248`) of audited public theorems and lemmas in `LychrelBase10NoGo`.
-- `lean/LychrelBase10NoGo/receipt.json` & `lean/LychrelBase10NoGo/fidelity-packet.json` — Machine-checkable kernel verification receipt and specification packet.
+- `lean/LychrelBase10NoGo/receipt.json` & `lean/LychrelBase10NoGo/fidelity.json` — Machine-checkable kernel verification receipt and statement-fidelity audit record.
 
 ## Theorem-to-Lean Mapping
 
