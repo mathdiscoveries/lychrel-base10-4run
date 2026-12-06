@@ -41,7 +41,7 @@ sources:
     location: "https://www.mathpages.com/home/dseal.htm"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Classic base-4 1-run reverse-and-add Lychrel family (CYCLE2, 1996) independently proved here strictly as a positive calibration control (`seal_1996_base4_cycle2_closes`)."
+    note: "Source of the base-4 1-run CYCLE2 family (1996). Included here strictly as a positive calibration control (`seal_1996_base4_cycle2_closes`), which independently proves template validity and six-step closure on N with parameter shift three (`Valid` and `Closes 6 3`); palindrome avoidance across the six phases (and hence Lychrel behavior) is not proved by this compared theorem."
   - title: "OEIS Sequence A058042: Trajectory of binary number 10110 under Reverse and Add in base 2"
     authors:
       - "OEIS Foundation Inc."
@@ -155,8 +155,8 @@ alignment:
     - name: "duncan_base2_tworun_lychrel"
       informal: "Positive control: Duncan Base-2 2-run family (10 1^m 01 0^m)_2 satisfies IsLychrelTemplate 4 1 for some m_0."
     - name: "seal_1996_base4_cycle2_closes"
-      informal: "Positive control: Seal (1996) Base-4 CYCLE2 1-run family is valid and closes on N at p = 6, Delta = 3."
+      informal: "Positive control: Seal (1996) Base-4 CYCLE2 1-run family satisfies template validity and six-step closure on N with parameter shift three (Valid and Closes 6 3; palindrome avoidance across the six phases is not proved)."
     - name: "as4_base2_fourrun_zerodrift_closes"
-      informal: "Positive control: Base-2 2-growing-run zero-drift inner-shield family is valid and closes on N at p = 4, Delta = 1."
+      informal: "Positive control: Base-2 2-growing-run zero-drift inner-shield family satisfies template validity and four-step closure on N with parameter shift one (Valid and Closes 4 1; palindrome avoidance across the four phases is not proved)."
     - name: "base10_no_krun_template_le_15_nogo"
       informal: "Theorem 4 Master (1 <= p <= 15): given HighStateAutomatonCerts10Spec, no valid Base-10 k-run template of arbitrary widths closes at any period p <= 15."

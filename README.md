@@ -23,7 +23,7 @@ lake build
 ## Prior Work and Antecedents
 
 - **C. W. Trigg**, *"Palindromes by Addition"* (`https://doi.org/10.1080/0025570X.1967.11975758`) — Early systematic study of base-10 reverse-and-add trajectories and the 196 Lychrel problem.
-- **David J. Seal**, *"Proofs similar to base 2 for base 4, 11, 17 and 26 (Base-4 CYCLE2, 1996)"* (`https://www.mathpages.com/home/dseal.htm`) — Classic base-4 1-run reverse-and-add Lychrel family (CYCLE2, 1996) independently proved here strictly as a positive calibration control (`seal_1996_base4_cycle2_closes`).
+- **David J. Seal**, *"Proofs similar to base 2 for base 4, 11, 17 and 26 (Base-4 CYCLE2, 1996)"* (`https://www.mathpages.com/home/dseal.htm`) — Source of the base-4 1-run CYCLE2 family (1996), included here strictly as a positive calibration control (`seal_1996_base4_cycle2_closes`), which independently proves template validity and six-step closure on N with parameter shift three (`Valid` and `Closes 6 3`); palindrome avoidance across the six phases (and hence Lychrel behavior) is not proved by this compared theorem.
 - **OEIS Foundation Inc.**, *"OEIS Sequence A058042: Trajectory of binary number 10110 under Reverse and Add in base 2"* (`https://oeis.org/A058042`) — Archival record of the classical binary 2-run Lychrel family (10 1^m 01 0^m)_2 (Duncan / Sprague / Brockhaus) included as positive calibration control `duncan_base2_tworun_lychrel`.
 
 ## Provenance and Review Status
