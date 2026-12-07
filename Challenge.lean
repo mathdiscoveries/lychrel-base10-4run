@@ -36,8 +36,10 @@ Self-contained problem specification for all 34 compared theorems of `LychrelBas
   unconditional Base-10 no-go across all 10 strict-tree periods `p ∈ {1..7, 9, 10, 13}`,
   `21/22` of `p = 8`, `p = 11, 12` outer witnesses, slope budgets, and `d_buf = 1`
   strict-tree junction eliminations, three concrete `ℕ` positive calibration controls, and
-  the `1 ≤ p ≤ 15` master obstruction bridged via `HighStateAutomatonCerts10Spec`.
--/
+  the conditional `1 ≤ p ≤ 15` master obstruction parameterized by the four atomic
+  finite-automaton reachability hypotheses in `HighStateAutomatonCerts10Spec` (whose reported
+  external checks live in the companion materials and cannot be independently confirmed from
+  this pinned submission). -/
 @[expose] public section
 namespace LychrelBase10NoGo
 /-! ## 1. Base-`b` Reverse-and-Add Semantics & Unfolded `k`-Run Templates -/
@@ -545,10 +547,12 @@ def as4Base2FourRunTemplate (m0 : ℕ) : KRunTemplate where
   offset := fun j => match j.1 with
     | 0 => 1
     | _ => 2
-/-- External compute-scale finite-automaton certificate interface for the high-state cyclic
-BFS sweeps (`18,061–244,785` states across `p ∈ {8, 11, 12, 14, 15}`). Every field is an
-atomic finite-automaton reachability fact verified independently by the dual-blind C/Python
-BFS engines (`m1_automaton.c` and `blind_automaton.c`). -/
+/-- Hypothesis bundle for the conditional `1 ≤ p ≤ 15` exclusion
+(`base10_no_krun_template_le_15_nogo`). The four fields are unproved atomic finite-automaton
+reachability predicates over `p ∈ {8, 11, 12, 14, 15}` (selected searches of
+`18,061–244,785` states). The companion preprint and archive report external C/Python BFS
+checks of these predicates; the external engines and receipts are absent from this pinned
+submission, so those reported results cannot be independently confirmed from this record. -/
 structure HighStateAutomatonCerts10Spec : Prop where
   outer_p8_p14_p15_empty :
     ∀ p ∈ ({8, 14, 15} : Finset ℕ), ∀ ov ∈ canonEndTrueNecklaces p,
@@ -808,9 +812,12 @@ such that `(10 1^{m+1} 01000010111101 0^{m+2})_2` is valid and closes in `p = 4`
 theorem as4_base2_fourrun_zerodrift_closes :
     ∃ m0 : ℕ, (as4Base2FourRunTemplate m0).Valid ∧ (as4Base2FourRunTemplate m0).Closes 4 1 := by
   sorry
-/-- Theorem 4 Master All-Width Base-10 `k`-Run No-Go (`1 ≤ p ≤ 15`): given the high-state
-automaton certificate interface `HighStateAutomatonCerts10Spec`, no valid Base-10 `k`-run
-template of arbitrary finite block widths closes at any period `p ≤ 15`. -/
+/-- Theorem 4 Master All-Width Base-10 `k`-Run No-Go (`1 ≤ p ≤ 15`, conditional): assuming
+the four atomic finite-automaton reachability hypotheses in `HighStateAutomatonCerts10Spec`,
+no valid Base-10 `k`-run template of arbitrary finite block widths closes at any period
+`p ≤ 15`. Reported external C/Python BFS checks of `HighStateAutomatonCerts10Spec` are
+attributed to the companion materials; their engines and receipts are absent from this pinned
+submission and cannot be independently confirmed here. -/
 theorem base10_no_krun_template_le_15_nogo (hCert : HighStateAutomatonCerts10Spec) {T : KRunTemplate} {p Δ : ℕ} (hV : T.Valid) (hb10 : T.b = 10) (hp15 : p ≤ 15) :
     ¬ T.Closes p Δ := by
   sorry

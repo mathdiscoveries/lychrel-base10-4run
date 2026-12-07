@@ -458,13 +458,13 @@
         "claim_id": "E1",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "E1 discharges all four atomic automaton predicates externally. BARRIERS.md places the selected 18,061–244,785-state cyclic BFS searches inside the 2,138 canonical end-true, positive-weight 2Λ ≤ p necklaces at p in {8,11,12,14,15}. The kernel proves the reduction to those searches."
+        "outside_lean_barrier": "The four atomic automaton predicates in HighStateAutomatonCerts10Spec are taken as hypotheses of C34. Companion materials (absent from this pinned submission) report external 18,061–244,785-state cyclic BFS checks across the 2,138 canonical end-true, positive-weight 2Λ ≤ p necklaces at p in {8,11,12,14,15}; those reported external results cannot be independently confirmed from this pinned submission. The Lean kernel proves only the reduction from those hypotheses."
       },
       {
         "claim_id": "E2",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "E2 lies outside the period bound on C34. At p=16 the alternating case reached the 16,000,000-state cap. At p=22 m1_receipt.json and blind_receipt.json report up to 1,315,896 states at buffer two. The separate verdict-01.md reports 21,543,824 at buffer three. At p=24 selected buffer-two graphs reach 388,508 states."
+        "outside_lean_barrier": "E2 lies outside the period bound on C34; the companion materials (absent from this pinned submission, and not independently confirmable here) report that at p=16 the alternating case reached the 16,000,000-state cap, at p=22 searches reached 1,315,896 states at buffer two and 21,543,824 at buffer three, and at p=24 selected buffer-two graphs reached 388,508 states."
       }
     ]
   },

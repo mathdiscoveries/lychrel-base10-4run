@@ -14,17 +14,17 @@
       "path": "LychrelBase10NoGo/fidelity.json",
       "source_sha256": "861ad0bb38e4c982640094e01a0718066846a092f3d3f23595ffe15a7e4bdcd1",
       "source_lines": 596,
-      "reader_sha256": "5764166f92a96e0716c47262777aff3ab62943c9a5b11be2b46f0eebc07a632b",
+      "reader_sha256": "d975cde8f83b1a5b24e5fccd55493fb86a93d21e691f532b6cbf0a16c604be20",
       "reader_lines": 544,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "LychrelBase10NoGo/receipt.json",
       "source_sha256": "92a3b4bfc00ad563ea919515e095845780a0115a23049b1435ae6b2f1b3fb443",
       "source_lines": 6149,
-      "reader_sha256": "1699fd5eb055827e0e5b8013158e0a9dd54db943a24ba9646f2b924a334cfcfa",
+      "reader_sha256": "9b569fc24e1f24b8685c1382460d03afa2cfefb5b5905c29de8a4ab2d2480c95",
       "reader_lines": 6135,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "README.md",
