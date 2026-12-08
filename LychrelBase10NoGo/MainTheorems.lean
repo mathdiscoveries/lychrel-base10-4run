@@ -295,7 +295,7 @@ theorem base10_no_krun_small_tree_periods_nogo {T : KRunTemplate} {p Δ : ℕ}
     ¬ T.Closes p Δ :=
   fun hCl => base10_no_krun_small_tree_periods hV hb10 hCl hp_set
 
-/-- Existence of the 29-digit `p = 11` and 53-digit `p = 12` Base-10 `OUTER_PROP` outer
+/-- Existence of the 29-column `p = 11` and 53-column `p = 12` Base-10 `OUTER_PROP` outer
 transducer walks from `outerRootState` to `isOuterPropHit 10 = true`. -/
 theorem base10_p11_p12_outer_witnesses_exist :
     (∃ cols11 stEnd11,
@@ -347,12 +347,13 @@ theorem base10_p12_streams_no_long_junction_walk {aBits : List Bool}
     4 hlen_phs htree hwalk
   omega
 
-/-- Theorem 4 Master All-Width Base-10 `k`-Run No-Go (`1 ≤ p ≤ 15`): combining the
+/-- Theorem 4 Master All-Width Base-10 `k`-Run No-Go (`1 ≤ p ≤ 15`, conditional): combining the
 unconditional kernel proofs on `p ∈ {1..7, 9, 10, 13}`, `2Λ ≤ p`, the `p = 11, 12` strict-tree
-`d_buf = 1` junction eliminations, and the unconditional pure-kernel `p = 11, 12` junction-walk
-and `d_buf = 2` center-slice soundness reductions with the purely atomic finite-automaton BFS
-certificates `HighStateAutomatonCerts10Spec`, no valid Base-10 `k`-run template of arbitrary
-widths closes at any period `p ≤ 15`. -/
+`d_buf = 1` junction eliminations, the unconditional pure-kernel `p = 11, 12` `d_buf = 1`
+junction-walk soundness reduction, and the unconditional pure-kernel `p = 11` `d_buf = 2`
+center-slice soundness reduction with the four purely atomic finite-automaton BFS hypotheses in
+`HighStateAutomatonCerts10Spec`, no valid Base-10 `k`-run template of arbitrary widths closes at
+any period `p ≤ 15`. -/
 theorem base10_no_krun_template_le_15_nogo (hCert : HighStateAutomatonCerts10Spec)
     {T : KRunTemplate} {p Δ : ℕ}
     (hV : T.Valid) (hb10 : T.b = 10) (hp15 : p ≤ 15) :

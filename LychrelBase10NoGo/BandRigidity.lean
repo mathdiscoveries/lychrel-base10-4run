@@ -2486,7 +2486,9 @@ def base10TwoRunSCCs : List (List (ℕ × ℕ)) :=
 
 /-- Check that `base10TwoRunSCCs` partitions the exact 12 recurrent states of `{0..9}^2`,
 that all 88 remaining pairs transition immediately in 1 step into those 12 states without return,
-and that each of the 5 listed components is strongly connected and closed. -/
+that all 5 listed components are strongly connected, that the 4 symmetric components are closed,
+and that the asymmetric component `[(0, 9), (9, 0)]` transitions only within itself or into the
+two extremal symmetric fixed-point components `[(0, 0)]` and `[(9, 9)]`. -/
 def checkBase10TwoRunSCCs : Bool :=
   let recSet := base10TwoRunSCCs.flatten
   let step2 := fun p q : ℕ × ℕ => memPairNat q (succPairs10 p)
@@ -2611,11 +2613,13 @@ def checkBase10FourRunSCCs : Bool :=
       let nxt := if Nat.beq (idx + 1) comp.length then 0 else idx + 1
       step4 (comp.getD idx (0, 0, 0, 0)) (comp.getD nxt (0, 0, 0, 0))))
 
-/-- **Shadow `as4` Theorem 1 & Blind Corner #1 (`base10_four_run_sccs_verified`)**:
-On `{0..9}^4`, the `12^2 = 144` recurrent 4-tuples decompose into `33` recurrent SCCs (leaving
-`10,000 - 144 = 9,856` transient states), with `9` asymmetric SCCs of sizes
-`[2, 2, 2, 2, 4, 4, 4, 12, 12]`, `10` SCCs having outer pair `(0,0)` or `(9,9)`, and
-`(9, 0, 0, 9)` / `(0, 9, 9, 0)` isolated as 1-state symmetric fixed points. -/
+/-- Kernel-checked inventory of the `33` disjoint valid 4-run cyclic components (`base10_four_run_sccs_verified`):
+checks `33` pairwise disjoint components in `{0..9}^4` totaling `144` states with size distribution
+`4 × 1 + 10 × 2 + 3 × 4 + 14 × 6 + 2 × 12`, `9` asymmetric components of sizes `[2, 2, 2, 2, 4, 4, 4, 12, 12]`,
+`10` components having outer pair `(0, 0)` or `(9, 9)`, singleton fixed points `(9, 0, 0, 9)` and `(0, 9, 9, 0)`,
+and cyclic `step4` connectivity within each component (exhaustive SCC classification across all `10,000`
+states of `{0..9}^4` follows separately from the product-graph structure of independent 2-run pairs and
+is not itself encoded in `checkBase10FourRunSCCs`). -/
 theorem base10_four_run_sccs_verified : checkBase10FourRunSCCs = true := by
   decide
 

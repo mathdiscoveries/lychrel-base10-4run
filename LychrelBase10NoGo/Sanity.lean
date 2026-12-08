@@ -893,7 +893,7 @@ theorem as4Base2FourRunTemplate_pos : (as4Base2FourRunTemplate 0).b = 2 := rfl
 
 theorem as4Base2FourRunTemplate_neg : (as4Base2FourRunTemplate 0).b ≠ 10 := by decide
 
-/-! ## 3. Exact Kernel-Bound Non-Vacuity Witnesses (All 26 Binder-Bearing Compared Theorems) -/
+/-! ## 3. Exact Kernel-Bound Non-Vacuity Witnesses (26 Ordinary Witnesses and 1 Cited-Hypothesis Witness) -/
 
 theorem krun_template_all_lychrel_nonvacuous :
     ∃ (T : KRunTemplate) (p Δ : ℕ) (_ : T.IsLychrelTemplate p Δ)

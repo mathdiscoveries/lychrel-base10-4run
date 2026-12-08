@@ -354,10 +354,12 @@ theorem three_run_central_digit_forced_extremal_of_six_dvd {T : KRunTemplate} {p
 
 /-! ## 4. Concrete Exterior Carry-Charge Verification on Base-10 `p = 11, 12` Streams -/
 
-/-- Kernel verification of `verify_theorem3_mod9_quantization` (`m1_verify.py`):
-- On all three surviving Base-10 `p = 12` streams (`0x5a9, 0x95a, 0xa95`), both `(2 : ZMod 9)^12 - 1`
+/-- Kernel verification of exterior carry charges mod 9 on the specified Base-10 streams
+(exhaustiveness of these outer streams is not proved here and is instead assumed via the
+`outer_p11_unique` and `outer_p12_unique` hypotheses of `HighStateAutomatonCerts10Spec`):
+- On the three specified Base-10 `p = 12` streams (`0x5a9, 0x95a, 0xa95`), both `(2 : ZMod 9)^12 - 1`
   and the exterior carry charge vanish identically in `ZMod 9`;
-- On the unique surviving Base-10 `p = 11` stream (`0x665`), `(2 : ZMod 9)^11 - 1 = 4` (a unit with
+- On the specified Base-10 `p = 11` stream (`0x665`), `(2 : ZMod 9)^11 - 1 = 4` (a unit with
   inverse `7`) and the exterior carry charge equals `3` in `ZMod 9`. -/
 theorem base10_p11_p12_stream_charges_verified :
     exteriorCarryChargeMod9 12 0x5a9 = 0 ∧

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "LychrelBase10NoGo",
   "spec_module": "Challenge",
-  "sources_sha256": "5159adb1a855af5452f09d9d9fdee95f3c0ffee6541d0b386d28ee930c785ca1",
+  "sources_sha256": "57aefcf8e8978ab8872b3ef6521ba58cc5dcfb6def18df79cbcb7c054bdecc64",
   "scope": "34 compared theorems with 91 dependency declarations. The supplied inventory reports 248 declarations audited by Verify.lean across 11 Lean files. Sanity.lean contains 200 theorems: 81 affirmative and 81 negative definition tests, 27 non-vacuity witnesses and 11 private helpers. C01–C33 are unconditional pure-kernel results in the sense of no cited external certificate. The package also proves buffer-one junction soundness at p=11,12 and buffer-two center soundness at p=11 unconditionally. C34 conditionally excludes valid base-10 templates at 1 ≤ p ≤ 15 assuming four atomic finite-automaton reachability hypotheses (HighStateAutomatonCerts10Spec). E1 records reported external C/Python checks of those four hypotheses in the companion materials within 2,138 necklaces (selected 18,061–244,785-state searches); the external engines, receipts, and barrier notes are absent from this pinned submission and cannot be independently confirmed here. E2 records reported external higher-period sweeps in the companion materials at p in {16,22,24} up to 21.5M states, likewise unconfirmable from this pinned submission. Whether 196 is Lychrel and whether any base-10 Lychrel number exists remain open.",
   "external_hypotheses": [
     {
@@ -301,7 +301,7 @@
     {
       "claim_id": "C29",
       "is_main": false,
-      "informal_statement": "**C29 (`base10_p11_0x665_no_long_junction_walk`) — Unconditional $p = 11$ (`0x665`) $d_{\\mathrm{buf}} = 1$ Junction Elimination:** No `ValidJunctionWalk` of length $\\ge 5$ exists on the canonical end-`true` Base-10 `0x665` stream (`base10P11Ov`, `base10P11ABits`, outer pair `(9, 0)`) at shift buffer $d_{\\mathrm{buf}} = 1$.",
+      "informal_statement": "**C29 (`base10_p11_0x665_no_long_junction_walk`) — Unconditional $p = 11$ (`0x665` / rotated `0x65c`) $d_{\\mathrm{buf}} = 1$ Junction Elimination:** No `ValidJunctionWalk` of length $\\ge 5$ exists on the canonical end-`true` Base-10 stream with carry mask `0x65c` (rotation by `7` of `0x665`; `base10P11Ov`, `base10P11ABits`, outer pair `(9, 0)`) at shift buffer $d_{\\mathrm{buf}} = 1$.",
       "lean_theorem": "LychrelBase10NoGo.base10_p11_0x665_no_long_junction_walk",
       "lean_statement_sha256": "62f57e689cbe0498a4d485aa50823e5ab664bf8b9feed7e879fb090baa58317a",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_p11_0x665_no_long_junction_walk_nonvacuous",

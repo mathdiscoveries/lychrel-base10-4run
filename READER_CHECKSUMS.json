@@ -3,6 +3,86 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "0cb1bf759b1056526649c45a09d876d39e0a24509b21dd8c48641daa5095632e",
+      "source_lines": 39,
+      "reader_sha256": "8cef3e140e464dd1e59929ca3fadf57772c46999b7de19bbc449d53c7bae93c8",
+      "reader_lines": 39,
+      "summary": "metadata and documentation clarification"
+    },
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "be7bf954196520140e7d3595a7c7d4551a6ae02761784bdc3c06e94f22bd5982",
+      "source_lines": 824,
+      "reader_sha256": "752734ddc736e79650ef04a3cdb93ff5a639c6cc29aec0523476d87c8f1477d5",
+      "reader_lines": 824,
+      "summary": "comment-only docstring clarification"
+    },
+    {
+      "path": "LychrelBase10NoGo/AllWidthObstruction.lean",
+      "source_sha256": "b12519a72b91f2c70c4f1c5bae73121e70b197114473414bd722f0c1fb7b9966",
+      "source_lines": 4766,
+      "reader_sha256": "6ba23774e5fb0aca7c8215e30a4d7975f017a71dd6917d9beb4c288c9e4ada09",
+      "reader_lines": 4771,
+      "summary": "comment-only docstring clarification"
+    },
+    {
+      "path": "LychrelBase10NoGo/BandRigidity.lean",
+      "source_sha256": "046c1bb7297a9eec0e4ac3392056286504ec58d42f037d0b60cd41b02bd99af0",
+      "source_lines": 3203,
+      "reader_sha256": "a913394ce24e729f3efd8487aa05c15ecaa8cc2f820391a44160e675a6c0d24b",
+      "reader_lines": 3207,
+      "summary": "comment-only docstring clarification"
+    },
+    {
+      "path": "LychrelBase10NoGo/Defs.lean",
+      "source_sha256": "a2055448934232d218e2c09c4abd0c6d93b7dc755bf6f4c6f29284c13bda149a",
+      "source_lines": 658,
+      "reader_sha256": "6c83c4aaf3347fd21132d245714c520bbc6d1337cf8cccefcfec1ddfa2694381",
+      "reader_lines": 660,
+      "summary": "comment-only docstring clarification"
+    },
+    {
+      "path": "LychrelBase10NoGo/MainTheorems.lean",
+      "source_sha256": "651d749a78ab606e97a2bec6e3cb853dc53b5fc30d2300d38ebc69e71e5ebbea",
+      "source_lines": 694,
+      "reader_sha256": "ef58fdafe0bcd25b529c9281ffafa56ad3d302346cee2da2d3b3201c2e746ec3",
+      "reader_lines": 695,
+      "summary": "comment-only docstring clarification"
+    },
+    {
+      "path": "LychrelBase10NoGo/ModNineCharge.lean",
+      "source_sha256": "8c1bf89b88cb24c490b9d61f991874f7bb8995e96d39c8d0bc3c5790748ca617",
+      "source_lines": 371,
+      "reader_sha256": "4fc772e107f7902773cadb954a3f74230e5cf17eb6e5f63c0a625fd79f936a54",
+      "reader_lines": 373,
+      "summary": "comment-only docstring clarification"
+    },
+    {
+      "path": "LychrelBase10NoGo/README.md",
+      "source_sha256": "f78d9821f8dd215765740c8b57125590140692927b29c4d8f420c5f2a046abf4",
+      "source_lines": 111,
+      "reader_sha256": "407bdf7c1f6aed647871e38991d1b84bfc97cb4f33ff61fda914d0669a9d5451",
+      "reader_lines": 113,
+      "summary": "metadata and documentation clarification"
+    },
+    {
+      "path": "LychrelBase10NoGo/Sanity.lean",
+      "source_sha256": "4f346ea0f7f3929bfa83f9ffc4a39715ed4ce0d7b83f5bd85f3cea40f7a8baea",
+      "source_lines": 1113,
+      "reader_sha256": "85598bf5e70cac4f0b8ca8673e354218f90df04a229adfb347ec3c1517a49ef7",
+      "reader_lines": 1113,
+      "summary": "comment-only docstring clarification"
+    },
+    {
+      "path": "LychrelBase10NoGo/SpaceTimeSFT.lean",
+      "source_sha256": "6b9400177441842897b020467d4576e615ced475c49f8f33d308ad2b1ab607f0",
+      "source_lines": 1380,
+      "reader_sha256": "0ac56a752df63239b81f70e7c6af061d768c8c90cb24c05875a1005615f7e4b3",
+      "reader_lines": 1382,
+      "summary": "comment-only docstring clarification"
+    },
+    {
       "path": "LychrelBase10NoGo/fidelity-packet.json",
       "source_sha256": "8dd522cfbe7fb021ec8a0f37936b00ae932e015284d980fbb8f974bb01976a7a",
       "source_lines": 1707,
@@ -14,7 +94,7 @@
       "path": "LychrelBase10NoGo/fidelity.json",
       "source_sha256": "861ad0bb38e4c982640094e01a0718066846a092f3d3f23595ffe15a7e4bdcd1",
       "source_lines": 596,
-      "reader_sha256": "d975cde8f83b1a5b24e5fccd55493fb86a93d21e691f532b6cbf0a16c604be20",
+      "reader_sha256": "763cf8a762023acb89d9952e9d580ed52d49b43b963ae8a338737de74f39b909",
       "reader_lines": 544,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
@@ -22,7 +102,7 @@
       "path": "LychrelBase10NoGo/receipt.json",
       "source_sha256": "92a3b4bfc00ad563ea919515e095845780a0115a23049b1435ae6b2f1b3fb443",
       "source_lines": 6149,
-      "reader_sha256": "9b569fc24e1f24b8685c1382460d03afa2cfefb5b5905c29de8a4ab2d2480c95",
+      "reader_sha256": "0dd01afddbc60cf01e12c2e710c6995cd7978e1ae8154fa871fdd6461226962f",
       "reader_lines": 6135,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
@@ -30,9 +110,17 @@
       "path": "README.md",
       "source_sha256": "3365ca45e18cb65b882c71cc5c400574bb00afb552f253a972b07d33fb8bd726",
       "source_lines": 31,
-      "reader_sha256": "13600f5b7c8d670093208f8611874cc736ed993bcdbd7592b8e3265fe8c3417e",
+      "reader_sha256": "5f780bf4e40149d35a537b762b1585fd674dc07cae6ff8efa13f3a0f533b4d34",
       "reader_lines": 33,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "73fced9e9642b006146de0b31a1925696eb61c854d7e5faeb686fe17098aec8d",
+      "source_lines": 162,
+      "reader_sha256": "f5e5a4db698cea0b6e571d9b5a29f4d1d75fabdcd0eb32588edacca0b55574fd",
+      "reader_lines": 162,
+      "summary": "metadata and documentation clarification"
     },
     {
       "path": "lake-manifest.json",

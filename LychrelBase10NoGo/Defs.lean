@@ -15,10 +15,10 @@ public import Mathlib.Tactic
 /-!
 # Shared Specification Definitions (`LychrelBase10NoGo.Defs`)
 
-Byte-for-byte verbatim copy of the specification definitions, structures, inductives,
-and abbreviations from `Challenge.lean` (identical public imports, `@[expose] public section`,
-namespace scope, and declaration order) so that Palomar Comparator kernel-`Expr` checks
-match `Challenge.lean` and `Solution.lean` identically.
+Specification definitions, structures, inductives, and abbreviations matching `Challenge.lean`
+declaration code modulo formatting and documentation comments (same public imports,
+`@[expose] public section`, namespace scope, and declaration order) so that Palomar Comparator
+kernel-`Expr` checks match `Challenge.lean` and `Solution.lean` identically.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 -/
@@ -624,10 +624,12 @@ def as4Base2FourRunTemplate (m0 : ℕ) : KRunTemplate where
     | 0 => 1
     | _ => 2
 
-/-- External compute-scale finite-automaton certificate interface for the high-state cyclic
-BFS sweeps (`18,061–244,785` states across `p ∈ {8, 11, 12, 14, 15}`). Every field is an
-atomic finite-automaton reachability fact verified independently by the dual-blind C/Python
-BFS engines (`m1_automaton.c` and `blind_automaton.c`). -/
+/-- Hypothesis bundle for the conditional `1 ≤ p ≤ 15` exclusion
+(`base10_no_krun_template_le_15_nogo`). The four fields are unproved atomic finite-automaton
+reachability predicates over `p ∈ {8, 11, 12, 14, 15}` (selected searches of
+`18,061–244,785` states). The companion preprint and archive report external C/Python BFS
+checks of these predicates; the external engines and receipts are absent from this pinned
+submission, so those reported results cannot be independently confirmed from this record. -/
 structure HighStateAutomatonCerts10Spec : Prop where
   outer_p8_p14_p15_empty :
     ∀ p ∈ ({8, 14, 15} : Finset ℕ), ∀ ov ∈ canonEndTrueNecklaces p,

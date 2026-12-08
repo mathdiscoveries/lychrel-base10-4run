@@ -7,7 +7,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 358,
+      "line": 303,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.KRunTemplate.IsOuterProp10",
       "snippet": "let ik : Fin T.k := ⟨T.k - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.lt_succ_of_lt Nat.zero_lt_one) hk) Nat.zero_lt_one⟩",
@@ -34,7 +34,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 296,
+      "line": 252,
       "kind": "division_operator",
       "declaration": "LychrelBase10NoGo.Step2PhaseRel",
       "snippet": "let naEv := (s0 + τIn.aEv) / b",
@@ -63,7 +63,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 83,
+      "line": 73,
       "kind": "division_operator",
       "declaration": "LychrelBase10NoGo.addLSBAux",
       "snippet": "let res := addLSBAux b as ds (s / b)",
@@ -88,7 +88,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 718,
+      "line": 615,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.base10_non_extremal_prop_obstruction",
       "snippet": "T.runDigit ⟨T.k - 1, Nat.sub_lt hV.2.1 Nat.zero_lt_one⟩ = 9)",
@@ -102,7 +102,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 964,
+      "line": 789,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.base10_p11_0x665_no_long_junction_walk",
       "snippet": "(9 - 9 * (if base10P11ABits.getLastD false then 1 else 0))",
@@ -116,7 +116,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 976,
+      "line": 797,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.base10_p12_streams_no_long_junction_walk",
       "snippet": "(9 - 9 * (if aBits.getLastD false then 1 else 0))",
@@ -130,7 +130,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 463,
+      "line": 392,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.buildSymPhasesAux",
       "snippet": "if 2 * d == b - 1 then none",
@@ -141,7 +141,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 569,
+      "line": 485,
       "kind": "division_operator",
       "declaration": "LychrelBase10NoGo.canonEndTrueNecklaces",
       "snippet": "let prefixes := genBitVecs (p - 1) (p / 2 - 1)",
@@ -156,7 +156,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 569,
+      "line": 485,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.canonEndTrueNecklaces",
       "snippet": "let prefixes := genBitVecs (p - 1) (p / 2 - 1)",
@@ -170,7 +170,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 219,
+      "line": 186,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.coRefineFuel",
       "snippet": "coRefineFuel fuel xs (⟨y.digit, y.slope - x.slope, y.const - x.const⟩ :: ys)",
@@ -181,7 +181,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 707,
+      "line": 607,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.even_base_band_rigidity_fast",
       "snippet": "(((∀ t ≤ p, (u t = 0 ∧ v t = T.b - 1) ∨ (u t = T.b - 1 ∧ v t = 0)) ∧ u 0 ≠ v 0) ∨",
@@ -195,7 +195,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 374,
+      "line": 316,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.exteriorCarryChargeMod9",
       "snippet": "(2 : ZMod 9) ^ (p - 1 - t) *",
@@ -209,7 +209,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 455,
+      "line": 385,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.isOuterPropHit",
       "snippet": "(ph.a ≤ 1) && (ph.c == 1 - ph.a) && (!o || (ph.pBuf == (b - 1) * ph.a)) &&",
@@ -220,7 +220,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 490,
+      "line": 415,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.junctionRootState",
       "snippet": "let u0 := (b - 1) * aLast",
@@ -234,7 +234,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 823,
+      "line": 692,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.mod9_charge_quantization_obstruction",
       "snippet": "(hne : ((2 : ZMod 9) ^ p - 1) * digitSumMod9 (T.evalWord T.m0) ≠",
@@ -287,7 +287,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 832,
+      "line": 698,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.mod9_slope_quantization_obstruction",
       "snippet": "(hne : ((2 : ZMod 9) ^ p - 1) * T.innerSlopeMod9 ≠ 0 ∨",
@@ -301,7 +301,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 761,
+      "line": 647,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.outer_max_max_impossible",
       "snippet": "¬ (T.runDigit ⟨0, hV.2.1⟩ = T.b - 1 ∧",
@@ -329,7 +329,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 754,
+      "line": 642,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.outer_zero_zero_impossible",
       "snippet": "T.runDigit ⟨T.k - 1, Nat.sub_lt hV.2.1 Nat.zero_lt_one⟩ = 0)",
@@ -343,7 +343,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 732,
+      "line": 624,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.palindromic_slope_band_rigidity",
       "snippet": "((T.runDigit j = 0 ∧ T.runDigit j.rev = T.b - 1) ∨",
@@ -371,7 +371,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 944,
+      "line": 774,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.slope_budget_p11_lambda4",
       "snippet": "((3 ≤ k ∨ (k = 2 ∧ slope ⟨0, hk⟩ ≠ slope ⟨k - 1, Nat.sub_lt hk Nat.zero_lt_one⟩)) →",
@@ -385,7 +385,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 954,
+      "line": 781,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.slope_budget_p12_lambda3",
       "snippet": "¬ (k = 2 ∧ slope ⟨0, hk⟩ = slope ⟨k - 1, Nat.sub_lt hk Nat.zero_lt_one⟩) ∧",
@@ -399,7 +399,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 408,
+      "line": 344,
       "kind": "division_operator",
       "declaration": "LychrelBase10NoGo.stepPhasesList",
       "snippet": "let aNext := (s + ph.a) / b",
@@ -410,7 +410,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 241,
+      "line": 205,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase10NoGo.symAddOneB",
       "snippet": "if Nat.beq s (b - 1) then",
@@ -4261,29 +4261,29 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "LychrelBase10NoGo/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "5159adb1a855af5452f09d9d9fdee95f3c0ffee6541d0b386d28ee930c785ca1",
+  "sources_sha256": "57aefcf8e8978ab8872b3ef6521ba58cc5dcfb6def18df79cbcb7c054bdecc64",
   "per_file_sha256": {
     "LychrelBase10NoGo.lean": "2c888009e207c585631a4cc5f46e3572a9092f80f6edacc8a2c2cdb8a3293a71",
-    "LychrelBase10NoGo/AllWidthObstruction.lean": "b12519a72b91f2c70c4f1c5bae73121e70b197114473414bd722f0c1fb7b9966",
-    "LychrelBase10NoGo/BandRigidity.lean": "046c1bb7297a9eec0e4ac3392056286504ec58d42f037d0b60cd41b02bd99af0",
-    "LychrelBase10NoGo/Defs.lean": "a2055448934232d218e2c09c4abd0c6d93b7dc755bf6f4c6f29284c13bda149a",
-    "LychrelBase10NoGo/MainTheorems.lean": "651d749a78ab606e97a2bec6e3cb853dc53b5fc30d2300d38ebc69e71e5ebbea",
-    "LychrelBase10NoGo/ModNineCharge.lean": "8c1bf89b88cb24c490b9d61f991874f7bb8995e96d39c8d0bc3c5790748ca617",
-    "LychrelBase10NoGo/Sanity.lean": "4f346ea0f7f3929bfa83f9ffc4a39715ed4ce0d7b83f5bd85f3cea40f7a8baea",
-    "LychrelBase10NoGo/SpaceTimeSFT.lean": "6b9400177441842897b020467d4576e615ced475c49f8f33d308ad2b1ab607f0",
+    "LychrelBase10NoGo/AllWidthObstruction.lean": "6ba23774e5fb0aca7c8215e30a4d7975f017a71dd6917d9beb4c288c9e4ada09",
+    "LychrelBase10NoGo/BandRigidity.lean": "a913394ce24e729f3efd8487aa05c15ecaa8cc2f820391a44160e675a6c0d24b",
+    "LychrelBase10NoGo/Defs.lean": "6c83c4aaf3347fd21132d245714c520bbc6d1337cf8cccefcfec1ddfa2694381",
+    "LychrelBase10NoGo/MainTheorems.lean": "ef58fdafe0bcd25b529c9281ffafa56ad3d302346cee2da2d3b3201c2e746ec3",
+    "LychrelBase10NoGo/ModNineCharge.lean": "4fc772e107f7902773cadb954a3f74230e5cf17eb6e5f63c0a625fd79f936a54",
+    "LychrelBase10NoGo/Sanity.lean": "85598bf5e70cac4f0b8ca8673e354218f90df04a229adfb347ec3c1517a49ef7",
+    "LychrelBase10NoGo/SpaceTimeSFT.lean": "0ac56a752df63239b81f70e7c6af061d768c8c90cb24c05875a1005615f7e4b3",
     "LychrelBase10NoGo/Verify.lean": "2b155a35fc34c2f7c676f0d50291e76693d96038e5c02e81c6aad794b1d303e9"
   },
   "inputs_sha256": {
     "LychrelBase10NoGo/Verify.lean": "2b155a35fc34c2f7c676f0d50291e76693d96038e5c02e81c6aad794b1d303e9",
     "LychrelBase10NoGo.lean": "2c888009e207c585631a4cc5f46e3572a9092f80f6edacc8a2c2cdb8a3293a71",
-    "LychrelBase10NoGo/AllWidthObstruction.lean": "b12519a72b91f2c70c4f1c5bae73121e70b197114473414bd722f0c1fb7b9966",
-    "LychrelBase10NoGo/BandRigidity.lean": "046c1bb7297a9eec0e4ac3392056286504ec58d42f037d0b60cd41b02bd99af0",
-    "LychrelBase10NoGo/Defs.lean": "a2055448934232d218e2c09c4abd0c6d93b7dc755bf6f4c6f29284c13bda149a",
-    "LychrelBase10NoGo/MainTheorems.lean": "651d749a78ab606e97a2bec6e3cb853dc53b5fc30d2300d38ebc69e71e5ebbea",
-    "LychrelBase10NoGo/ModNineCharge.lean": "8c1bf89b88cb24c490b9d61f991874f7bb8995e96d39c8d0bc3c5790748ca617",
-    "LychrelBase10NoGo/SpaceTimeSFT.lean": "6b9400177441842897b020467d4576e615ced475c49f8f33d308ad2b1ab607f0",
+    "LychrelBase10NoGo/AllWidthObstruction.lean": "6ba23774e5fb0aca7c8215e30a4d7975f017a71dd6917d9beb4c288c9e4ada09",
+    "LychrelBase10NoGo/BandRigidity.lean": "a913394ce24e729f3efd8487aa05c15ecaa8cc2f820391a44160e675a6c0d24b",
+    "LychrelBase10NoGo/Defs.lean": "6c83c4aaf3347fd21132d245714c520bbc6d1337cf8cccefcfec1ddfa2694381",
+    "LychrelBase10NoGo/MainTheorems.lean": "ef58fdafe0bcd25b529c9281ffafa56ad3d302346cee2da2d3b3201c2e746ec3",
+    "LychrelBase10NoGo/ModNineCharge.lean": "4fc772e107f7902773cadb954a3f74230e5cf17eb6e5f63c0a625fd79f936a54",
+    "LychrelBase10NoGo/SpaceTimeSFT.lean": "0ac56a752df63239b81f70e7c6af061d768c8c90cb24c05875a1005615f7e4b3",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+    "lake-manifest.json": "97a855c04421017fde322d72203128106b661ce13d14f61aa10e6f2007804a0d"
   },
   "per_file_code_signatures": {
     "LychrelBase10NoGo.lean": {
@@ -5914,7 +5914,7 @@
   },
   "config_sha256": {
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lake-manifest.json": "97a855c04421017fde322d72203128106b661ce13d14f61aa10e6f2007804a0d",
     "lakefile.toml": "3bfe2c138c9e77671ecc860aa3041245f8e83f412e47ed501cc9c32862039fd0"
   },
   "allow_native_decide": false,

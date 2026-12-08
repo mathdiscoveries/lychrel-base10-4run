@@ -36,22 +36,26 @@ Summary of main theorems proved in this module:
 3. **Pure-Kernel Exhaustion of 10 Complete Periods (`base10_no_krun_small_tree_periods`,
    `p ∈ {1, 2, 3, 4, 5, 6, 7, 9, 10, 13}` — 100% UNCONDITIONAL)** + **`p = 8` Non-`(01)^4`
    (`base10_p8_non_alt01_outer_empty`)**:
-   Unconditional kernel proof (`decide`, zero `native_decide`) across **all `1,004` canonical
-   necklaces** at `p ∈ {1, 2, 3, 4, 5, 6, 7, 9, 10, 13}` that **no** closed Base-10 `k`-run
-   template of **any** block widths exists at any of those 10 periods, plus `21 / 22` canonical
-   necklaces with `2Λ ≤ 8` at `p = 8` (leaving only `(01)^4` there).
+   Unconditional kernel proof (`decide`, zero `native_decide`) across **all `435` canonical
+   positive-weight end-`true` necklaces satisfying `2Λ ≤ p`** at `p ∈ {2, 3, 4, 5, 6, 7, 9, 10, 13}`
+   (with `p = 1` excluded separately by the carry-budget theorem `base10_no_krun_period_1`) that
+   **no** closed Base-10 `k`-run template of **any** block widths exists at any of those 10 periods,
+   plus `21 / 22` canonical necklaces with `2Λ ≤ 8` at `p = 8` (leaving only `(01)^4` there).
 4. **Pure-Kernel Verification of Base-10 `p = 11, 12` Outer Witnesses, Strict-Tree Junction
    Elimination, & Positive Calibration Controls (`base10_p11_p12_outer_witnesses_verified`,
    `base10_p11_0x665_no_junction_walk`, `base10_p12_streams_no_junction_walk`,
    `seal_1996_base4_cycle2_verified`, `duncan_base2_tworun_verified`,
    `as4_base2_fourrun_zerodrift_verified`)**:
-   Constructs genuine `ValidOuterWalk`s for the 29-digit `p = 11` (`Λ = 4`) and 53-digit `p = 12`
-   (`Λ = 3`, Shadow `as4` Catch #3) `OUTER_PROP` witnesses, proves via strict-tree exhaustion that
-   **no** `ValidJunctionWalk` of length `≥ 5` (`p = 11`) or `≥ 4` (`p = 12`) exists on any of the
-   surviving streams (killing all `k ≥ 3` 3-run/4-run firewall families and asymmetric `k = 2`),
-   and verifies David Seal's (1996) Base-4 `CYCLE2` family (`p = 6, Δ = 3`), Duncan's Base-2 2-run
-   family (`p = 4, Δ = 1`), and Shadow `as4`'s Base-2 4-run zero-drift inner-shield family
-   (`p = 4, Δ = 1`).
+   Constructs genuine `ValidOuterWalk`s for the 29-column `p = 11` (`Λ = 4`) and 53-column `p = 12`
+   (`Λ = 3`) `OUTER_PROP` witnesses, proves unconditionally via strict-tree exhaustion that
+   **no** `ValidJunctionWalk` of length `≥ 5` (`p = 11`) or `≥ 4` (`p = 12`) exists on those
+   specified streams (`d_buf = 1`, eliminating all `k ≥ 3` 3-run/4-run firewall families and
+   asymmetric `k = 2` templates on those streams; establishing that those streams exhaust all
+   possible outer hits at `p = 11` and `p = 12` requires the corresponding
+   `HighStateAutomatonCerts10Spec` hypotheses `outer_p11_unique` and `outer_p12_unique`),
+   and verifies David Seal's (1996) Base-4 `CYCLE2` family (`p = 6, Δ = 3`, validity and closure),
+   Duncan's Base-2 2-run family (`p = 4, Δ = 1`), and the Base-2 two-growing-run zero-drift
+   inner-shield family (`p = 4, Δ = 1`, validity and closure).
 5. **Master `1 ≤ p ≤ 15` All-Width No-Go (`base10_no_krun_template_le_15`)**:
    Combines all unconditional kernel proofs above — including unconditional pure-kernel
    `p = 11, 12` `d_buf = 1` junction-walk extraction (`extract_junction_walk_dbuf1`) and
@@ -2575,9 +2579,9 @@ private theorem p11_p12_det_witnesses_bool :
       base10P12DetWitness = true := by
   decide
 
-/-- **Kernel verification of the 29-digit `p = 11` and 53-digit `p = 12` Base-10 `OUTER_PROP`
+/-- **Kernel verification of the 29-column `p = 11` and 53-column `p = 12` Base-10 `OUTER_PROP`
 witnesses (`base10_p11_p12_outer_witnesses_verified`)**: both paths induce genuine `ValidOuterWalk`s
-from `outerRootState` to `isOuterPropHit 10 = true`! -/
+from `outerRootState` to `isOuterPropHit 10 = true`. -/
 theorem base10_p11_p12_outer_witnesses_verified :
     (∃ stEnd11,
       (base10P11DetWitness.map Prod.fst).length = 29 ∧
@@ -2962,10 +2966,10 @@ theorem symWordIterFast_eq (b : ℕ) :
     rw [htop]
     exact symWordIterFast_eq b t _
 
-/-- **David Seal's (1996) 13-digit Base-4 `CYCLE2` 1-run Lychrel family** (`m1-report.md` §5.1
-Plant #6):
+/-- **David Seal's (1996) Base-4 `CYCLE2` 1-run family** (two 13-digit fixed blocks flanking `1^m`):
 `W_{b=4}(m) = (2133010213211 1^m 1113213003312)_4` closes symbolically in `p = 6` reverse-and-add
-steps with parameter growth `Δ = 3`! -/
+steps with parameter growth `Δ = 3` (template validity and six-step closure are verified here;
+phase-by-phase palindrome avoidance is not proved). -/
 def seal1996Base4Segs : List Seg :=
   coalesceSegs
     (blockToSegs [2, 1, 3, 3, 0, 1, 0, 2, 1, 3, 2, 1, 1] ++
@@ -4732,15 +4736,16 @@ private theorem base10_p12_nogo_of_certs (hCert : HighStateAutomatonCerts10Spec)
   omega
 
 /-- **Theorem 4 Master All-Width Base-10 `k`-Run No-Go (`base10_no_krun_template_le_15`,
-`m1-report.md` §3 & Shadow `as4` Theorem 4)**:
+conditional on `HighStateAutomatonCerts10Spec`)**:
 Combining our unconditional kernel proofs across `p ∈ {1, 2, 3, 4, 5, 6, 7, 9, 10, 13}`, `2Λ ≤ p`
-for all `p ≥ 1`, the strict-tree `p = 11, 12` `d_buf = 1` junction eliminations, and the
-unconditional pure-kernel `p = 11, 12` junction-walk and center-slice soundness reductions
-(`extract_junction_walk_dbuf1`, `extract_center_hit_dbuf2`) with the purely atomic finite-automaton
-BFS certificates `HighStateAutomatonCerts10Spec` on the remaining high-state sweeps
-(`p ∈ {8, 11, 12, 14, 15}`), **NO** valid closed Base-10 `k`-run (`k ≥ 1`) periodic Lychrel
-template exists for **ANY** period `1 ≤ p ≤ 15`, **ANY** positive slope vector `(c_1, ..., c_k)`,
-**ANY** `Δ ≥ 1`, and **ALL** finite blocks `A_0, ..., A_k` of **arbitrary unbounded lengths**! -/
+for all `p ≥ 1`, the strict-tree `p = 11, 12` `d_buf = 1` junction eliminations, the
+unconditional pure-kernel `p = 11, 12` `d_buf = 1` junction-walk soundness reduction
+(`extract_junction_walk_dbuf1`), and the unconditional pure-kernel `p = 11` `d_buf = 2`
+center-slice soundness reduction (`extract_center_hit_dbuf2`) with the four purely atomic
+finite-automaton BFS hypotheses in `HighStateAutomatonCerts10Spec` on the remaining high-state
+sweeps (`p ∈ {8, 11, 12, 14, 15}`), no valid closed Base-10 `k`-run (`k ≥ 1`) periodic Lychrel
+template exists for any period `1 ≤ p ≤ 15`, any positive slope vector `(c_1, ..., c_k)`,
+any `Δ ≥ 1`, and any finite blocks `A_0, ..., A_k` of arbitrary unbounded lengths. -/
 theorem base10_no_krun_template_le_15 (hCert : HighStateAutomatonCerts10Spec)
     {T : KRunTemplate} {p Δ : ℕ}
     (hV : T.Valid) (hb10 : T.b = 10) (hCl : T.Closes p Δ)

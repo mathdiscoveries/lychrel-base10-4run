@@ -36,8 +36,9 @@ arbitrary finite boundary/junction/center widths `|A_0|, ..., |A_k| ∈ ℕ`, ze
    `base6_alt01_closed_walk_every_r`)**:
    In Base 6, `P2Edge 6` admits the explicit period-1 self-looping vertices
    `((5, 4), (2, 1), (2, 2))` and `((5, 4), (2, 1), (2, 3))`, proving that `(01)^r` / `(10)^r`
-   survives at column depth 3 for **every** `r ≥ 1` (including Base-6 Lychrel period `p = 12,
-   r = 6` where `4 ∤ 6`).
+   survives at column depth 3 for **every** `r ≥ 1` (including the 3-column SFT graph at
+   `p = 12, r = 6` where `4 ∤ 6`; this establishes graph-level survival in `P_2` rather than
+   numerical template existence).
 -/
 
 @[expose] public section
@@ -1370,9 +1371,10 @@ theorem base6_alt01_fixed_point_exists :
   ⟨p2Edge_of_hasP2EdgeBool (by decide),
    p2Edge_of_hasP2EdgeBool (by decide)⟩
 
-/-- **Theorem 2 Part 3b (`base6_alt01_closed_walk_every_r`, `m1-report.md` §2)**:
-In Base 6, a valid `r`-periodic closed walk in `P2Edge 6` exists for **EVERY** `r ≥ 1`
-(specifically including Base-6 Lychrel period `p = 12, r = 6` where `4 ∤ 6`)! -/
+/-- **Theorem 2 Part 3b (`base6_alt01_closed_walk_every_r`)**:
+In Base 6, a valid `r`-periodic closed walk in `P2Edge 6` exists for **every** `r ≥ 1`
+(including the 3-column SFT graph at `p = 12, r = 6` where `4 ∤ 6`; this establishes
+graph-level survival in `P2Edge 6` alone, not numerical Lychrel template existence). -/
 theorem base6_alt01_closed_walk_every_r {r : ℕ} (hr : 1 ≤ r) :
     ∃ γ : ℕ → P2Vert, IsClosedP2Walk 6 r γ :=
   ⟨fun _ => base6SelfLoopA, hr, fun _ => rfl, fun _ => base6_alt01_fixed_point_exists.1⟩
