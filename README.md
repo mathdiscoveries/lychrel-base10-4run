@@ -30,4 +30,4 @@ lake build
 
 Generated and checked by AI systems. Local Lean 4 kernel build, axiom-check, and specification-comparison results are recorded in `LychrelBase10NoGo/receipt.json` (no completed Palomar mechanical report is pinned here; package not yet submitted to the Palomar Registry). No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline upon submission.
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `source_sha256` records reader-copy edits, and `dossier_sha256` records Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts are reissued on each recertification, so their digests can differ from the printed ones.

@@ -15,10 +15,10 @@ public import Mathlib.Tactic
 /-!
 # Shared Specification Definitions (`LychrelBase10NoGo.Defs`)
 
-Specification definitions, structures, inductives, and abbreviations matching `Challenge.lean`
-declaration code modulo formatting and documentation comments (same public imports,
-`@[expose] public section`, namespace scope, and declaration order) so that Palomar Comparator
-kernel-`Expr` checks match `Challenge.lean` and `Solution.lean` identically.
+Byte-for-byte verbatim copy of the specification definitions, structures, inductives,
+and abbreviations from `Challenge.lean` (identical public imports, `@[expose] public section`,
+namespace scope, and declaration order) so that Palomar Comparator kernel-`Expr` checks
+match `Challenge.lean` and `Solution.lean` identically.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 -/
