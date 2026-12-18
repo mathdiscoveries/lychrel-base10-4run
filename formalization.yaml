@@ -51,6 +51,24 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Archival record of the classical binary 2-run Lychrel family (10 1^m 01 0^m)_2 (Duncan / Sprague / Brockhaus) included as positive calibration control `duncan_base2_tworun_lychrel`."
+  - title: "lychrel-self-similar: Base-10 Self-Similar Lychrel Template Exhaustions"
+    authors:
+      - "Y. Kusayama"
+    id: "https://github.com/dew-web/lychrel-self-similar"
+    type: other
+    location: "https://github.com/dew-web/lychrel-self-similar (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior repository establishing base-10 2-run PROP exhaustion (p <= 23) and 1-run uniform exhaustion (p <= 22). Direct antecedent to Theorem 4; this package introduces independent unfolded k-run carry-transducer definitions across all bases b >= 2, proving even-base band rigidity (Theorem 1), Base-10 vs Base-6 period-8 SFT separation (Theorem 2), all-period OUTER_PROP mod-9 quantization (Theorem 3), and all-width 1 <= p <= 15 exclusions (Theorem 4: 10 complete periods and 21/22 of p = 8 unconditional, plus master 1 <= p <= 15 conditional on HighStateAutomatonCerts10Spec)."
+  - title: "p196-algorithm: Folded-Pairword Carry Budget and Mod-9 Constraints for Base-10 Lychrel Templates"
+    authors:
+      - "taco-jpg"
+    id: "https://github.com/taco-jpg/p196-algorithm"
+    type: other
+    location: "https://github.com/taco-jpg/p196-algorithm (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Prior repository with Lean 4 formalizations (including CertificateCarryBudget.lean) establishing folded-pairword 2*Lambda <= p, 6-cycle mod-9 bounds (p >= 36), pairword projection W4 / (01)^r -> 8 | p, and K = 7 window-relaxation exclusions on p in {11, 12, 22}. Direct antecedent to Proposition 22 (2*Lambda <= p), Theorem 2, Theorem 3, and Theorem 4; this package uses independent unfolded digit-level k-run definitions and extends the analysis to arbitrary k-run templates across even bases, unfolded depth-3 SFT with Base-6 contrast, all-period OUTER_PROP mod-9 quantization, and unfolded strict-tree carry-transducer exclusions across 1 <= p <= 15."
 
 related_formalizations:
   - id: "https://github.com/taco-jpg/p196-algorithm"
@@ -71,15 +89,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, LychrelBase10NoGo/Verify.lean, and local specification comparison recorded in LychrelBase10NoGo/receipt.json) and Comparator configuration for Palomar submission; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud VM"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build, Verify.lean, and the local specification-comparison check recorded in LychrelBase10NoGo/receipt.json) and Palomar Comparator verification takes place in the Palomar submission pipeline."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build, Verify.lean axiom checks, and the local specification-comparison check recorded in LychrelBase10NoGo/receipt.json) performed local mechanical checking; independent Palomar Comparator verification takes place upon submission to the Palomar Registry (no completed Palomar mechanical report is pinned in this repository). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "33 of the 34 declarations selected by Comparator are proved unconditionally in pure-kernel Lean 4 (zero sorry, zero native_decide, standard axioms only), including the buffer-one long-walk exclusions at p = 11 and p = 12 (`base10_p11_0x665_no_long_junction_walk` and `base10_p12_streams_no_long_junction_walk`). Separately, the buffer-one junction soundness reduction at p = 11 and 12 and the period-11 buffer-two center soundness reduction are proved unconditionally in pure-kernel Lean 4 as supporting lemmas in `LychrelBase10NoGo/AllWidthObstruction.lean` (not counted among the 33 Comparator-selected declarations). The 34th Comparator-selected theorem (`base10_no_krun_template_le_15_nogo`) explicitly takes `HighStateAutomatonCerts10Spec` as a named hypothesis containing four purely atomic finite-automaton BFS reachability facts (`outer_p8_p14_p15_empty`, `outer_p11_unique`, `outer_p12_unique`, `p11_center_empty`; selected high-state searches of 18,061-244,785 states within the 2,138-necklace domain at p in {8, 11, 12, 14, 15}, where the p = 8 field ranges over all 22 representatives even though `base10_p8_non_alt01_outer_empty` already proves 21 unconditionally) that exceed pure-kernel unmemoized tree whnf without native_decide. External C/Python checks of these four reachability hypotheses are reported in the companion preprint (https://doi.org/10.5281/zenodo.24802023) and companion archive (https://mathdiscoveries.org/results/lychrel-base10-4run), but the external engines, receipts, and barrier notes referenced in `LychrelBase10NoGo/fidelity.json` are absent from this Lean repository snapshot; accordingly, they are reported external checks whose results cannot be independently confirmed from the supplied record. Higher-period experimental sweeps at p in {16, 22, 24} are excluded from the formalized statements. No claim settles whether 196 or any base-10 integer is Lychrel."
 
@@ -87,7 +104,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via LychrelBase10NoGo/Verify.lean (248 public theorems and lemmas across the proved library modules), LychrelBase10NoGo/Sanity.lean (200 theorems in Sanity.lean: 81 affirmative definition tests, 81 negative definition tests, 27 non-vacuity witnesses, and 11 private helper theorems), and local kernel specification comparison recorded in LychrelBase10NoGo/receipt.json (PASS; 211 declarations compared with 0 mismatches; Solution.lean and the supporting LychrelBase10NoGo library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 34 sorry placeholders; no completed Palomar mechanical report is pinned in this repository). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline upon submission. An automated statement-fidelity assessment mapped the 34 formal Lean theorem statements against their informal mathematical statements; the pinned LychrelBase10NoGo/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via LychrelBase10NoGo/Verify.lean (248 public theorems and lemmas across the proved library modules), LychrelBase10NoGo/Sanity.lean (200 theorems in Sanity.lean: 81 affirmative definition tests, 81 negative definition tests, 27 hypothesis-satisfiability witnesses, and 11 private helper theorems), and local kernel specification comparison recorded in LychrelBase10NoGo/receipt.json (PASS; 211 declarations compared with 0 mismatches; Solution.lean and the supporting LychrelBase10NoGo library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 34 sorry placeholders; no completed Palomar mechanical report is pinned in this repository). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline upon submission. An automated statement-fidelity assessment mapped the 34 formal Lean theorem statements against their informal mathematical statements; the pinned LychrelBase10NoGo/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "LychrelBase10NoGo"
