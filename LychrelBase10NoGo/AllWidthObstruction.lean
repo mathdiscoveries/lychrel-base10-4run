@@ -10,7 +10,10 @@ public import LychrelBase10NoGo.Defs
 public import LychrelBase10NoGo.BandRigidity
 public import LychrelBase10NoGo.SpaceTimeSFT
 public import LychrelBase10NoGo.ModNineCharge
-public import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Theorem 4 & Shadow `as4`: Universal Carry-Transducer Semantics & All-Width Base-10 No-Go (`1 ≤ p ≤ 15`)

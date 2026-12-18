@@ -79,7 +79,7 @@ related_formalizations:
     note: "Prior repository by Y. Kusayama (2026) proving 2-run PROP exhaustion (p <= 23) and 1-run uniform exhaustion (p <= 22) in base 10. This package uses independent Lean 4 unfolded carry-transducer definitions covering arbitrary k-run (k >= 1) 1-parameter templates across all bases b >= 2, proving unconditional even-base band rigidity, Base-10 vs Base-6 period-8 SFT separation, mod-9 quantization, and a conditional all-width 1 <= p <= 15 no-go assuming HighStateAutomatonCerts10Spec."
 
 status:
-  scope: "Lean 4 + Mathlib formalization whose Solution.lean and supporting LychrelBase10NoGo library prove all 34 compared theorems with zero sorry, zero native_decide, and standard axioms only (33 unconditional pure-kernel theorems and 1 master 1 <= p <= 15 theorem explicitly parameterized by HighStateAutomatonCerts10Spec). Comparator checks Solution.lean against Challenge.lean (which intentionally holds 34 sorry specification placeholders) per comparator.json."
+  scope: "Lean 4 + Mathlib formalization whose Solution.lean and supporting LychrelBase10NoGo library prove all 34 compared theorems with zero sorry, zero native_decide, and standard axioms only (33 unconditional pure-kernel theorems and 1 master 1 <= p <= 15 theorem explicitly parameterized by HighStateAutomatonCerts10Spec). Challenge.lean intentionally holds 34 sorry specification placeholders configured via comparator.json for independent Palomar Comparator verification upon submission."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

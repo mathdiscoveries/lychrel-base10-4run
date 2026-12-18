@@ -11,7 +11,9 @@ public import LychrelBase10NoGo.BandRigidity
 public import LychrelBase10NoGo.SpaceTimeSFT
 public import LychrelBase10NoGo.ModNineCharge
 public import LychrelBase10NoGo.AllWidthObstruction
-public import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.IntervalCases
 
 /-!
 # Clean Statement-Layer Main Theorems (`LychrelBase10NoGo.MainTheorems`)

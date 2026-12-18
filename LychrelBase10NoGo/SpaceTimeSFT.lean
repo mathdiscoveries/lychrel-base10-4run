@@ -8,7 +8,10 @@ module
 
 public import LychrelBase10NoGo.Defs
 public import LychrelBase10NoGo.BandRigidity
-public import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Tauto
 
 /-!
 # Theorem 2: Space-Time SFT Period-8 Quantization of `(01)^r` in Base 10 vs Base 6

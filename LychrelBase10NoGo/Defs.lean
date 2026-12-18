@@ -10,7 +10,8 @@ public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Data.Nat.Digits.Lemmas
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Data.Nat.GCD.Basic
 
 /-!
 # Shared Specification Definitions (`LychrelBase10NoGo.Defs`)

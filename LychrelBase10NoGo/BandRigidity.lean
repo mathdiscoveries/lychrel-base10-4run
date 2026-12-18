@@ -10,7 +10,13 @@ public import LychrelBase10NoGo.Defs
 public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Data.Nat.Digits.Lemmas
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Unfolded `k`-Run Periodic Templates & Theorem 1: Even-Base Band Rigidity

@@ -9,7 +9,11 @@ module
 public import LychrelBase10NoGo.Defs
 public import LychrelBase10NoGo.BandRigidity
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Theorem 3: Mod-9 Inner-Block Charge & Slope Quantization

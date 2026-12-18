@@ -9,13 +9,13 @@ module
 public import LychrelBase10NoGo
 
 /-!
-# Sanity Tests & Kernel-Bound Non-Vacuity Witnesses (`LychrelBase10NoGo.Sanity`)
+# Sanity Tests & Kernel-Bound Hypothesis-Satisfiability Witnesses (`LychrelBase10NoGo.Sanity`)
 
 Provides:
 1. Affirmative and negative definition tests covering 100% of the non-Sort Trusted
    Definition Surface of `Challenge.lean` (all 81 `def` and parameterized `inductive`
    symbols);
-2. Exact kernel-bound non-vacuity witnesses (`∃ ..., True`) for every binder-bearing
+2. Exact kernel-bound hypothesis-satisfiability witnesses (`∃ ..., True`) for every binder-bearing
    compared theorem in `Challenge.lean` (including the cited-hypothesis form for
    `base10_no_krun_template_le_15_nogo`).
 
@@ -893,7 +893,7 @@ theorem as4Base2FourRunTemplate_pos : (as4Base2FourRunTemplate 0).b = 2 := rfl
 
 theorem as4Base2FourRunTemplate_neg : (as4Base2FourRunTemplate 0).b ≠ 10 := by decide
 
-/-! ## 3. Exact Kernel-Bound Non-Vacuity Witnesses (All 26 Binder-Bearing Compared Theorems) -/
+/-! ## 3. Exact Kernel-Bound Hypothesis-Satisfiability Witnesses (All 26 Binder-Bearing Compared Theorems) -/
 
 theorem krun_template_all_lychrel_nonvacuous :
     ∃ (T : KRunTemplate) (p Δ : ℕ) (_ : T.IsLychrelTemplate p Δ)
@@ -1104,7 +1104,7 @@ theorem base10_p12_streams_no_long_junction_walk_nonvacuous :
       (cols : List (ℕ × ℕ)) (_ : TransducerState) (_ : 4 ≤ cols.length), True :=
   ⟨base10P12ABits_5a9, by decide, [(0, 0), (0, 0), (0, 0), (0, 0)], ⟨[], []⟩, by decide, trivial⟩
 
-/-- Cited-hypothesis non-vacuity witness for `base10_no_krun_template_le_15_nogo`
+/-- Cited-hypothesis hypothesis-satisfiability witness for `base10_no_krun_template_le_15_nogo`
 (`HighStateAutomatonCerts10Spec` is taken on citation as `external_compute_scale`). -/
 theorem base10_no_krun_template_le_15_nogo_nonvacuous :
     ∃ (T : KRunTemplate) (p Δ : ℕ) (_ : T.Valid) (_ : T.b = 10) (_ : p ≤ 15), True :=
