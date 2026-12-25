@@ -1,0 +1,684 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "m1_receipt_sha256_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "blind_receipt_sha256_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "supp_receipt_sha256_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "carry_transducer_c_sha256_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "col0_pot10_360_step_ineq",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "base10_sym_digit_map_orbits",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem1_even_base_rigidity_quadruples",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sft10_depth1_verts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sft10_depth2_verts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sft10_depth3_unique_4cycle",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sft6_depth3_self_loops",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "theorem3_stream_charges",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "burnside_1_15_total",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "burnside_1_15_budget",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "burnside_1_15_over_budget",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "burnside_high_state_domain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "burnside_p16_budget",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dual_blind_outer_census_1_15_exact_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dual_blind_p16_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dual_blind_p11_center_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p11_p12_junction_dags_acyclic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dual_blind_p22_p24_dags_exact_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dual_blind_p11_rotated_outer_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dual_blind_p11_rotated_center_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dual_blind_p22_dbuf3_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slope_budget_p11_p12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "positive_controls_concrete",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b6_p12_states_match",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "lean_compared_total",
+      "note": "input_param: Palomar Comparator compared theorems in Challenge.lean",
+      "raw": "34"
+    },
+    {
+      "key": "lean_conditional",
+      "note": "input_param: BFS-parameterized master theorem C34",
+      "raw": "1"
+    },
+    {
+      "key": "lean_files",
+      "note": "input_param: Total .lean source files in the lean/ package (including Challenge.lean, Solution.lean, and root module)",
+      "raw": "11"
+    },
+    {
+      "key": "lean_unconditional",
+      "note": "input_param: Unconditional pure-kernel Lean 4 theorems",
+      "raw": "33"
+    },
+    {
+      "key": "lean_verified_decls",
+      "note": "input_param: Verified declarations in Verify.lean",
+      "raw": "248"
+    },
+    {
+      "key": "sanity_theorems",
+      "note": "input_param: Theorems in Sanity.lean (81 pos + 81 neg + 27 witnesses + 11 helpers)",
+      "raw": "200"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "b6_p12_states": {
+      "auxiliary": false,
+      "key": "b6_p12_states",
+      "note": "Base-6 p=12 (01)^6 outer automaton states",
+      "ratio": null,
+      "raw": "1336493",
+      "tex": "1{,}336{,}493",
+      "word": null
+    },
+    "junc_p11_0x665_states": {
+      "auxiliary": false,
+      "key": "junc_p11_0x665_states",
+      "note": "p=11 0x665 d_buf=1 junction states",
+      "ratio": null,
+      "raw": "2106",
+      "tex": "2106",
+      "word": "two thousand one hundred six"
+    },
+    "junc_p12_5a9_states": {
+      "auxiliary": false,
+      "key": "junc_p12_5a9_states",
+      "note": "p=12 0x5a9 d_buf=1 junction states",
+      "ratio": null,
+      "raw": "834",
+      "tex": "834",
+      "word": "eight hundred thirty-four"
+    },
+    "junc_p12_95a_states": {
+      "auxiliary": false,
+      "key": "junc_p12_95a_states",
+      "note": "p=12 0x95a d_buf=1 junction states",
+      "ratio": null,
+      "raw": "526",
+      "tex": "526",
+      "word": "five hundred twenty-six"
+    },
+    "junc_p12_a95_states": {
+      "auxiliary": false,
+      "key": "junc_p12_a95_states",
+      "note": "p=12 0xa95 d_buf=1 junction states",
+      "ratio": null,
+      "raw": "358",
+      "tex": "358",
+      "word": "three hundred fifty-eight"
+    },
+    "junc_p22_d1_states": {
+      "auxiliary": false,
+      "key": "junc_p22_d1_states",
+      "note": "p=22 d_buf=1 junction states",
+      "ratio": null,
+      "raw": "24682",
+      "tex": "24{,}682",
+      "word": "twenty-four thousand six hundred eighty-two"
+    },
+    "junc_p22_d2_states": {
+      "auxiliary": false,
+      "key": "junc_p22_d2_states",
+      "note": "p=22 d_buf=2 junction states",
+      "ratio": null,
+      "raw": "1315896",
+      "tex": "1{,}315{,}896",
+      "word": null
+    },
+    "junc_p22_d3_states": {
+      "auxiliary": false,
+      "key": "junc_p22_d3_states",
+      "note": "p=22 d_buf=3 junction strict-tree states (dual_blind_supplemental_receipt.json)",
+      "ratio": null,
+      "raw": "21543824",
+      "tex": "21{,}543{,}824",
+      "word": null
+    },
+    "junc_p24_5a9_d1_states": {
+      "auxiliary": false,
+      "key": "junc_p24_5a9_d1_states",
+      "note": "p=24 0x5a95a9 d_buf=1 junction states",
+      "ratio": null,
+      "raw": "6910",
+      "tex": "6910",
+      "word": "six thousand nine hundred ten"
+    },
+    "junc_p24_5a9_d2_states": {
+      "auxiliary": false,
+      "key": "junc_p24_5a9_d2_states",
+      "note": "p=24 0x5a95a9 d_buf=2 junction states",
+      "ratio": null,
+      "raw": "388508",
+      "tex": "388{,}508",
+      "word": "three hundred eighty-eight thousand five hundred eight"
+    },
+    "lean_compared_total": {
+      "auxiliary": false,
+      "key": "lean_compared_total",
+      "note": "input_param: Palomar Comparator compared theorems in Challenge.lean",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "lean_conditional": {
+      "auxiliary": false,
+      "key": "lean_conditional",
+      "note": "input_param: BFS-parameterized master theorem C34",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "lean_files": {
+      "auxiliary": false,
+      "key": "lean_files",
+      "note": "input_param: Total .lean source files in the lean/ package (including Challenge.lean, Solution.lean, and root module)",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "lean_unconditional": {
+      "auxiliary": false,
+      "key": "lean_unconditional",
+      "note": "input_param: Unconditional pure-kernel Lean 4 theorems",
+      "ratio": null,
+      "raw": "33",
+      "tex": "33",
+      "word": "thirty-three"
+    },
+    "lean_verified_decls": {
+      "auxiliary": false,
+      "key": "lean_verified_decls",
+      "note": "input_param: Verified declarations in Verify.lean",
+      "ratio": null,
+      "raw": "248",
+      "tex": "248",
+      "word": "two hundred forty-eight"
+    },
+    "necklaces_1_7_budget": {
+      "auxiliary": false,
+      "key": "necklaces_1_7_budget",
+      "note": "Canonical 2*Lambda <= p necklaces for 1 <= p <= 7",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "necklaces_1_7_total": {
+      "auxiliary": false,
+      "key": "necklaces_1_7_total",
+      "note": "Canonical nonzero necklaces for 1 <= p <= 7",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "necklaces_9_10_budget": {
+      "auxiliary": false,
+      "key": "necklaces_9_10_budget",
+      "note": "Canonical 2*Lambda <= p necklaces for p in {9, 10}",
+      "ratio": null,
+      "raw": "95",
+      "tex": "95",
+      "word": "ninety-five"
+    },
+    "necklaces_9_10_total": {
+      "auxiliary": false,
+      "key": "necklaces_9_10_total",
+      "note": "Canonical nonzero necklaces for p in {9, 10}",
+      "ratio": null,
+      "raw": "166",
+      "tex": "166",
+      "word": "one hundred sixty-six"
+    },
+    "necklaces_budget_1_15": {
+      "auxiliary": false,
+      "key": "necklaces_budget_1_15",
+      "note": "Canonical 2*Lambda <= p necklaces for 1 <= p <= 15",
+      "ratio": null,
+      "raw": "2573",
+      "tex": "2573",
+      "word": "two thousand five hundred seventy-three"
+    },
+    "necklaces_high_state_budget": {
+      "auxiliary": false,
+      "key": "necklaces_high_state_budget",
+      "note": "Canonical 2*Lambda <= p necklaces in p in {8,11,12,14,15}",
+      "ratio": null,
+      "raw": "2138",
+      "tex": "2138",
+      "word": "two thousand one hundred thirty-eight"
+    },
+    "necklaces_high_state_total": {
+      "auxiliary": false,
+      "key": "necklaces_high_state_total",
+      "note": "Total nonzero necklaces in p in {8,11,12,14,15}",
+      "ratio": null,
+      "raw": "3945",
+      "tex": "3945",
+      "word": "three thousand nine hundred forty-five"
+    },
+    "necklaces_over_1_15": {
+      "auxiliary": false,
+      "key": "necklaces_over_1_15",
+      "note": "Canonical 2*Lambda > p necklaces for 1 <= p <= 15",
+      "ratio": null,
+      "raw": "2219",
+      "tex": "2219",
+      "word": "two thousand two hundred nineteen"
+    },
+    "necklaces_p11_budget": {
+      "auxiliary": false,
+      "key": "necklaces_p11_budget",
+      "note": "Canonical 2*Lambda <= 11 necklaces at p=11",
+      "ratio": null,
+      "raw": "93",
+      "tex": "93",
+      "word": "ninety-three"
+    },
+    "necklaces_p11_total": {
+      "auxiliary": false,
+      "key": "necklaces_p11_total",
+      "note": "Total nonzero necklaces at p=11",
+      "ratio": null,
+      "raw": "187",
+      "tex": "187",
+      "word": "one hundred eighty-seven"
+    },
+    "necklaces_p12_budget": {
+      "auxiliary": false,
+      "key": "necklaces_p12_budget",
+      "note": "Canonical 2*Lambda <= 12 necklaces at p=12",
+      "ratio": null,
+      "raw": "215",
+      "tex": "215",
+      "word": "two hundred fifteen"
+    },
+    "necklaces_p12_total": {
+      "auxiliary": false,
+      "key": "necklaces_p12_total",
+      "note": "Total nonzero necklaces at p=12",
+      "ratio": null,
+      "raw": "351",
+      "tex": "351",
+      "word": "three hundred fifty-one"
+    },
+    "necklaces_p13_budget": {
+      "auxiliary": false,
+      "key": "necklaces_p13_budget",
+      "note": "Canonical 2*Lambda <= 13 necklaces at p=13",
+      "ratio": null,
+      "raw": "315",
+      "tex": "315",
+      "word": "three hundred fifteen"
+    },
+    "necklaces_p13_total": {
+      "auxiliary": false,
+      "key": "necklaces_p13_total",
+      "note": "Total nonzero necklaces at p=13",
+      "ratio": null,
+      "raw": "631",
+      "tex": "631",
+      "word": "six hundred thirty-one"
+    },
+    "necklaces_p14_budget": {
+      "auxiliary": false,
+      "key": "necklaces_p14_budget",
+      "note": "Canonical 2*Lambda <= 14 necklaces at p=14",
+      "ratio": null,
+      "raw": "713",
+      "tex": "713",
+      "word": "seven hundred thirteen"
+    },
+    "necklaces_p14_total": {
+      "auxiliary": false,
+      "key": "necklaces_p14_total",
+      "note": "Total nonzero necklaces at p=14",
+      "ratio": null,
+      "raw": "1181",
+      "tex": "1181",
+      "word": "one thousand one hundred eighty-one"
+    },
+    "necklaces_p15_budget": {
+      "auxiliary": false,
+      "key": "necklaces_p15_budget",
+      "note": "Canonical 2*Lambda <= 15 necklaces at p=15",
+      "ratio": null,
+      "raw": "1095",
+      "tex": "1095",
+      "word": "one thousand ninety-five"
+    },
+    "necklaces_p15_total": {
+      "auxiliary": false,
+      "key": "necklaces_p15_total",
+      "note": "Total nonzero necklaces at p=15",
+      "ratio": null,
+      "raw": "2191",
+      "tex": "2191",
+      "word": "two thousand one hundred ninety-one"
+    },
+    "necklaces_p16_budget": {
+      "auxiliary": false,
+      "key": "necklaces_p16_budget",
+      "note": "Canonical 2*Lambda <= 16 necklaces at p=16",
+      "ratio": null,
+      "raw": "2462",
+      "tex": "2462",
+      "word": "two thousand four hundred sixty-two"
+    },
+    "necklaces_p16_decided": {
+      "auxiliary": false,
+      "key": "necklaces_p16_decided",
+      "note": "Decided necklaces at p=16",
+      "ratio": null,
+      "raw": "2461",
+      "tex": "2461",
+      "word": "two thousand four hundred sixty-one"
+    },
+    "necklaces_p8_budget": {
+      "auxiliary": false,
+      "key": "necklaces_p8_budget",
+      "note": "Canonical 2*Lambda <= 8 necklaces at p=8",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "necklaces_p8_total": {
+      "auxiliary": false,
+      "key": "necklaces_p8_total",
+      "note": "Total nonzero necklaces at p=8",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "necklaces_total_1_15": {
+      "auxiliary": false,
+      "key": "necklaces_total_1_15",
+      "note": "Canonical nonzero necklaces for 1 <= p <= 15",
+      "ratio": null,
+      "raw": "4792",
+      "tex": "4792",
+      "word": "four thousand seven hundred ninety-two"
+    },
+    "sanity_theorems": {
+      "auxiliary": false,
+      "key": "sanity_theorems",
+      "note": "input_param: Theorems in Sanity.lean (81 pos + 81 neg + 27 witnesses + 11 helpers)",
+      "ratio": null,
+      "raw": "200",
+      "tex": "200",
+      "word": "two hundred"
+    },
+    "sft10_d2_verts": {
+      "auxiliary": false,
+      "key": "sft10_d2_verts",
+      "note": "Base-10 depth-2 bi-infinite SFT vertices",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "sft10_d3_verts": {
+      "auxiliary": false,
+      "key": "sft10_d3_verts",
+      "note": "Base-10 depth-3 unique 4-cycle vertices",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "slope_decomps_p11": {
+      "auxiliary": false,
+      "key": "slope_decomps_p11",
+      "note": "Valid slope compositions at Lambda=4",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "slope_decomps_p12": {
+      "auxiliary": false,
+      "key": "slope_decomps_p12",
+      "note": "Valid slope compositions at Lambda=3",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "states_p10": {
+      "auxiliary": false,
+      "key": "states_p10",
+      "note": "Max outer BFS states at p=10",
+      "ratio": null,
+      "raw": "289",
+      "tex": "289",
+      "word": "two hundred eighty-nine"
+    },
+    "states_p11": {
+      "auxiliary": false,
+      "key": "states_p11",
+      "note": "Max outer BFS states at p=11",
+      "ratio": null,
+      "raw": "29537",
+      "tex": "29{,}537",
+      "word": "twenty-nine thousand five hundred thirty-seven"
+    },
+    "states_p11_center_rot": {
+      "auxiliary": false,
+      "key": "states_p11_center_rot",
+      "note": "Rotated p=11 d_buf=2 center BFS states on 0x470/0x65c (dual_blind_supplemental_receipt.json)",
+      "ratio": null,
+      "raw": "23924",
+      "tex": "23{,}924",
+      "word": "twenty-three thousand nine hundred twenty-four"
+    },
+    "states_p11_center_unrot": {
+      "auxiliary": false,
+      "key": "states_p11_center_unrot",
+      "note": "Unrotated p=11 d_buf=2 center BFS states",
+      "ratio": null,
+      "raw": "24200",
+      "tex": "24{,}200",
+      "word": "twenty-four thousand two hundred"
+    },
+    "states_p11_hit_stream": {
+      "auxiliary": false,
+      "key": "states_p11_hit_stream",
+      "note": "Reachable states on canonical rotated p=11 outer stream 0x470 (dual_blind_supplemental_receipt.json)",
+      "ratio": null,
+      "raw": "18061",
+      "tex": "18{,}061",
+      "word": "eighteen thousand sixty-one"
+    },
+    "states_p12": {
+      "auxiliary": false,
+      "key": "states_p12",
+      "note": "Max outer BFS states at p=12",
+      "ratio": null,
+      "raw": "136653",
+      "tex": "136{,}653",
+      "word": "one hundred thirty-six thousand six hundred fifty-three"
+    },
+    "states_p13": {
+      "auxiliary": false,
+      "key": "states_p13",
+      "note": "Max outer BFS states at p=13",
+      "ratio": null,
+      "raw": "1061",
+      "tex": "1061",
+      "word": "one thousand sixty-one"
+    },
+    "states_p14": {
+      "auxiliary": false,
+      "key": "states_p14",
+      "note": "Max outer BFS states at p=14",
+      "ratio": null,
+      "raw": "182837",
+      "tex": "182{,}837",
+      "word": "one hundred eighty-two thousand eight hundred thirty-seven"
+    },
+    "states_p15": {
+      "auxiliary": false,
+      "key": "states_p15",
+      "note": "Max outer BFS states at p=15",
+      "ratio": null,
+      "raw": "33089",
+      "tex": "33{,}089",
+      "word": "thirty-three thousand eighty-nine"
+    },
+    "states_p16_cap": {
+      "auxiliary": false,
+      "key": "states_p16_cap",
+      "note": "State cap on (01)^8 at p=16",
+      "ratio": null,
+      "raw": "16000000",
+      "tex": "16{,}000{,}000",
+      "word": null
+    },
+    "states_p7": {
+      "auxiliary": false,
+      "key": "states_p7",
+      "note": "Max outer BFS states at p=7",
+      "ratio": null,
+      "raw": "95",
+      "tex": "95",
+      "word": "ninety-five"
+    },
+    "states_p8": {
+      "auxiliary": false,
+      "key": "states_p8",
+      "note": "Max outer BFS states at p=8",
+      "ratio": null,
+      "raw": "244785",
+      "tex": "244{,}785",
+      "word": "two hundred forty-four thousand seven hundred eighty-five"
+    },
+    "states_p9": {
+      "auxiliary": false,
+      "key": "states_p9",
+      "note": "Max outer BFS states at p=9",
+      "ratio": null,
+      "raw": "1577",
+      "tex": "1577",
+      "word": "one thousand five hundred seventy-seven"
+    }
+  }
+}
