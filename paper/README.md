@@ -5,8 +5,8 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic exact verifier for Base-10 Lychrel multi-run carry-transducer no-go. | Sections 4, 6 | 1 s |
-| `paper/data/carry_transducer.c` | Exact outside-in carry-transducer automaton engine for Base-10 Lychrel multi-run template no-go verification (lychrel-base10-4run). | Sections 4, 6 | not run for this page |
-| `paper/data/second_automaton.c` | Second carry-transducer program, written without reading carry_transducer.c. | not named in the text | not run for this page |
+| `paper/data/carry_transducer.c` | Exact outside-in carry-transducer automaton engine for Base-10 Lychrel multi-run template no-go verification (lychrel-base10-4run). | Section 4 | used by `compute.py` |
+| `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
 
@@ -17,7 +17,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
 They need Python 3 and no other package.
 The programs in C need a C compiler.
 
@@ -33,7 +33,7 @@ Programs of which more than a comment is changed:
 
 - `compute.py`: a copy; the checksums that it expects are those of the copies here. SHA-256 of the original: `4fd12cd6a21b83d34cb4d486ab43d11b6d91aa5287897e5c302838a900ea2741`; of this copy: `0a69998c8bc2e1c8e52ac1948097a7848413547634af7da9097afe1e8949a5c8`.
 
-These files belong to the edition 2026-12-11-v5 of the paper.
+These files belong to the edition 2026-12-26-v6 of the paper.
 
 ## Checksums
 
