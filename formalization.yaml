@@ -69,6 +69,51 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Prior repository with Lean 4 formalizations (including CertificateCarryBudget.lean) establishing folded-pairword 2*Lambda <= p, 6-cycle mod-9 bounds (p >= 36), pairword projection W4 / (01)^r -> 8 | p, and K = 7 window-relaxation exclusions on p in {11, 12, 22}. Direct antecedent to Proposition 22 (2*Lambda <= p), Theorem 2, Theorem 3, and Theorem 4; this package uses independent unfolded digit-level k-run definitions and extends the analysis to arbitrary k-run templates across even bases, unfolded depth-3 SFT with Base-6 contrast, all-period OUTER_PROP mod-9 quantization, and unfolded strict-tree carry-transducer exclusions across 1 <= p <= 15."
+  - title: "Numerical palindromes and the 196 problem"
+    authors:
+      - "Y. Nishiyama"
+    id: "https://zbmath.org/6145163"
+    type: paper
+    location: "International Journal of Pure and Applied Mathematics 80 (2012), no. 3, 375-384"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Expository article, read in full (2026-12-24). It tabulates the iteration for two- and three-digit numbers and records the history of the 196 computations. It proves nothing on digit templates."
+  - title: "Unsolved Problems in Number Theory"
+    authors:
+      - "R. K. Guy"
+    id: "https://doi.org/10.1007/978-0-387-26677-0"
+    type: book
+    location: "Problem Books in Mathematics, 3rd ed., Springer, New York (2004)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Problem book that the companion preprint cites where it defines Lychrel numbers. Only the bibliographic record was read (2026-12-24)."
+  - title: "Computer Recreations"
+    authors:
+      - "F. Gruenberger"
+    id: "https://doi.org/10.1038/scientificamerican0484-19"
+    type: paper
+    location: "Scientific American 250 (1984), no. 4, 19-26"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Magazine column titled: How to handle numbers with thousands of digits, and why one might want to. OEIS A006960 lists it among its links for the reverse-and-add sequence starting with 196. Only the bibliographic record and the article page of the publisher were read (2026-12-24)."
+  - title: "More on Palindromes by Reversal-Addition"
+    authors:
+      - "C. W. Trigg"
+    id: "https://doi.org/10.1080/0025570X.1972.11976231"
+    type: paper
+    location: "Mathematics Magazine 45 (1972), no. 4, 184-186"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Extends the base-10 search for reverse-and-add sequences without a palindrome to starting numbers below 10^5. Only the opening text of the article was read (2026-12-24)."
+  - title: "Números de Lychrel y otras preguntas sobre capicúas"
+    authors:
+      - "A. Gasull"
+    id: "https://doi.org/10.63427/wlmt0800"
+    type: paper
+    location: "La Gaceta de la Real Sociedad Matemática Española 24 (2021), no. 3, 532"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "One-page note, read in full (2026-12-24). It states the conjecture that there are infinitely many base-10 Lychrel numbers with 196 the smallest, and gives counts of candidates by number of digits. It proves nothing on digit templates."
 
 related_formalizations:
   - id: "https://github.com/taco-jpg/p196-algorithm"
