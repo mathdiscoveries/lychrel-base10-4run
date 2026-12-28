@@ -11,10 +11,10 @@ from pathlib import Path
 from ouropen_emit import Emitter
 
 EXPECTED_M1_SHA256 = (
-    'e0c7c914f59047753af332242e087ddc913df28c881ba226440a2286c3bd8482'
+    '6c952b13a134373ee4f1f17505042c72d1f0f33e2088a75128dfa386f1fce683'
 )
 EXPECTED_BLIND_SHA256 = (
-    '0d004e90321ab96be1da3a53e336dbdcc6d82991719ffa56d331bbe05b01c7c6'
+    '8b64e2ed0f648afc82e6e32fbdb3130f41298bc743cd0ad0bf0a7f18b9fb6775'
 )
 EXPECTED_SUPP_SHA256 = (
     'bf5c84703f81410c1b0e21b4e7dd0788854ea397f1201adf78835664fb8dd29c'
@@ -470,7 +470,8 @@ def main() -> None:
         and [j['states'] for j in j11_12] == [2106, 834, 526, 358],
     )
 
-    # Verify p=22, 24 doubled junction DAGs match state-for-state between m1 & blind
+    # Compare the p=22, 24 doubled junction DAG summaries of m1 & blind:
+    # period, mask, buffer, state count, depth, cycle, cap and hit flags
     d22_24_m1 = m1['theorem4_base10_nogo']['p22_p24_period_doubled_junction_certificates']
     d22_24_bl = blind['theorem4_audit']['p22_p24_doubled_dags']
     e.check(
