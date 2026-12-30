@@ -39,7 +39,7 @@ Read by `compute.py`:
 - `data/blind_receipt.json`: a copy; our names of the working step are taken out; `payload_sha256` in it is that of the original. SHA-256 of the original: `8b64e2ed0f648afc82e6e32fbdb3130f41298bc743cd0ad0bf0a7f18b9fb6775`; of this copy: `0d004e90321ab96be1da3a53e336dbdcc6d82991719ffa56d331bbe05b01c7c6`.
 - `data/dual_blind_supplemental_receipt.json`: the original.
 
-These files belong to the edition 2026-12-29-v8 of the paper.
+These files belong to the edition 2026-12-30-v9 of the paper.
 
 ## Checksums
 
