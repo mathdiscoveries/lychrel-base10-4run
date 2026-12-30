@@ -10,11 +10,15 @@ from pathlib import Path
 # First Party
 from ouropen_emit import Emitter
 
+# The original of each receipt, then the reader copy without the names of our
+# working step.
 EXPECTED_M1_SHA256 = (
-    '6c952b13a134373ee4f1f17505042c72d1f0f33e2088a75128dfa386f1fce683'
+    '6c952b13a134373ee4f1f17505042c72d1f0f33e2088a75128dfa386f1fce683',
+    'e0c7c914f59047753af332242e087ddc913df28c881ba226440a2286c3bd8482',
 )
 EXPECTED_BLIND_SHA256 = (
-    '8b64e2ed0f648afc82e6e32fbdb3130f41298bc743cd0ad0bf0a7f18b9fb6775'
+    '8b64e2ed0f648afc82e6e32fbdb3130f41298bc743cd0ad0bf0a7f18b9fb6775',
+    '0d004e90321ab96be1da3a53e336dbdcc6d82991719ffa56d331bbe05b01c7c6',
 )
 EXPECTED_SUPP_SHA256 = (
     'bf5c84703f81410c1b0e21b4e7dd0788854ea397f1201adf78835664fb8dd29c'
@@ -22,6 +26,20 @@ EXPECTED_SUPP_SHA256 = (
 EXPECTED_C_SHA256 = (
     'db0c8c76463117fb61ff75b77ffb96d444fbeed5659f2d19f229442040fba3f1'
 )
+EXPECTED_PREDICATES_C_SHA256 = (
+    '9b9ef7cada09a61bee959a2fb613dc9c8fd2b146912abaa8591279bf760dd0cb'
+)
+EXPECTED_PREDICATES_JSON_SHA256 = (
+    '2d4b7fe0e8ff6c673456c7d07648d9c0233b172eb64dff80176c46a2c8b2ba47'
+)
+
+# The named vectors of Defs.lean before rotation, with their rotation.
+LEAN_HITS = {
+    'base10P11ABits': ('00001110001', '10100110011', 7),
+    'base10P12ABits_5a9': ('000100010001', '100101011010', 9),
+    'base10P12ABits_95a': ('000100010001', '010110101001', 9),
+    'base10P12ABits_a95': ('000100010001', '101010010101', 9),
+}
 
 
 def col0_pot10(hi: int, lo: int) -> int:
@@ -292,6 +310,114 @@ def check_positive_controls() -> dict[str, bool]:
     return {'duncan': duncan_ok, 'seal': seal_ok, 'as4': as4_ok}
 
 
+def lean_representatives(p: int) -> list[str]:
+    """canonEndTrueNecklaces p of Defs.lean, in its order."""
+
+    def prefixes(n: int, room: int) -> list[str]:
+        if n == 0:
+            return ['']
+        out = ['0' + x for x in prefixes(n - 1, room)]
+        if room:
+            out += ['1' + x for x in prefixes(n - 1, room - 1)]
+        return out
+
+    out = []
+    for prefix in prefixes(p - 1, p // 2 - 1):
+        ov = prefix + '1'
+        rotations = (ov[r:] + ov[:r] for r in range(p))
+        if all(ov <= rot for rot in rotations if rot[-1] == '1'):
+            out.append(ov)
+    return out
+
+
+def step_phases(ov: str, phases: tuple, hi: int, lo: int) -> list:
+    """stepPhasesList 10 of Defs.lean: ((hi, lo) after p phases, new slots)."""
+    if not ov:
+        return [((hi, lo), ())]
+    a, c, p_buf = phases[0]
+    s = hi + lo
+    out = []
+    for c_in in (0, 1):
+        if (s + c_in) // 10 != c:
+            continue
+        hi_out = (s + c_in) % 10
+        new = ((s + a) // 10, c_in, hi_out if ov[0] == '1' else 0)
+        nxt = p_buf if ov[0] == '1' else hi_out
+        for pair, rest in step_phases(ov[1:], phases[1:], nxt, (s + a) % 10):
+            out.append((pair, (new,) + rest))
+    return out
+
+
+def walk_reaches(ov: str, walk: list, phases: tuple) -> bool:
+    """A ValidOuterWalk from the root over these columns ends in phases."""
+    states = {tuple((0, int(o), int(o)) for o in ov)}
+    if not walk or walk[0][0] < 1:
+        return False
+    for hi, lo in walk:
+        states = {
+            new
+            for st in states
+            for pair, new in step_phases(ov, st, hi, lo)
+            if pair == (hi, lo)
+        }
+    return phases in states
+
+
+def check_predicates(e: Emitter, record: dict) -> dict:
+    """The output of verify_predicates.c against the Lean definitions."""
+    rows = {r['period']: r for r in record['periods']}
+    e.check(
+        'predicates_representatives',
+        sorted(rows) == [8, 11, 12, 14, 15]
+        and all(
+            [x[0] for x in rows[p]['rows']] == lean_representatives(p)
+            and rows[p]['representatives'] == len(rows[p]['rows'])
+            == burnside_necklaces(p, p // 2)
+            and rows[p]['max_states'] == max(x[1] for x in rows[p]['rows'])
+            for p in rows
+        ),
+    )
+    hits = record['hits']
+    slots_ok = sorted(h['equals'] for h in hits) == sorted(LEAN_HITS)
+    for h in hits:
+        ov, bits, rot = LEAN_HITS[h['equals']]
+        bits = bits[rot:] + bits[:rot]
+        want = [
+            [int(a), 1 - int(a), 9 * int(a) if o == '1' else 0]
+            for o, a in zip(ov, bits)
+        ]
+        slots_ok = slots_ok and h['ov'] == ov and h['phases'] == want
+    e.check('predicates_hits_have_the_lean_phases', slots_ok)
+    e.check(
+        'predicates_hit_counts',
+        {p: sum(x[2] for x in rows[p]['rows']) for p in rows}
+        == {8: 0, 11: 1, 12: 3, 14: 0, 15: 0}
+        and all(rows[p]['sym_hits'] == rows[p]['other_hits'] == 0 for p in rows),
+    )
+    e.check(
+        'predicates_hit_walks_replayed',
+        all(
+            len(h['walk']) == h['walk_length'] == (29 if h['period'] == 11 else 53)
+            and walk_reaches(h['ov'], h['walk'], tuple(map(tuple, h['phases'])))
+            for h in hits
+        ),
+    )
+    center = record['center_p11_buffer2']
+    e.check(
+        'predicates_center_p11',
+        center['center_hits'] == 0 and center['root_buffer_pair'] == [9, 0],
+    )
+    e.check(
+        'predicates_fields_and_controls',
+        record['ok'] is True
+        and len(record['fields']) == 4
+        and all(v is True for v in record['fields'].values())
+        and record['controls']['as_expected'] is True
+        and all(record['controls']['planted_faults_caught'].values()),
+    )
+    return rows
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent
     data_dir = root / 'data'
@@ -299,18 +425,28 @@ def main() -> None:
     blind_path = data_dir / 'blind_receipt.json'
     supp_path = data_dir / 'dual_blind_supplemental_receipt.json'
     c_path = data_dir / 'carry_transducer.c'
+    pred_c_path = data_dir / 'verify_predicates.c'
+    pred_json_path = data_dir / 'verify_predicates.json'
 
     e = Emitter()
 
-    # 1. Pin and verify dual-blind external BFS receipt & C engine SHA-256 hashes
+    # 1. SHA-256 of the receipts, the two C programs and the recorded output
     m1_sha = sha256_file(m1_path)
     blind_sha = sha256_file(blind_path)
     supp_sha = sha256_file(supp_path)
     c_sha = sha256_file(c_path)
-    e.check('m1_receipt_sha256_match', m1_sha == EXPECTED_M1_SHA256)
-    e.check('blind_receipt_sha256_match', blind_sha == EXPECTED_BLIND_SHA256)
+    e.check('m1_receipt_sha256_match', m1_sha in EXPECTED_M1_SHA256)
+    e.check('blind_receipt_sha256_match', blind_sha in EXPECTED_BLIND_SHA256)
     e.check('supp_receipt_sha256_match', supp_sha == EXPECTED_SUPP_SHA256)
     e.check('carry_transducer_c_sha256_match', c_sha == EXPECTED_C_SHA256)
+    e.check(
+        'verify_predicates_c_sha256_match',
+        sha256_file(pred_c_path) == EXPECTED_PREDICATES_C_SHA256,
+    )
+    e.check(
+        'verify_predicates_json_sha256_match',
+        sha256_file(pred_json_path) == EXPECTED_PREDICATES_JSON_SHA256,
+    )
 
     m1 = json.loads(m1_path.read_text(encoding='utf-8'))
     blind = json.loads(blind_path.read_text(encoding='utf-8'))
@@ -413,7 +549,13 @@ def main() -> None:
     e.check('burnside_high_state_domain', high_state_budget == 2138 and high_state_total == 3945)
     e.check('burnside_p16_budget', p16_budget == 2462)
 
-    # 6. Cross-check dual-blind C receipts (m1_receipt.json vs blind_receipt.json)
+    # 5b. Predicates (1)-(4): the recorded output of verify_predicates.c
+    predicates = json.loads(pred_json_path.read_text(encoding='utf-8'))
+    pred_rows = check_predicates(e, predicates)
+
+    # 6. Compare the summaries in m1_receipt.json (searches of
+    # carry_transducer.c) with those in blind_receipt.json (a program that is
+    # not archived)
     m1_rows = {r['period']: r for r in m1['theorem4_base10_nogo']['outer_census_rows']}
     bl_rows = {r['period']: r for r in blind['theorem4_audit']['census_rows']}
     census_match = True
@@ -429,13 +571,21 @@ def main() -> None:
             and r1['sym_hits'] == r2['sym_hits'] == 0
         ):
             census_match = False
-    e.check('dual_blind_outer_census_1_15_exact_match', census_match)
+    e.check('receipts_outer_census_1_15_match', census_match)
+    e.check(
+        'predicates_maxima_and_hits_match_receipts',
+        all(
+            pred_rows[p][key] == m1_rows[p][key]
+            for p in pred_rows
+            for key in ('max_states', 'prop_hits', 'sym_hits')
+        ),
+    )
 
     # Verify p=16 receipt match
     row16_m1 = m1['theorem4_base10_nogo']['p16_2lambda_le_16_row']
     row16_blind = blind['theorem4_audit']['p16_row']
     e.check(
-        'dual_blind_p16_match',
+        'receipts_p16_match',
         row16_m1['necklaces'] == row16_blind['necklaces'] == 2462
         and row16_m1['capped'] == row16_blind['capped'] == 1
         and row16_m1['max_states'] == row16_blind['max_states'] == 16000000
@@ -447,7 +597,7 @@ def main() -> None:
     c11_m1 = m1['theorem4_base10_nogo']['p11_k2_center_certificate']
     c11_bl = blind['theorem4_audit']['p11_center']
     e.check(
-        'dual_blind_p11_center_match',
+        'receipts_p11_center_match',
         c11_m1['states'] == c11_bl['states'] == 24200
         and c11_m1['max_depth'] == c11_bl['max_depth'] == 6
         and c11_m1['hits_e0'] == c11_bl['hits_e0'] == 0
@@ -475,7 +625,7 @@ def main() -> None:
     d22_24_m1 = m1['theorem4_base10_nogo']['p22_p24_period_doubled_junction_certificates']
     d22_24_bl = blind['theorem4_audit']['p22_p24_doubled_dags']
     e.check(
-        'dual_blind_p22_p24_dags_exact_match',
+        'receipts_p22_p24_dags_match',
         len(d22_24_m1) == len(d22_24_bl) == 8
         and all(
             a['period'] == b['period']
@@ -492,11 +642,11 @@ def main() -> None:
         ),
     )
 
-    # 6b. Cross-check supplemental dual-blind receipts (rotated p=11 outer/center & p=22 d_buf=3)
+    # 6b. Supplemental receipt (rotated p=11 outer/center & p=22 d_buf=3)
     s_p11_out_1 = supp['p11_rotated_outer']['engine_primary']
     s_p11_out_2 = supp['p11_rotated_outer']['engine_independent']
     e.check(
-        'dual_blind_p11_rotated_outer_match',
+        'receipts_p11_rotated_outer_match',
         s_p11_out_1['states'] == s_p11_out_2['states'] == 18061
         and s_p11_out_1['ov_mask'] == s_p11_out_2['ov_mask'] == 0x470
         and s_p11_out_1['prop_amasks'] == s_p11_out_2['prop_amasks'] == [0x65C]
@@ -507,19 +657,21 @@ def main() -> None:
     s_p11_ctr_1 = supp['p11_rotated_center_dbuf2']['engine_primary']
     s_p11_ctr_2 = supp['p11_rotated_center_dbuf2']['engine_independent']
     e.check(
-        'dual_blind_p11_rotated_center_match',
+        'receipts_p11_rotated_center_match',
         s_p11_ctr_1['states'] == s_p11_ctr_2['states'] == 23924
         and s_p11_ctr_1['ov_mask'] == s_p11_ctr_2['ov_mask'] == 0x470
         and s_p11_ctr_1['a_mask'] == s_p11_ctr_2['a_mask'] == 0x65C
         and s_p11_ctr_1['max_depth'] == s_p11_ctr_2['max_depth'] == 6
         and s_p11_ctr_1['hits_e0'] == s_p11_ctr_2['hits_e0'] == 0
         and s_p11_ctr_1['hits_e1'] == s_p11_ctr_2['hits_e1'] == 0
-        and s_p11_ctr_1['capped'] == s_p11_ctr_2['capped'] == 0,
+        and s_p11_ctr_1['capped'] == s_p11_ctr_2['capped'] == 0
+        and predicates['center_p11_buffer2']['states'] == 23924
+        and predicates['center_p11_buffer2']['longest_walk'] == 6,
     )
     s_p22_d3_1 = supp['p22_junction_dbuf3']['engine_primary']
     s_p22_d3_2 = supp['p22_junction_dbuf3']['engine_independent']
     e.check(
-        'dual_blind_p22_dbuf3_match',
+        'receipts_p22_dbuf3_match',
         s_p22_d3_1['states'] == s_p22_d3_2['states'] == 21543824
         and s_p22_d3_2['edges'] == 21543823
         and s_p22_d3_2['root_indeg'] == 0
@@ -611,7 +763,7 @@ def main() -> None:
     e.emit('slope_decomps_p12', len(sl12), note='Valid slope compositions at Lambda=3')
 
     e.save()
-    print('OVERALL: PASS (56 values, 28 checks)')
+    print('OVERALL: PASS (56 values, 37 checks)')
 
 
 if __name__ == '__main__':

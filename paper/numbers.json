@@ -22,6 +22,16 @@
     },
     {
       "detail": "",
+      "name": "verify_predicates_c_sha256_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "verify_predicates_json_sha256_match",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "col0_pot10_360_step_ineq",
       "ok": true
     },
@@ -87,17 +97,52 @@
     },
     {
       "detail": "",
-      "name": "dual_blind_outer_census_1_15_exact_match",
+      "name": "predicates_representatives",
       "ok": true
     },
     {
       "detail": "",
-      "name": "dual_blind_p16_match",
+      "name": "predicates_hits_have_the_lean_phases",
       "ok": true
     },
     {
       "detail": "",
-      "name": "dual_blind_p11_center_match",
+      "name": "predicates_hit_counts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "predicates_hit_walks_replayed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "predicates_center_p11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "predicates_fields_and_controls",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "receipts_outer_census_1_15_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "predicates_maxima_and_hits_match_receipts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "receipts_p16_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "receipts_p11_center_match",
       "ok": true
     },
     {
@@ -107,22 +152,22 @@
     },
     {
       "detail": "",
-      "name": "dual_blind_p22_p24_dags_exact_match",
+      "name": "receipts_p22_p24_dags_match",
       "ok": true
     },
     {
       "detail": "",
-      "name": "dual_blind_p11_rotated_outer_match",
+      "name": "receipts_p11_rotated_outer_match",
       "ok": true
     },
     {
       "detail": "",
-      "name": "dual_blind_p11_rotated_center_match",
+      "name": "receipts_p11_rotated_center_match",
       "ok": true
     },
     {
       "detail": "",
-      "name": "dual_blind_p22_dbuf3_match",
+      "name": "receipts_p22_dbuf3_match",
       "ok": true
     },
     {
