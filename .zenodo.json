@@ -33,6 +33,26 @@
       "identifier": "https://doi.org/10.1080/0025570X.1967.11975758",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/0025570X.1972.11976231",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1038/scientificamerican0484-19",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-0-387-26677-0",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://doi.org/10.63427/wlmt0800",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

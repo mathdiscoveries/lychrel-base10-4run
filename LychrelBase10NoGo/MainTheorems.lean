@@ -311,8 +311,10 @@ theorem base10_p11_p12_outer_witnesses_exist :
   rcases base10_p11_p12_outer_witnesses_verified with ⟨⟨s11, h1, h2, h3⟩, ⟨s12, g1, g2, g3⟩⟩
   exact ⟨⟨_, s11, h1, h2, h3⟩, ⟨_, s12, g1, g2, g3⟩⟩
 
-/-- Unconditional strict-tree elimination on the Base-10 `p = 11` (`0x665`) outer stream at
-shift buffer `d_buf = 1`: no `ValidJunctionWalk` of length `≥ 5` exists. -/
+/-- At period 11 rotate the low-bit-first lists for `0x47/0x665` by 7 to obtain
+`base10P11Ov/base10P11ABits` (`0x470/0x65c`). No `ValidJunctionWalk` of length ≥ 5
+starts with flag `true` at `junctionRootState 10 base10P11Ov base10P11ABits 1`
+with first pair `(9, 0)` forbidden. -/
 theorem base10_p11_0x665_no_long_junction_walk {cols : List (ℕ × ℕ)} {stEnd : TransducerState}
     (hlen5 : 5 ≤ cols.length) :
     ¬ ValidJunctionWalk 10 base10P11Ov
@@ -326,8 +328,11 @@ theorem base10_p11_0x665_no_long_junction_walk {cols : List (ℕ × ℕ)} {stEnd
     5 (by decide) htree hwalk
   omega
 
-/-- Unconditional strict-tree elimination on all three Base-10 `p = 12` (`{0x5a9, 0x95a, 0xa95}`)
-outer streams at shift buffer `d_buf = 1`: no `ValidJunctionWalk` of length `≥ 4` exists. -/
+/-- At period 12 rotate the low-bit-first lists for `0x111` and `0x5a9, 0x95a, 0xa95`
+by 9 to obtain `base10P12Ov` (`0x888`) and `aBits` (`0xd4a, 0xad4, 0x4ad` respectively).
+No `ValidJunctionWalk` of length ≥ 4 starts with flag `true` at
+`junctionRootState 10 base10P12Ov aBits 1` with first pair `(9, 0)`, `(9, 0)` or `(0, 9)`
+forbidden, respectively. -/
 theorem base10_p12_streams_no_long_junction_walk {aBits : List Bool}
     (haBits : aBits ∈ ([base10P12ABits_5a9, base10P12ABits_95a, base10P12ABits_a95] : List (List Bool)))
     {cols : List (ℕ × ℕ)} {stEnd : TransducerState}
@@ -349,12 +354,11 @@ theorem base10_p12_streams_no_long_junction_walk {aBits : List Bool}
     4 hlen_phs htree hwalk
   omega
 
-/-- Theorem 4 Master All-Width Base-10 `k`-Run No-Go (`1 ≤ p ≤ 15`): combining the
-unconditional kernel proofs on `p ∈ {1..7, 9, 10, 13}`, `2Λ ≤ p`, the `p = 11, 12` strict-tree
-`d_buf = 1` junction eliminations, and the unconditional pure-kernel `p = 11, 12` junction-walk
-and `d_buf = 2` center-slice soundness reductions with the purely atomic finite-automaton BFS
-certificates `HighStateAutomatonCerts10Spec`, no valid Base-10 `k`-run template of arbitrary
-widths closes at any period `p ≤ 15`. -/
+/-- Theorem 4 Master All-Width Base-10 `k`-Run No-Go (`1 ≤ p ≤ 15`). Assuming
+`HighStateAutomatonCerts10Spec`, no valid Base-10 `k`-run template of arbitrary widths
+closes at any period `p ≤ 15`. The proof uses `outer_p11_unique` and `outer_p12_unique`
+to select the rotated streams for the buffer-one junction reductions and strict trees.
+Only period 11 uses the buffer-two center reduction and `p11_center_empty`. -/
 theorem base10_no_krun_template_le_15_nogo (hCert : HighStateAutomatonCerts10Spec)
     {T : KRunTemplate} {p Δ : ℕ}
     (hV : T.Valid) (hb10 : T.b = 10) (hp15 : p ≤ 15) :
@@ -497,8 +501,8 @@ private theorem not_pal_of_symWordIter
   exact hnp
 
 /-- Positive calibration control (Base-2 2-run Lychrel family): there exists `m_0` such that
-`(10 1^m 01 0^m)_2` satisfies all four `KRunTemplate.IsLychrelTemplate 4 1` conditions,
-proving infinitely many Base-2 Lychrel numbers. -/
+`(10 1^m 01 0^m)_2` satisfies all three `KRunTemplate.IsLychrelTemplate 4 1` conditions
+(`Valid`, `Closes 4 1`, and palindrome avoidance across `0 ≤ t < 4` for all `m ≥ m_0`). -/
 theorem duncan_base2_tworun_lychrel :
     ∃ m0 : ℕ, (duncanBase2Template m0).IsLychrelTemplate 4 1 := by
   have hV0 := duncanBase2Template_valid 0

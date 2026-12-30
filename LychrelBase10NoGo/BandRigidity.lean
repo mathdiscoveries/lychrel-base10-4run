@@ -27,8 +27,9 @@ periodic reverse-and-add templates `W_0(m)` with arbitrary finite boundary/junct
 `A_0, ..., A_k` of arbitrary widths and arbitrary positive integer slope vectors
 `(c_1, ..., c_k) ∈ ℕ_{≥ 1}^k`, Lemma 2.1 (Global Growth Identity), **Theorem 1**
 (`even_base_band_rigidity` and `palindromic_slope_band_rigidity` for all even `b ≥ 2` and all
-`p ≥ 1`), the Base-10 symmetric orbit & mirrored-pair SCC classification (5 2-run SCCs and 33
-4-run SCCs from Shadow `as4`), and the universal all-period `(0, 0)` / `(b - 1, b - 1)` outer
+`p ≥ 1`), the Base-10 symmetric orbit partition, 2-run SCC classification on `{0..9}^2`
+(5 recurrent SCCs and 88 transient singleton SCCs), and disjoint cyclic inventory check of the
+33 4-run components (144 states from Shadow `as4`), and the universal all-period `(0, 0)` / `(b - 1, b - 1)` outer
 no-go theorem (`outer_zero_zero_impossible`, `outer_max_max_impossible`).
 -/
 
@@ -1878,8 +1879,8 @@ theorem KRunTemplate.Valid.symWordIter_eq_shiftSegs {T : KRunTemplate} {p Δ : �
 def KRunTemplate.overflowBit (T : KRunTemplate) (t : ℕ) : ℕ :=
   symOverflowAt T.b t T.canonSegs
 
-/-- **Lemma 2.1 (`global_growth_identity`, `m1-report.md` eq. (1))**: for EVERY closed `k`-run
-periodic template `T` (`p ≥ 1`, `Δ ≥ 1`, arbitrary positive slopes, arbitrary block widths),
+/-- **Lemma 2.1 (`global_growth_identity`, `m1-report.md` eq. (1))**: for EVERY valid closed
+`k`-run periodic template `T` (`p ≥ 1`, `Δ ≥ 1`, arbitrary positive slopes, arbitrary block widths),
 the step overflows `λ_t ∈ {0, 1}` stabilize for large `m` and sum to
 `∑_{t=0}^{p-1} λ_t = (∑_{j=1}^k c_j) * Δ ≥ k * Δ ≥ 1`. -/
 theorem global_growth_identity {T : KRunTemplate} {p Δ : ℕ}
@@ -2149,8 +2150,8 @@ theorem even_base_band_rigidity {T : KRunTemplate} {p Δ : ℕ}
   · exact Or.inl hprop
   · exact Or.inr ⟨T.outerFirstDigit 0, hu_eq 0 ▸ hprof_lt 0 0 hCpos, hsym.2.1, hsym.2.2⟩
 
-/-- Immediate Base-10 corollary of Theorem 1: NO closed base-10 `k`-run template (`k ≥ 1`, any
-period `p ≥ 1`, any slopes, any widths) can have non-extremal `PROP` outer run digits
+/-- Immediate Base-10 corollary of Theorem 1: NO valid closed base-10 `k`-run template (`k ≥ 1`,
+any period `p ≥ 1`, any positive slopes, any widths) can have non-extremal `PROP` outer run digits
 `(1, 8), (2, 7), (3, 6), (4, 5)` (or their reversals). -/
 theorem base10_non_extremal_prop_impossible {T : KRunTemplate} {p Δ : ℕ}
     (hV : T.Valid) (hb10 : T.b = 10) (hCl : T.Closes p Δ) :
@@ -2492,7 +2493,8 @@ def base10TwoRunSCCs : List (List (ℕ × ℕ)) :=
 
 /-- Check that `base10TwoRunSCCs` partitions the exact 12 recurrent states of `{0..9}^2`,
 that all 88 remaining pairs transition immediately in 1 step into those 12 states without return,
-and that each of the 5 listed components is strongly connected and closed. -/
+and that each listed component is strongly connected. Only the component containing
+`(0, 9)` and `(9, 0)` can have exits, to `(0, 0)` or `(9, 9)`. -/
 def checkBase10TwoRunSCCs : Bool :=
   let recSet := base10TwoRunSCCs.flatten
   let step2 := fun p q : ℕ × ℕ => memPairNat q (succPairs10 p)
@@ -2541,9 +2543,9 @@ def wrapIdx6 (k : ℕ) : ℕ :=
 def wrapIdx (k n : ℕ) : ℕ :=
   if Nat.beq n 1 then 0 else if Nat.beq n 2 then wrapIdx2 k else wrapIdx6 k
 
-/-- Exact 33 recurrent 4-run SCCs on `{0..9}^4` (`144` recurrent states, `9` asymmetric SCCs of
-sizes `[2, 2, 2, 2, 4, 4, 4, 12, 12]`, `9,856` transient states) constructed from outer pair
-`(d_1, d_4)` and inner pair `(d_2, d_3)`. -/
+/-- Explicit list of `33` pairwise-disjoint cyclic 4-run components in `{0..9}^4` (`144` valid
+4-tuples, `9` asymmetric components of sizes `[2, 2, 2, 2, 4, 4, 4, 12, 12]`) constructed from
+outer pair `(d_1, d_4)` and inner pair `(d_2, d_3)`. -/
 def buildBase10FourRunSCCs : List (List (ℕ × ℕ × ℕ × ℕ)) :=
   let mk4 := fun (o i : ℕ × ℕ) => (o.1, i.1, i.2, o.2)
   let a10 := [(0, 9), (9, 0)]
@@ -2590,7 +2592,7 @@ def checkBase10FourRunSCCs : Bool :=
     comp.all (fun u =>
       (Nat.beq u.1 0 && Nat.beq u.2.2.2 0) || (Nat.beq u.1 9 && Nat.beq u.2.2.2 9)))).length
   Nat.beq sccs.length 33 &&
-  -- Exact size census: 4*1 + 10*2 + 3*4 + 14*6 + 2*12 = 144 recurrent states across 33 SCCs
+  -- Exact size census: 4*1 + 10*2 + 3*4 + 14*6 + 2*12 = 144 states across 33 listed components
   Nat.beq (sccs.filter (fun c => Nat.beq c.length 1)).length 4 &&
   Nat.beq (sccs.filter (fun c => Nat.beq c.length 2)).length 10 &&
   Nat.beq (sccs.filter (fun c => Nat.beq c.length 4)).length 3 &&
@@ -2618,10 +2620,12 @@ def checkBase10FourRunSCCs : Bool :=
       step4 (comp.getD idx (0, 0, 0, 0)) (comp.getD nxt (0, 0, 0, 0))))
 
 /-- **Shadow `as4` Theorem 1 & Blind Corner #1 (`base10_four_run_sccs_verified`)**:
-On `{0..9}^4`, the `12^2 = 144` recurrent 4-tuples decompose into `33` recurrent SCCs (leaving
-`10,000 - 144 = 9,856` transient states), with `9` asymmetric SCCs of sizes
-`[2, 2, 2, 2, 4, 4, 4, 12, 12]`, `10` SCCs having outer pair `(0,0)` or `(9,9)`, and
-`(9, 0, 0, 9)` / `(0, 9, 9, 0)` isolated as 1-state symmetric fixed points. -/
+Verifies the inventory of the `33` listed pairwise-disjoint cyclic 4-run components in `{0..9}^4`
+(`144` valid 4-tuples with size census `4×1 + 10×2 + 3×4 + 14×6 + 2×12`, `9` asymmetric
+components of sizes `[2, 2, 2, 2, 4, 4, 4, 12, 12]`, `10` components having outer pair `(0,0)`
+or `(9,9)`, 1-element self-looping entries `[(9, 0, 0, 9)]` and `[(0, 9, 9, 0)]`, and cyclic
+connectivity inside each component under `step4`; transience of the remaining `9,856` states and
+SCC maximality/isolation are not checked inside `checkBase10FourRunSCCs`). -/
 theorem base10_four_run_sccs_verified : checkBase10FourRunSCCs = true := by
   decide
 

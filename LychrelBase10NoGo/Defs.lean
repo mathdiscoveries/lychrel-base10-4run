@@ -16,10 +16,10 @@ public import Mathlib.Data.Nat.GCD.Basic
 /-!
 # Shared Specification Definitions (`LychrelBase10NoGo.Defs`)
 
-Byte-for-byte verbatim copy of the specification definitions, structures, inductives,
-and abbreviations from `Challenge.lean` (identical public imports, `@[expose] public section`,
-namespace scope, and declaration order) so that Palomar Comparator kernel-`Expr` checks
-match `Challenge.lean` and `Solution.lean` identically.
+Copy of the specification definitions, structures, inductives, and abbreviations from
+`Challenge.lean`, the same up to whitespace and comments (identical public imports,
+`@[expose] public section`, namespace scope, and declaration order) so that Palomar
+Comparator kernel-`Expr` checks match `Challenge.lean` and `Solution.lean` identically.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 -/
@@ -580,7 +580,8 @@ def base10P12ABits_95a : List Bool :=
 def base10P12ABits_a95 : List Bool :=
   rotateList [true, false, true, false, true, false, false, true, false, true, false, true] 9
 
-/-- Concrete Base-4 1-run Lychrel template `(21330102132 1^{m+5} 3213003312)_4` (Seal 1996). -/
+/-- Concrete Base-4 1-run template `(21330102132 1^{m+5} 3213003312)_4` from Seal (1996). Lean
+proves validity and closure for some `m0`, not palindrome avoidance. -/
 def seal1996Base4Template (m0 : ℕ) : KRunTemplate where
   b := 4
   k := 1
@@ -592,7 +593,9 @@ def seal1996Base4Template (m0 : ℕ) : KRunTemplate where
   slope := fun _ => 1
   offset := fun _ => 5
 
-/-- Concrete Base-2 2-run Lychrel template `(10 1^m 01 0^m)_2`. -/
+/-- Concrete Base-2 2-run template `(10 1^m 01 0^m)_2` for `m ≥ m0`. Some threshold `m0` makes it
+a Lychrel template (`duncan_base2_tworun_lychrel`). The thresholds 0 and 1 do not, because at
+`m = 1` one step takes `101010` to the palindrome `111111`. -/
 def duncanBase2Template (m0 : ℕ) : KRunTemplate where
   b := 2
   k := 2
@@ -626,11 +629,23 @@ def as4Base2FourRunTemplate (m0 : ℕ) : KRunTemplate where
     | _ => 2
 
 /-- Hypothesis bundle for the conditional `1 ≤ p ≤ 15` exclusion
-(`base10_no_krun_template_le_15_nogo`). The four fields are unproved atomic finite-automaton
-reachability predicates over `p ∈ {8, 11, 12, 14, 15}` (selected searches of
-`18,061–244,785` states). The companion preprint and archive report external C/Python BFS
-checks of these predicates; the external engines and receipts are absent from this pinned
-submission, so those reported results cannot be independently confirmed from this record. -/
+(`base10_no_krun_template_le_15_nogo`). The four fields are atomic finite-automaton
+reachability predicates over `p ∈ {8, 11, 12, 14, 15}`. Lean does not prove them here. The
+companion archive holds two C programs that search these automata outside Lean.
+`verify_predicates.c` is written from the Lean definitions and decides the four fields as they
+are stated below. For the first three it searches all reachable states for each of the 2,138
+representatives in `canonEndTrueNecklaces p` at these periods (1 to 244,785 states each), and
+for the fourth all states reachable from its one root (23,924 states). At periods 11 and 12 it
+compares the terminal phases of every hit with those named below. It finds that all four hold,
+and `verify_predicates.json` is its record.
+`carry_transducer.c` takes as representative the smallest integer mask over rotations. Its
+census receipts hold, for each period, the state maximum, the hit totals and the last overflow
+mask with a PROP hit, so that census does not by itself settle the four fields. Three
+receipts (M1, blind and supplemental) record its searches and report equal counts for a further
+program whose source is not archived.
+A Python checker compares hashes and selected results without running C. For the M1 and blind
+receipts it accepts the original and the reader copy, from which metadata was removed.
+No search is a Lean proof, and all four fields remain hypotheses. -/
 structure HighStateAutomatonCerts10Spec : Prop where
   outer_p8_p14_p15_empty :
     ∀ p ∈ ({8, 14, 15} : Finset ℕ), ∀ ov ∈ canonEndTrueNecklaces p,

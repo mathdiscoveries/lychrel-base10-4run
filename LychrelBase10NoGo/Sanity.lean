@@ -9,15 +9,14 @@ module
 public import LychrelBase10NoGo
 
 /-!
-# Sanity Tests & Kernel-Bound Hypothesis-Satisfiability Witnesses (`LychrelBase10NoGo.Sanity`)
+# Sanity Tests & Binder-Inhabitation Checks and Carrier Examples (`LychrelBase10NoGo.Sanity`)
 
 Provides:
 1. Affirmative and negative definition tests covering 100% of the non-Sort Trusted
    Definition Surface of `Challenge.lean` (all 81 `def` and parameterized `inductive`
    symbols);
-2. Exact kernel-bound hypothesis-satisfiability witnesses (`∃ ..., True`) for every binder-bearing
-   compared theorem in `Challenge.lean` (including the cited-hypothesis form for
-   `base10_no_krun_template_le_15_nogo`).
+2. Of the 34 compared statements, 13 have binder-inhabitation checks and 14 have carrier
+   examples. The remaining 7 are closed statements with no outer binders.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 -/
@@ -699,7 +698,7 @@ theorem exteriorCarryChargeMod9_pos : exteriorCarryChargeMod9 11 0x665 = 3 :=
 theorem exteriorCarryChargeMod9_neg : exteriorCarryChargeMod9 11 0x665 ≠ 0 := by
   rw [exteriorCarryChargeMod9_pos]; decide
 
--- 2.6 Universal carry-transducer & positive controls (31 defs + 2 inductives)
+-- 2.6 Universal carry-transducer & positive controls (29 definitions and 2 walk inductives, 31 symbols in total)
 
 theorem eqPhaseSlot_pos : eqPhaseSlot ⟨0, 1, 1⟩ ⟨0, 1, 1⟩ = true := by decide
 
@@ -893,7 +892,7 @@ theorem as4Base2FourRunTemplate_pos : (as4Base2FourRunTemplate 0).b = 2 := rfl
 
 theorem as4Base2FourRunTemplate_neg : (as4Base2FourRunTemplate 0).b ≠ 10 := by decide
 
-/-! ## 3. Exact Kernel-Bound Hypothesis-Satisfiability Witnesses (All 26 Binder-Bearing Compared Theorems) -/
+/-! ## 3. Binder-Inhabitation Checks and Carrier Examples (27 Binder-Bearing Compared Theorems) -/
 
 theorem krun_template_all_lychrel_nonvacuous :
     ∃ (T : KRunTemplate) (p Δ : ℕ) (_ : T.IsLychrelTemplate p Δ)
@@ -1104,8 +1103,8 @@ theorem base10_p12_streams_no_long_junction_walk_nonvacuous :
       (cols : List (ℕ × ℕ)) (_ : TransducerState) (_ : 4 ≤ cols.length), True :=
   ⟨base10P12ABits_5a9, by decide, [(0, 0), (0, 0), (0, 0), (0, 0)], ⟨[], []⟩, by decide, trivial⟩
 
-/-- Cited-hypothesis hypothesis-satisfiability witness for `base10_no_krun_template_le_15_nogo`
-(`HighStateAutomatonCerts10Spec` is taken on citation as `external_compute_scale`). -/
+/-- Carrier example for `base10_no_krun_template_le_15_nogo`. The example omits the external
+`HighStateAutomatonCerts10Spec` hypothesis. -/
 theorem base10_no_krun_template_le_15_nogo_nonvacuous :
     ∃ (T : KRunTemplate) (p Δ : ℕ) (_ : T.Valid) (_ : T.b = 10) (_ : p ≤ 15), True :=
   ⟨sampleBase10Alt10 0, 15, 1, sampleBase10Alt10_valid 0, rfl, by decide, trivial⟩

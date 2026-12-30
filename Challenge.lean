@@ -33,14 +33,15 @@ Self-contained problem specification for all 34 compared theorems of `LychrelBas
   `mod9_slope_mul_delta_nonzero_obstruction_of_six_dvd`,
   `three_run_central_digit_obstruction_of_six_dvd`,
   `base10_p11_p12_stream_charges_verified`);
-- Theorem 4 universal carry budget `2Λ ≤ p`, outer carry-transducer rotation soundness,
+- Theorem 4 Base-10 carry budget `2Λ ≤ p`, even-base outer carry-transducer rotation
+  soundness,
   unconditional Base-10 no-go across all 10 strict-tree periods `p ∈ {1..7, 9, 10, 13}`,
   `21/22` of `p = 8`, `p = 11, 12` outer witnesses, slope budgets, and `d_buf = 1`
   strict-tree junction eliminations, three concrete `ℕ` positive calibration controls, and
   the conditional `1 ≤ p ≤ 15` master obstruction parameterized by the four atomic
-  finite-automaton reachability hypotheses in `HighStateAutomatonCerts10Spec` (whose reported
-  external checks live in the companion materials and cannot be independently confirmed from
-  this pinned submission). -/
+  finite-automaton reachability hypotheses in `HighStateAutomatonCerts10Spec` (the companion
+  program `verify_predicates.c` finds outside Lean that all four hold; here they stay
+  hypotheses). -/
 @[expose] public section
 namespace LychrelBase10NoGo
 /-! ## 1. Base-`b` Reverse-and-Add Semantics & Unfolded `k`-Run Templates -/
@@ -506,7 +507,8 @@ def base10P12ABits_95a : List Bool :=
   rotateList [false, true, false, true, true, false, true, false, true, false, false, true] 9
 def base10P12ABits_a95 : List Bool :=
   rotateList [true, false, true, false, true, false, false, true, false, true, false, true] 9
-/-- Concrete Base-4 1-run Lychrel template `(21330102132 1^{m+5} 3213003312)_4` (Seal 1996). -/
+/-- Concrete Base-4 1-run template `(21330102132 1^{m+5} 3213003312)_4` from Seal (1996). Lean
+proves validity and closure for some `m0`, not palindrome avoidance. -/
 def seal1996Base4Template (m0 : ℕ) : KRunTemplate where
   b := 4
   k := 1
@@ -517,7 +519,9 @@ def seal1996Base4Template (m0 : ℕ) : KRunTemplate where
   runDigit := fun _ => 1
   slope := fun _ => 1
   offset := fun _ => 5
-/-- Concrete Base-2 2-run Lychrel template `(10 1^m 01 0^m)_2`. -/
+/-- Concrete Base-2 2-run template `(10 1^m 01 0^m)_2` for `m ≥ m0`. Some threshold `m0` makes it
+a Lychrel template (`duncan_base2_tworun_lychrel`). The thresholds 0 and 1 do not, because at
+`m = 1` one step takes `101010` to the palindrome `111111`. -/
 def duncanBase2Template (m0 : ℕ) : KRunTemplate where
   b := 2
   k := 2
@@ -549,11 +553,23 @@ def as4Base2FourRunTemplate (m0 : ℕ) : KRunTemplate where
     | 0 => 1
     | _ => 2
 /-- Hypothesis bundle for the conditional `1 ≤ p ≤ 15` exclusion
-(`base10_no_krun_template_le_15_nogo`). The four fields are unproved atomic finite-automaton
-reachability predicates over `p ∈ {8, 11, 12, 14, 15}` (selected searches of
-`18,061–244,785` states). The companion preprint and archive report external C/Python BFS
-checks of these predicates; the external engines and receipts are absent from this pinned
-submission, so those reported results cannot be independently confirmed from this record. -/
+(`base10_no_krun_template_le_15_nogo`). The four fields are atomic finite-automaton
+reachability predicates over `p ∈ {8, 11, 12, 14, 15}`. Lean does not prove them here. The
+companion archive holds two C programs that search these automata outside Lean.
+`verify_predicates.c` is written from the Lean definitions and decides the four fields as they
+are stated below. For the first three it searches all reachable states for each of the 2,138
+representatives in `canonEndTrueNecklaces p` at these periods (1 to 244,785 states each), and
+for the fourth all states reachable from its one root (23,924 states). At periods 11 and 12 it
+compares the terminal phases of every hit with those named below. It finds that all four hold,
+and `verify_predicates.json` is its record.
+`carry_transducer.c` takes as representative the smallest integer mask over rotations. Its
+census receipts hold, for each period, the state maximum, the hit totals and the last overflow
+mask with a PROP hit, so that census does not by itself settle the four fields. Three
+receipts (M1, blind and supplemental) record its searches and report equal counts for a further
+program whose source is not archived.
+A Python checker compares hashes and selected results without running C. For the M1 and blind
+receipts it accepts the original and the reader copy, from which metadata was removed.
+No search is a Lean proof, and all four fields remain hypotheses. -/
 structure HighStateAutomatonCerts10Spec : Prop where
   outer_p8_p14_p15_empty :
     ∀ p ∈ ({8, 14, 15} : Finset ℕ), ∀ ov ∈ canonEndTrueNecklaces p,
@@ -717,7 +733,7 @@ theorem three_run_central_digit_obstruction_of_six_dvd {T : KRunTemplate} {p Δ 
       ({1, 2, 3, 4, 5, 6, 7, 8} : Finset ℕ)) :
     ¬ T.Closes p Δ := by
   sorry
-/-- Exterior carry-charge values on the Base-10 `p = 12` (`0x5a9, 0x95a, 0xa95`) and
+/-- Exterior carry-charge values on the unrotated Base-10 `p = 12` (`0x5a9, 0x95a, 0xa95`) and
 `p = 11` (`0x665`) outer streams in `ZMod 9`. -/
 theorem base10_p11_p12_stream_charges_verified :
     exteriorCarryChargeMod9 12 0x5a9 = 0 ∧
@@ -755,7 +771,8 @@ theorem base10_no_krun_small_tree_periods_nogo {T : KRunTemplate} {p Δ : ℕ} (
     ¬ T.Closes p Δ := by
   sorry
 /-- Unconditional exhaustion of all `21 / 22` non-`(01)^4` canonical necklaces at `p = 8`
-(`2Λ ≤ 8`): no non-empty `ValidOuterWalk` reaches `isOuterAnyHit 10 = true`. -/
+(`2Λ ≤ 8`): no non-empty `ValidOuterWalk` with root flag `true` from `outerRootState ov`
+reaches `isOuterAnyHit 10 ov stEnd = true`. -/
 theorem base10_p8_non_alt01_outer_empty {ov : List Bool} (hmem : ov ∈ canonEndTrueNecklaces 8) (hnot_alt : isAlt01BoolList ov = false) {cols : List (ℕ × ℕ)} {stEnd : TransducerState} (hne : cols ≠ []) (hwalk : ValidOuterWalk 10 ov true (outerRootState ov) cols stEnd) :
     isOuterAnyHit 10 ov stEnd = false := by
   sorry
@@ -782,16 +799,21 @@ theorem slope_budget_p12_lambda3 {k Δ : ℕ} (hk : 1 ≤ k) (hΔ : 1 ≤ Δ) {s
     ¬ (k = 2 ∧ slope ⟨0, hk⟩ = slope ⟨k - 1, Nat.sub_lt hk Nat.zero_lt_one⟩) ∧
     (2 ≤ k → Δ = 1 ∧ min (slope ⟨0, hk⟩) (slope ⟨k - 1, Nat.sub_lt hk Nat.zero_lt_one⟩) * Δ = 1) := by
   sorry
-/-- Unconditional strict-tree elimination on Base-10 `p = 11` (`0x665`) at `d_buf = 1`:
-no `ValidJunctionWalk` of length `≥ 5` exists. -/
+/-- At period 11 rotate the low-bit-first lists for `0x47/0x665` by 7 to obtain
+`base10P11Ov/base10P11ABits` (`0x470/0x65c`). No `ValidJunctionWalk` of length ≥ 5
+starts with flag `true` at `junctionRootState 10 base10P11Ov base10P11ABits 1`
+with first pair `(9, 0)` forbidden. -/
 theorem base10_p11_0x665_no_long_junction_walk {cols : List (ℕ × ℕ)} {stEnd : TransducerState} (hlen5 : 5 ≤ cols.length) :
     ¬ ValidJunctionWalk 10 base10P11Ov
         (9 * (if base10P11ABits.getLastD false then 1 else 0))
         (9 - 9 * (if base10P11ABits.getLastD false then 1 else 0))
         true (junctionRootState 10 base10P11Ov base10P11ABits 1) cols stEnd := by
   sorry
-/-- Unconditional strict-tree elimination on all three Base-10 `p = 12` (`{0x5a9, 0x95a, 0xa95}`)
-streams at `d_buf = 1`: no `ValidJunctionWalk` of length `≥ 4` exists. -/
+/-- At period 12 rotate the low-bit-first lists for `0x111` and `0x5a9, 0x95a, 0xa95`
+by 9 to obtain `base10P12Ov` (`0x888`) and `aBits` (`0xd4a, 0xad4, 0x4ad` respectively).
+No `ValidJunctionWalk` of length ≥ 4 starts with flag `true` at
+`junctionRootState 10 base10P12Ov aBits 1` with first pair `(9, 0)`, `(9, 0)` or `(0, 9)`
+forbidden, respectively. -/
 theorem base10_p12_streams_no_long_junction_walk {aBits : List Bool} (haBits : aBits ∈ ([base10P12ABits_5a9, base10P12ABits_95a, base10P12ABits_a95] : List (List Bool))) {cols : List (ℕ × ℕ)} {stEnd : TransducerState} (hlen4 : 4 ≤ cols.length) :
     ¬ ValidJunctionWalk 10 base10P12Ov
         (9 * (if aBits.getLastD false then 1 else 0))
@@ -816,9 +838,10 @@ theorem as4_base2_fourrun_zerodrift_closes :
 /-- Theorem 4 Master All-Width Base-10 `k`-Run No-Go (`1 ≤ p ≤ 15`, conditional): assuming
 the four atomic finite-automaton reachability hypotheses in `HighStateAutomatonCerts10Spec`,
 no valid Base-10 `k`-run template of arbitrary finite block widths closes at any period
-`p ≤ 15`. Reported external C/Python BFS checks of `HighStateAutomatonCerts10Spec` are
-attributed to the companion materials; their engines and receipts are absent from this pinned
-submission and cannot be independently confirmed here. -/
+`p ≤ 15`. The companion search `verify_predicates.c` finds that the four hypotheses hold. That
+is external evidence only, and no Lean proof of them is given.
+The two uniqueness hypotheses select the rotated streams for the buffer-one junction
+arguments at periods 11 and 12. Only period 11 uses the buffer-two center reduction. -/
 theorem base10_no_krun_template_le_15_nogo (hCert : HighStateAutomatonCerts10Spec) {T : KRunTemplate} {p Δ : ℕ} (hV : T.Valid) (hb10 : T.b = 10) (hp15 : p ≤ 15) :
     ¬ T.Closes p Δ := by
   sorry

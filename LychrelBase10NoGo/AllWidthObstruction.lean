@@ -28,40 +28,49 @@ periodic reverse-and-add templates across **arbitrary unbounded finite block wid
 
 Summary of main theorems proved in this module:
 1. **Universal Carry-Budget Inequality (`base10_two_lambda_le_period`, ALL `p ≥ 1`)**:
-   Every closed Base-10 `k`-run (`k ≥ 1`) periodic template satisfies `2 * Λ ≤ p`
+   Every valid closed Base-10 `k`-run (`k ≥ 1`) periodic template satisfies `2 * Λ ≤ p`
    (`2 * (∑_{j=1}^k c_j) * Δ ≤ p`), eliminating `p = 1` immediately (`base10_no_krun_period_1`)
    and eliminating **all `2,219` overflow necklaces with `2Λ > p` across `1 ≤ p ≤ 15`** (and for
    all `p ≥ 1`) via a closed-form column-0 potential.
 2. **Carry-Transducer Soundness (`outer_rotation_soundness`, ALL even `b ≥ 2`, ALL `p ≥ 1`)**:
-   Every closed `k`-run template (`k ≥ 1`, arbitrary unequal `|A_0| ≠ |A_k|`, arbitrary positive
-   slopes) induces a non-empty `ValidOuterWalk` from `outerRootState` to an `OUTER_PROP` or
+   Every valid closed `k`-run template (`k ≥ 1`, arbitrary unequal `|A_0| ≠ |A_k|`, arbitrary
+   positive slopes) induces a non-empty `ValidOuterWalk` from `outerRootState` to an `OUTER_PROP` or
    `OUTER_SYM` target state on every cyclic rotation of its overflow vector.
 3. **Pure-Kernel Exhaustion of 10 Complete Periods (`base10_no_krun_small_tree_periods`,
    `p ∈ {1, 2, 3, 4, 5, 6, 7, 9, 10, 13}` — 100% UNCONDITIONAL)** + **`p = 8` Non-`(01)^4`
    (`base10_p8_non_alt01_outer_empty`)**:
    Unconditional kernel proof (`decide`, zero `native_decide`) across **all `435` canonical
    end-`true` necklaces with `2Λ ≤ p` (`Λ ≥ 1`)** at `p ∈ {1, 2, 3, 4, 5, 6, 7, 9, 10, 13}`
-   that **no** closed Base-10 `k`-run template of **any** block widths exists at any of those 10
-   periods, plus `21 / 22` canonical necklaces with `2Λ ≤ 8` at `p = 8` (leaving only `(01)^4` there).
+   that **no** valid closed Base-10 `k`-run template of **any** block widths exists at any of those
+   10 periods, plus `21 / 22` canonical necklaces with `2Λ ≤ 8` at `p = 8` (leaving only `(01)^4` there).
 4. **Pure-Kernel Verification of Base-10 `p = 11, 12` Outer Witnesses, Strict-Tree Junction
    Elimination, & Positive Calibration Controls (`base10_p11_p12_outer_witnesses_verified`,
-   `base10_p11_0x665_no_junction_walk`, `base10_p12_streams_no_junction_walk`,
+   `base10_p11_p12_junction_trees_verified`, `junctionTreeEndTrueFast10_no_long_walk`,
    `seal_1996_base4_cycle2_verified`, `duncan_base2_tworun_verified`,
    `as4_base2_fourrun_zerodrift_verified`)**:
    Constructs genuine `ValidOuterWalk`s for the 29-digit `p = 11` (`Λ = 4`) and 53-digit `p = 12`
    (`Λ = 3`, Shadow `as4` Catch #3) `OUTER_PROP` witnesses, proves via strict-tree exhaustion that
-   **no** `ValidJunctionWalk` of length `≥ 5` (`p = 11`) or `≥ 4` (`p = 12`) exists on any of the
-   surviving streams (killing all `k ≥ 3` 3-run/4-run firewall families and asymmetric `k = 2`),
-   and verifies David Seal's (1996) Base-4 `CYCLE2` family (`p = 6, Δ = 3`), Duncan's Base-2 2-run
-   family (`p = 4, Δ = 1`), and Shadow `as4`'s Base-2 4-run zero-drift inner-shield family
-   (`p = 4, Δ = 1`).
+   **no** `ValidJunctionWalk` of length `≥ 5` (period 11) or `≥ 4` (period 12) starts with
+   flag `true` at `junctionRootState 10 ov aBits 1` on the following rotated inputs,
+   with the indicated first pair excluded. Period 11 uses `0x470/0x65c` and excludes `(9, 0)`.
+   Period 12 uses `0x888` with `0xd4a, 0xad4, 0x4ad` and excludes `(9, 0), (9, 0), (0, 9)`
+   respectively. It also verifies symbolic `p`-step segment-word closure (`symWordIter b p segs = shiftSegs segs Δ`,
+   without validity or palindrome avoidance) for David Seal's (1996) Base-4 `CYCLE2` 1-run family (`p = 6, Δ = 3`),
+   Duncan's Base-2 2-run family (`p = 4, Δ = 1`), and Shadow `as4`'s Base-2 2-growing-run family with fixed
+   zero-drift inner-shield block (`p = 4, Δ = 1`).
 5. **Master `1 ≤ p ≤ 15` All-Width No-Go (`base10_no_krun_template_le_15`)**:
    Combines all unconditional kernel proofs above — including unconditional pure-kernel
    `p = 11, 12` `d_buf = 1` junction-walk extraction (`extract_junction_walk_dbuf1`) and
    `p = 11` `d_buf = 2` center-slice soundness (`midSlice_revAddWord`, `stepCenterPhases_traj`,
-   `extract_center_hit_dbuf2`) — with the purely atomic finite-automaton BFS certificate
-   interface `HighStateAutomatonCerts10Spec` for the remaining high-state `18,061–244,785`-state
-   cyclic BFS sweeps at `p ∈ {8, 11, 12, 14, 15}`.
+   `extract_center_hit_dbuf2`) — with the four purely atomic finite-automaton
+   reachability hypotheses of `HighStateAutomatonCerts10Spec` at `p ∈ {8, 11, 12, 14, 15}`.
+   Lean does not prove these four. Outside Lean, the archived search `verify_predicates.c`
+   decides the first three on Lean's own representatives (outer searches of 1 to 244,785 states)
+   and the fourth from its one junction root, and finds that all hold. The other archived
+   search, `carry_transducer.c`, uses the smallest integer masks as representatives, and its
+   census does not by itself settle them. The master proof uses `outer_p11_unique`
+   and `outer_p12_unique` to restrict outer hits to the inputs above. Only period 11
+   uses the buffer-two center reduction and `p11_center_empty`.
 -/
 
 @[expose] public section
@@ -756,7 +765,8 @@ theorem base10_two_lambda_le_period {T : KRunTemplate} {p Δ : ℕ}
   rw [Nat.mul_assoc, ← hglob.2.1]
   exact h2le
 
-/-- Immediate corollary: NO closed Base-10 `k`-run template (`k ≥ 1`) exists at period `p = 1`! -/
+/-- Immediate corollary: NO valid closed Base-10 `k`-run template (`k ≥ 1`) exists at period
+`p = 1`! -/
 theorem base10_no_krun_period_1 {T : KRunTemplate} {Δ : ℕ}
     (hV : T.Valid) (hb10 : T.b = 10) (hCl : T.Closes 1 Δ) : False := by
   have hbud := (base10_two_lambda_le_period hV hb10 hCl).1
@@ -2672,11 +2682,14 @@ theorem jEndRootHi10_combine (ov aBits : List Bool) (fuel : ℕ) (hf : 1 ≤ fue
         simpa only [↓reduceIte, Nat.add_sub_cancel, Bool.true_and, List.nil_append] using hh
       · rw [Bool.eq_false_iff.mpr hpb]; simp only [Bool.false_eq_true, ↓reduceIte]
 
-/-- **Pure-Kernel Strict-Tree Verification of ALL `p = 11` (`0x665`) and `p = 12`
-(`0x5a9, 0x95a, 0xa95`) Junction Automata (`base10_p11_p12_junction_trees_verified`)**:
-- `p = 11` terminates at depth `< 2` for `d_buf = 0` and depth `< 5` for `d_buf = 1`;
-- `p = 12` (`{0x5a9, 0x95a, 0xa95}`) terminates at depth `< 2` for `d_buf = 0` and depth `< 4` for
-  `d_buf = 1`! -/
+/-- **Pure-Kernel Strict-Tree Verification (`base10_p11_p12_junction_trees_verified`)**.
+Each tree starts with flag `true` at `junctionRootState 10 ov aBits d_buf`.
+For `d_buf = 0` both periods use depth 2. For `d_buf = 1` the depths are 5 and 4.
+- At period 11, rotating `0x47/0x665` by 7 list positions gives `0x470/0x65c`.
+  The first pair cannot be `(9, 0)`.
+- At period 12, rotating `0x111` and `0x5a9, 0x95a, 0xa95` by 9 list positions gives
+  `0x888` and `0xd4a, 0xad4, 0x4ad`. The forbidden first pairs are respectively
+  `(9, 0), (9, 0), (0, 9)`. -/
 theorem base10_p11_p12_junction_trees_verified :
     (let aLast := if base10P11ABits.getLastD false then 1 else 0
      let st0 := junctionRootState 10 base10P11Ov base10P11ABits 0
@@ -3000,8 +3013,8 @@ theorem duncan_base2_tworun_verified :
   rw [← symWordIterFast_eq, hinit, ← eqSegList_iff]
   decide
 
-/-- **Shadow `as4` Base-2 4-run zero-drift inner-shield family** (`report.md` Blind Corner #2,
-at stationary inner shield exponent `k + 2 = 4`):
+/-- **Shadow `as4` Base-2 2-growing-run zero-drift inner-shield family** (`report.md` Blind Corner #2,
+with stationary inner shield runs `0^4, 1^4`):
 `W_{2,A}(m) = (10 1^{m+1} 01 0^4 10 1^4 01 0^{m+2})_2` closes symbolically in `p = 4` steps with
 `Δ = 1`! -/
 def as4Base2FourRunZeroDriftSegs : List Seg :=
@@ -3026,12 +3039,10 @@ theorem as4_base2_fourrun_zerodrift_verified :
 
 /-! ## 7. Master `1 ≤ p ≤ 15` All-Width Base-10 `k`-Run No-Go Theorem -/
 
-/-- **Unconditional Elimination of ALL Multi-Run & Asymmetric Extensions on Base-10 `p = 11`
-(`0x665`) (`base10_p11_0x665_no_junction_walk`)**:
-By `slope_budget_p11_lambda4`, any valid closed `k`-run template at `p = 11, Λ = 4` with `k ≥ 3`
-(including ALL 3-run and 4-run firewall families!) OR asymmetric `k = 2` (`c_1 ≠ c_2`) has
-`d_buf := min(c_1, c_k) * Δ = 1`, and by our pure-kernel strict-tree theorem
-`base10_p11_p12_junction_trees_verified`, NO `ValidJunctionWalk` of length `≥ 5` exists! -/
+/-- Apply `slope_budget_p11_lambda4` to reduce the multi-run and asymmetric two-run
+cases to buffer one. The strict tree rules out length ≥ 5 from
+`junctionRootState 10 base10P11Ov base10P11ABits 1` (`0x470/0x65c`)
+with root flag `true` and first pair `(9, 0)` forbidden. -/
 theorem base10_p11_0x665_no_junction_walk {T : KRunTemplate} {Δ : ℕ}
     (hV : T.Valid) (hCl : T.Closes 11 Δ)
     (hΛ : ∑ t ∈ Finset.range 11, T.overflowBit t = 4)
@@ -3055,14 +3066,11 @@ theorem base10_p11_0x665_no_junction_walk {T : KRunTemplate} {Δ : ℕ}
     5 (by decide) htree hwalk
   omega
 
-/-- **Unconditional Elimination of ALL `k ≥ 2` Extensions on ALL Three Base-10 `p = 12`
-(`{0x5a9, 0x95a, 0xa95}`) Outer Streams (`base10_p12_streams_no_junction_walk`)**:
-By `slope_budget_p12_lambda3`, at `p = 12, Λ = 3`:
-- `k ≥ 4` and symmetric `k = 2` (`c_1 = c_2`) are arithmetically impossible;
-- EVERY remaining `k ≥ 2` template (`k = 3` or asymmetric `k = 2`) forces `Δ = 1` and
-  `d_buf := min(c_1, c_k) * Δ = 1`, where our pure-kernel strict-tree theorem
-  `base10_p11_p12_junction_trees_verified` proves NO `ValidJunctionWalk` of length `≥ 4` exists on
-  any of `{0x5a9, 0x95a, 0xa95}`! -/
+/-- Apply `slope_budget_p12_lambda3` to reduce the cases with at least two runs
+to buffer one. The strict trees rule out length ≥ 4 from
+`junctionRootState 10 base10P12Ov aBits 1` with root flag `true`. For overflow `0x888`
+and carries `0xd4a, 0xad4, 0x4ad` the forbidden first pairs are `(9, 0), (9, 0), (0, 9)`
+respectively. -/
 theorem base10_p12_streams_no_junction_walk {T : KRunTemplate} {Δ : ℕ} {aBits : List Bool}
     (hV : T.Valid) (hCl : T.Closes 12 Δ)
     (hΛ : ∑ t ∈ Finset.range 12, T.overflowBit t = 3)
@@ -3093,7 +3101,7 @@ theorem base10_p12_streams_no_junction_walk {T : KRunTemplate} {Δ : ℕ} {aBits
     4 hlen_phs htree hwalk
   omega
 
-/-! ## 8. Unconditional `p = 11, 12` Junction & Center Soundness and Master `1 ≤ p ≤ 15` No-Go -/
+/-! ## 8. Junction Soundness at Periods 11 and 12, Center Soundness at Period 11 and Master `1 ≤ p ≤ 15` No-Go -/
 
 private theorem evalSegs_slope_zero :
     ∀ {L : List Seg}, (∀ s ∈ L, s.slope = 0) →
@@ -4736,12 +4744,12 @@ private theorem base10_p12_nogo_of_certs (hCert : HighStateAutomatonCerts10Spec)
 
 /-- **Theorem 4 Master All-Width Base-10 `k`-Run No-Go (`base10_no_krun_template_le_15`,
 `m1-report.md` §3 & Shadow `as4` Theorem 4)**:
-Combining our unconditional kernel proofs across `p ∈ {1, 2, 3, 4, 5, 6, 7, 9, 10, 13}`, `2Λ ≤ p`
-for all `p ≥ 1`, the strict-tree `p = 11, 12` `d_buf = 1` junction eliminations, and the
-unconditional pure-kernel `p = 11, 12` junction-walk and center-slice soundness reductions
-(`extract_junction_walk_dbuf1`, `extract_center_hit_dbuf2`) with the purely atomic finite-automaton
-BFS certificates `HighStateAutomatonCerts10Spec` on the remaining high-state sweeps
-(`p ∈ {8, 11, 12, 14, 15}`), **NO** valid closed Base-10 `k`-run (`k ≥ 1`) periodic Lychrel
+The proof uses the unconditional exclusions at `p ∈ {1, 2, 3, 4, 5, 6, 7, 9, 10, 13}`
+and the carry budget `2Λ ≤ p`. It assumes `HighStateAutomatonCerts10Spec` for the remaining
+periods. At periods 11 and 12, `outer_p11_unique` and `outer_p12_unique` select the rotated
+streams for `extract_junction_walk_dbuf1` and the strict trees. Only period 11 uses
+`extract_center_hit_dbuf2` and `p11_center_empty`. At periods 8, 14 and 15 it uses
+`outer_p8_p14_p15_empty`. Under these hypotheses, **NO** valid closed Base-10 `k`-run (`k ≥ 1`) periodic Lychrel
 template exists for **ANY** period `1 ≤ p ≤ 15`, **ANY** positive slope vector `(c_1, ..., c_k)`,
 **ANY** `Δ ≥ 1`, and **ALL** finite blocks `A_0, ..., A_k` of **arbitrary unbounded lengths**! -/
 theorem base10_no_krun_template_le_15 (hCert : HighStateAutomatonCerts10Spec)

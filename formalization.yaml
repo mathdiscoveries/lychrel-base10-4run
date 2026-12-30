@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Carry-Transducer No-Go Theorems for Base-10 Multi-Run Lychrel Templates"
-  description: "This Lean 4 + Mathlib package formalizes structural and carry-transducer no-go theorems for 1-parameter k-run periodic Lychrel templates W_0(m) = A_0 d_1^{c_1 m + e_1} A_1 ... A_{k-1} d_k^{c_k m + e_k} A_k (arbitrary finite blocks A_0, ..., A_k before, between, and after the growing runs) under base-b reverse-and-add R_b^p(W_0(m)) = W_0(m + Delta). Across all bases b >= 2, it proves Lychrel induction, Lemma 2.1 (length growth), and outer (0, 0)/(b - 1, b - 1) impossibility. Across all even bases b >= 2, it proves Theorem 1 (band rigidity) and outer rotation soundness. In Base 10, it proves Theorem 2 (period-8 quantization of (01)^r via a unique 3-column SFT 4-cycle vs Base-6 self-loops), Theorem 3 (OUTER_PROP mod-9 charge and slope quantization), 2*Lambda <= p, unconditional no-go for p in {1..7, 9, 10, 13} and 21/22 of p = 8, p = 11, 12 witnesses, buffer-one long-walk exclusions, and three positive controls. Given four atomic BFS predicates in HighStateAutomatonCerts10Spec, it rules out all Base-10 k-run templates for 1 <= p <= 15. Companion page: https://mathdiscoveries.org/results/lychrel-base10-4run"
+  description: "This Lean 4 + Mathlib package formalizes structural and carry-transducer no-go theorems for 1-parameter k-run periodic Lychrel templates W_0(m) = A_0 d_1^{c_1 m + e_1} A_1 ... A_{k-1} d_k^{c_k m + e_k} A_k (arbitrary finite blocks A_0, ..., A_k) under base-b reverse-and-add R_b^p(W_0(m)) = W_0(m + Delta). Across all bases b >= 2, it proves Lychrel induction, Lemma 2.1 (length growth), and outer (0, 0)/(b - 1, b - 1) impossibility, and for even b also Theorem 1 (band rigidity) and outer rotation soundness. In Base 10, it proves Theorem 2 (period-8 quantization for stabilized alternating overflow (01)^r or (10)^r via a unique 3-column SFT 4-cycle vs Base-6 self-loops), Theorem 3 (OUTER_PROP mod-9 charge and slope quantization), 2*Lambda <= p, unconditional no-go for p in {1..7, 9, 10, 13} and 21/22 of p = 8, p = 11, 12 witnesses, and buffer-one long-walk exclusions on specified rooted inputs. Three positive controls use bases 2 and 4. Given four atomic BFS predicates in HighStateAutomatonCerts10Spec, it rules out all Base-10 k-run templates for 1 <= p <= 15. Companion page: https://mathdiscoveries.org/results/lychrel-base10-4run"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -33,6 +33,51 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Early systematic study of base-10 reverse-and-add trajectories and the 196 Lychrel problem."
+  - title: "More on Palindromes by Reversal-Addition"
+    authors:
+      - "C. W. Trigg"
+    id: "https://doi.org/10.1080/0025570X.1972.11976231"
+    type: paper
+    location: "Mathematics Magazine 45 (1972), no. 4, 184-186"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Extends the base-10 search for reverse-and-add sequences without a palindrome to starting numbers below 10^5. Only the opening text of the article was read (2026-12-24)."
+  - title: "Computer Recreations"
+    authors:
+      - "F. Gruenberger"
+    id: "https://doi.org/10.1038/scientificamerican0484-19"
+    type: paper
+    location: "Scientific American 250 (1984), no. 4, 19-26"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Magazine column titled: How to handle numbers with thousands of digits, and why one might want to. OEIS A006960 lists it among its links for the reverse-and-add sequence starting with 196. Only the bibliographic record and the article page of the publisher were read (2026-12-24)."
+  - title: "Unsolved Problems in Number Theory"
+    authors:
+      - "R. K. Guy"
+    id: "https://doi.org/10.1007/978-0-387-26677-0"
+    type: book
+    location: "Problem Books in Mathematics, 3rd ed., Springer, New York (2004)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Problem book that the companion preprint cites where it defines Lychrel numbers. Only the bibliographic record was read (2026-12-24)."
+  - title: "Numerical palindromes and the 196 problem"
+    authors:
+      - "Y. Nishiyama"
+    id: "https://zbmath.org/6145163"
+    type: paper
+    location: "International Journal of Pure and Applied Mathematics 80 (2012), no. 3, 375-384"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Expository article, read in full (2026-12-24). It tabulates the iteration for two- and three-digit numbers and records the history of the 196 computations. It proves nothing on digit templates."
+  - title: "Números de Lychrel y otras preguntas sobre capicúas"
+    authors:
+      - "A. Gasull"
+    id: "https://doi.org/10.63427/wlmt0800"
+    type: paper
+    location: "La Gaceta de la Real Sociedad Matemática Española 24 (2021), no. 3, 532"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "One-page note, read in full (2026-12-24). It states the conjecture that there are infinitely many base-10 Lychrel numbers with 196 the smallest, and gives counts of candidates by number of digits. It proves nothing on digit templates."
   - title: "Proofs similar to base 2 for base 4, 11, 17 and 26 (Base-4 CYCLE2, 1996)"
     authors:
       - "David J. Seal"
@@ -48,83 +93,38 @@ sources:
     id: "https://oeis.org/A058042"
     type: other
     location: "https://oeis.org/A058042"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Archival record of the classical binary 2-run Lychrel family (10 1^m 01 0^m)_2 (Duncan / Sprague / Brockhaus) included as positive calibration control `duncan_base2_tworun_lychrel`."
+    note: "Archival record of the classical binary 2-run Lychrel family (10 1^m 01 0^m)_2 (Duncan / Sprague / Brockhaus). Included here as positive calibration control (`duncan_base2_tworun_lychrel`), which independently proves `∃ m0 : ℕ, (duncanBase2Template m0).IsLychrelTemplate 4 1` (template validity, four-step closure with shift one, and palindrome avoidance across phases 0..3 for all m >= m0, without asserting m0 = 1 specifically)."
   - title: "lychrel-self-similar: Base-10 Self-Similar Lychrel Template Exhaustions"
     authors:
       - "Y. Kusayama"
     id: "https://github.com/dew-web/lychrel-self-similar"
     type: other
     location: "https://github.com/dew-web/lychrel-self-similar (2026)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Prior repository establishing base-10 2-run PROP exhaustion (p <= 23) and 1-run uniform exhaustion (p <= 22). Direct antecedent to Theorem 4; this package introduces independent unfolded k-run carry-transducer definitions across all bases b >= 2, proving even-base band rigidity (Theorem 1), Base-10 vs Base-6 period-8 SFT separation (Theorem 2), all-period OUTER_PROP mod-9 quantization (Theorem 3), and all-width 1 <= p <= 15 exclusions (Theorem 4: 10 complete periods and 21/22 of p = 8 unconditional, plus master 1 <= p <= 15 conditional on HighStateAutomatonCerts10Spec)."
+    note: "Prior repository establishing base-10 exhaustion of 2-run templates with mirrored runs of 0 and 9 (p <= 23) and 1-run uniform exhaustion (p <= 22). The independent unfolded argument in Theorem 4 extends the Type A and C exclusions in NOTES-2026-11-16.md §2 to arbitrary k at the ten periods {1..7, 9, 10, 13} (`base10_no_krun_small_tree_periods_nogo`) and conditionally through period 15 (`base10_no_krun_template_le_15_nogo` assuming HighStateAutomatonCerts10Spec)."
   - title: "p196-algorithm: Folded-Pairword Carry Budget and Mod-9 Constraints for Base-10 Lychrel Templates"
     authors:
       - "taco-jpg"
     id: "https://github.com/taco-jpg/p196-algorithm"
     type: other
     location: "https://github.com/taco-jpg/p196-algorithm (2026)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Prior repository with Lean 4 formalizations (including CertificateCarryBudget.lean) establishing folded-pairword 2*Lambda <= p, 6-cycle mod-9 bounds (p >= 36), pairword projection W4 / (01)^r -> 8 | p, and K = 7 window-relaxation exclusions on p in {11, 12, 22}. Direct antecedent to Proposition 22 (2*Lambda <= p), Theorem 2, Theorem 3, and Theorem 4; this package uses independent unfolded digit-level k-run definitions and extends the analysis to arbitrary k-run templates across even bases, unfolded depth-3 SFT with Base-6 contrast, all-period OUTER_PROP mod-9 quantization, and unfolded strict-tree carry-transducer exclusions across 1 <= p <= 15."
-  - title: "Numerical palindromes and the 196 problem"
-    authors:
-      - "Y. Nishiyama"
-    id: "https://zbmath.org/6145163"
-    type: paper
-    location: "International Journal of Pure and Applied Mathematics 80 (2012), no. 3, 375-384"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Expository article, read in full (2026-12-24). It tabulates the iteration for two- and three-digit numbers and records the history of the 196 computations. It proves nothing on digit templates."
-  - title: "Unsolved Problems in Number Theory"
-    authors:
-      - "R. K. Guy"
-    id: "https://doi.org/10.1007/978-0-387-26677-0"
-    type: book
-    location: "Problem Books in Mathematics, 3rd ed., Springer, New York (2004)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Problem book that the companion preprint cites where it defines Lychrel numbers. Only the bibliographic record was read (2026-12-24)."
-  - title: "Computer Recreations"
-    authors:
-      - "F. Gruenberger"
-    id: "https://doi.org/10.1038/scientificamerican0484-19"
-    type: paper
-    location: "Scientific American 250 (1984), no. 4, 19-26"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Magazine column titled: How to handle numbers with thousands of digits, and why one might want to. OEIS A006960 lists it among its links for the reverse-and-add sequence starting with 196. Only the bibliographic record and the article page of the publisher were read (2026-12-24)."
-  - title: "More on Palindromes by Reversal-Addition"
-    authors:
-      - "C. W. Trigg"
-    id: "https://doi.org/10.1080/0025570X.1972.11976231"
-    type: paper
-    location: "Mathematics Magazine 45 (1972), no. 4, 184-186"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Extends the base-10 search for reverse-and-add sequences without a palindrome to starting numbers below 10^5. Only the opening text of the article was read (2026-12-24)."
-  - title: "Números de Lychrel y otras preguntas sobre capicúas"
-    authors:
-      - "A. Gasull"
-    id: "https://doi.org/10.63427/wlmt0800"
-    type: paper
-    location: "La Gaceta de la Real Sociedad Matemática Española 24 (2021), no. 3, 532"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "One-page note, read in full (2026-12-24). It states the conjecture that there are infinitely many base-10 Lychrel numbers with 196 the smallest, and gives counts of candidates by number of digits. It proves nothing on digit templates."
+    note: "Prior repository with Lean 4 formalizations (including CertificateCarryBudget.lean) establishing folded-pairword 2*Lambda <= p, the mod-9 bound p >= 36 for realizable separated returns with distinct adjacent 6-cycle bands whose runs all grow, pairword projection W4 / (01)^r -> 8 | p, and K = 7 window-relaxation exclusions on p in {11, 12, 22}. The independent unfolded arguments extend folded carry accounting in Proposition 22 (`base10_two_lambda_le_period`), alternating-profile divisibility in Theorem 2 (`base10_alt01_eight_dvd_period` for stabilized alternating overflow), and charge restrictions in Theorem 3 (`mod9_slope_quantization` and `mod9_charge_quantization` for decimal OUTER_PROP). Theorem 4 extends the window analysis to unfolded Base-10 carry-transducer exclusions across 1 <= p <= 15 using strict trees and external searches whose results are assumed in HighStateAutomatonCerts10Spec (`base10_no_krun_template_le_15_nogo`)."
 
 related_formalizations:
   - id: "https://github.com/taco-jpg/p196-algorithm"
     relationship: independent
-    note: "Prior GitHub repository with Lean 4 formalizations (including CertificateCarryBudget.lean) establishing 2*Lambda <= p, 6-cycle mod-9 quantization, folded-pairword (01)^r -> 8 | p, and folded-pairword K = 7 window-relaxation exclusions on p in {11, 12, 22}. This package uses independent unfolded digit-level definitions and extends the analysis to arbitrary k-run non-palindromic-slope Even-Base Band Rigidity (Theorem 1), unfolded depth-3 SFT paired with the Base-6 period-1 self-loop contrast (Theorem 2), all-period OUTER_PROP inner-slope mod-9 quantization (Theorem 3), and unfolded strict-tree carry-transducer certificates across 1 <= p <= 15 (Theorem 4: unconditional for 10 complete periods and 21/22 of p = 8, and conditional on HighStateAutomatonCerts10Spec for the master 1 <= p <= 15 exclusion)."
+    note: "Prior GitHub repository with Lean 4 formalizations (including CertificateCarryBudget.lean) establishing 2*Lambda <= p, mod-9 quantization for realizable separated returns with distinct adjacent 6-cycle bands, folded-pairword (01)^r -> 8 | p, and folded-pairword K = 7 window-relaxation exclusions on p in {11, 12, 22}. This package uses independent unfolded digit-level definitions and extends the analysis to arbitrary k-run non-palindromic-slope Even-Base Band Rigidity (Theorem 1), unfolded depth-3 SFT paired with the Base-6 period-1 self-loop contrast (Theorem 2), all-period OUTER_PROP inner-slope mod-9 quantization (Theorem 3), and unfolded Base-10 carry-transducer exclusions across 1 <= p <= 15 using strict trees and external searches (Theorem 4: unconditional for 10 complete periods and 21/22 of p = 8, and conditional on HighStateAutomatonCerts10Spec for the master 1 <= p <= 15 exclusion)."
   - id: "https://github.com/dew-web/lychrel-self-similar"
     relationship: independent
-    note: "Prior repository by Y. Kusayama (2026) proving 2-run PROP exhaustion (p <= 23) and 1-run uniform exhaustion (p <= 22) in base 10. This package uses independent Lean 4 unfolded carry-transducer definitions covering arbitrary k-run (k >= 1) 1-parameter templates across all bases b >= 2, proving unconditional even-base band rigidity, Base-10 vs Base-6 period-8 SFT separation, mod-9 quantization, and a conditional all-width 1 <= p <= 15 no-go assuming HighStateAutomatonCerts10Spec."
+    note: "Prior repository by Y. Kusayama (2026) proving exhaustion of 2-run templates with mirrored runs of 0 and 9 (p <= 23) and 1-run uniform exhaustion (p <= 22) in base 10. This package uses independent Lean 4 unfolded carry-transducer definitions covering arbitrary k-run (k >= 1) 1-parameter templates across all bases b >= 2, proving unconditional even-base band rigidity, Base-10 vs Base-6 period-8 SFT separation, Base-10 OUTER_PROP mod-9 quantization, and a conditional Base-10 all-width 1 <= p <= 15 no-go assuming HighStateAutomatonCerts10Spec."
 
 status:
-  scope: "Lean 4 + Mathlib formalization whose Solution.lean and supporting LychrelBase10NoGo library prove all 34 compared theorems with zero sorry, zero native_decide, and standard axioms only (33 unconditional pure-kernel theorems and 1 master 1 <= p <= 15 theorem explicitly parameterized by HighStateAutomatonCerts10Spec). Challenge.lean intentionally holds 34 sorry specification placeholders configured via comparator.json for independent Palomar Comparator verification upon submission."
+  scope: "Lean 4 + Mathlib formalization whose Solution.lean and supporting LychrelBase10NoGo library prove all 34 compared theorems with zero sorry, zero native_decide, and standard axioms only (33 unconditional pure-kernel theorems and 1 master 1 <= p <= 15 theorem explicitly parameterized by HighStateAutomatonCerts10Spec). Challenge.lean intentionally holds 34 sorry specification placeholders configured via comparator.json for independent Palomar Comparator verification upon submission. LychrelBase10NoGo/Verify.lean lists the axioms of 248 declarations; 189 theorems in LychrelBase10NoGo/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -134,22 +134,22 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud VM"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build, Verify.lean, and the local specification-comparison check recorded in LychrelBase10NoGo/receipt.json) and Palomar Comparator verification takes place in the Palomar submission pipeline."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "33 of the 34 declarations selected by Comparator are proved unconditionally in pure-kernel Lean 4 (zero sorry, zero native_decide, standard axioms only), including the buffer-one long-walk exclusions at p = 11 and p = 12 (`base10_p11_0x665_no_long_junction_walk` and `base10_p12_streams_no_long_junction_walk`). Separately, the buffer-one junction soundness reduction at p = 11 and 12 and the period-11 buffer-two center soundness reduction are proved unconditionally in pure-kernel Lean 4 as supporting lemmas in `LychrelBase10NoGo/AllWidthObstruction.lean` (not counted among the 33 Comparator-selected declarations). The 34th Comparator-selected theorem (`base10_no_krun_template_le_15_nogo`) explicitly takes `HighStateAutomatonCerts10Spec` as a named hypothesis containing four purely atomic finite-automaton BFS reachability facts (`outer_p8_p14_p15_empty`, `outer_p11_unique`, `outer_p12_unique`, `p11_center_empty`; selected high-state searches of 18,061-244,785 states within the 2,138-necklace domain at p in {8, 11, 12, 14, 15}, where the p = 8 field ranges over all 22 representatives even though `base10_p8_non_alt01_outer_empty` already proves 21 unconditionally) that exceed pure-kernel unmemoized tree whnf without native_decide. External C/Python checks of these four reachability hypotheses are reported in the companion preprint (https://doi.org/10.5281/zenodo.24802023) and companion archive (https://mathdiscoveries.org/results/lychrel-base10-4run), but the external engines, receipts, and barrier notes referenced in `LychrelBase10NoGo/fidelity.json` are absent from this Lean repository snapshot; accordingly, they are reported external checks whose results cannot be independently confirmed from the supplied record. Higher-period experimental sweeps at p in {16, 22, 24} are excluded from the formalized statements. No claim settles whether 196 or any base-10 integer is Lychrel."
+  divergences: "33 of the 34 declarations selected by Comparator are proved unconditionally in pure-kernel Lean 4 (zero sorry, zero native_decide, standard axioms only), including the buffer-one long-walk exclusions at p = 11 and p = 12 (`base10_p11_0x665_no_long_junction_walk` and `base10_p12_streams_no_long_junction_walk`). Separately, the buffer-one junction soundness reduction at p = 11 and 12 and the period-11 buffer-two center soundness reduction are proved unconditionally in pure-kernel Lean 4 as supporting lemmas in `LychrelBase10NoGo/AllWidthObstruction.lean` (not counted among the 33 Comparator-selected declarations). The 34th Comparator-selected theorem (`base10_no_krun_template_le_15_nogo`) explicitly takes `HighStateAutomatonCerts10Spec` as a named hypothesis containing four purely atomic finite-automaton BFS reachability facts (`outer_p8_p14_p15_empty`, `outer_p11_unique`, `outer_p12_unique`, `p11_center_empty`; outer searches of 1 to 244,785 states, including 18,061 for the period-11 hit, one search for each of the 2,138 budgeted Lean representatives at p in {8, 11, 12, 14, 15}, where the p = 8 field ranges over all 22 representatives even though `base10_p8_non_alt01_outer_empty` already proves 21 unconditionally) that exceed pure-kernel unmemoized tree whnf without native_decide. The two uniqueness fields select the rotated streams for the buffer-one arguments. Only period 11 uses the buffer-two center reduction. The companion archive at https://mathdiscoveries.org/results/lychrel-base10-4run includes two C programs, their records and a Python checker. The first program is written from the Lean definitions. It decides the first three predicates on the 2,138 representatives in canonEndTrueNecklaces p for p in {8, 11, 12, 14, 15} and the fourth, p11_center_empty, from its one junction root, over all reachable states, and finds that all four hold. Its output lists every representative with its state count and, for each of the four hits, all phase slots and a shortest walk. The base-2 and base-4 families are positive controls, and the searches of the first program in bases 2, 4 and 6 are controls too. None of them is part of the decimal exclusions. The Python checker passes 37 checks and emits 56 values. It checks six SHA-256 hashes, the list of representatives, the phase slots and the walks of the four hits, and selected census, junction and center results in three receipts (M1, blind and supplemental). It does not run the C searches. Metadata was removed from the reader copies of the M1 and blind receipts, and the checker accepts the hash of the original or of the reader copy. The second program covers 4,792 nonzero necklaces through period 15, with the smallest integer mask over rotations as representative, where Lean takes the lexicographically smallest list among rotations ending in true. Its receipts record state maxima, hit totals and the last hit overflow mask. The receipts report equal counts for a further program whose source is not archived. The E1 and E2 entries in the historical Lean receipt describe the earlier evidence inventory. No search is a Lean proof, and the four predicates remain assumptions. Higher-period experimental sweeps at p in {16, 22, 24} are excluded from the formalized statements. No claim settles whether 196 or any base-10 integer is Lychrel."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via LychrelBase10NoGo/Verify.lean (248 public theorems and lemmas across the proved library modules), LychrelBase10NoGo/Sanity.lean (200 theorems in Sanity.lean: 81 affirmative definition tests, 81 negative definition tests, 27 hypothesis-satisfiability witnesses, and 11 private helper theorems), and local kernel specification comparison recorded in LychrelBase10NoGo/receipt.json (PASS; 211 declarations compared with 0 mismatches; Solution.lean and the supporting LychrelBase10NoGo library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 34 sorry placeholders; no completed Palomar mechanical report is pinned in this repository). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline upon submission. An automated statement-fidelity assessment mapped the 34 formal Lean theorem statements against their informal mathematical statements; the pinned LychrelBase10NoGo/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via LychrelBase10NoGo/Verify.lean (248 explicitly listed declarations across the proved library modules), LychrelBase10NoGo/Sanity.lean (200 theorems in Sanity.lean: 81 affirmative definition tests, 81 negative definition tests, 13 binder-inhabitation checks and 14 carrier examples, and 11 private helper theorems), and local kernel specification comparison recorded in LychrelBase10NoGo/receipt.json (PASS; 206 declarations compared with 0 mismatches, comprising 34 theorems and 172 definitions, with only the 34 theorems selected by Comparator; Solution.lean and the supporting LychrelBase10NoGo library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean intentionally holds 34 sorry placeholders; no completed Palomar mechanical report is pinned in this repository). Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline upon submission. An automated statement-fidelity assessment mapped the 34 formal Lean theorem statements against their informal mathematical statements; the pinned LychrelBase10NoGo/fidelity.json records the claim-mapping ledger, binder-inhabitation check and carrier example references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "LychrelBase10NoGo"
@@ -163,7 +163,7 @@ alignment:
     - name: "base10_non_extremal_prop_obstruction"
       informal: "Theorem 1 Base-10 corollary: no valid Base-10 k-run template with non-extremal PROP outer digits (u_0 + v_0 = 9, {u_0, v_0} != {0, 9}) closes."
     - name: "palindromic_slope_band_rigidity"
-      informal: "Theorem 1 Part 2: under palindromic slopes c_i = c_{k-1-i} in any even base b >= 2, every mirror-paired run is locked to extremal {0, b - 1} or symDigitMap-periodic identical digits."
+      informal: "Theorem 1 Part 2: for any valid closed k-run template of period p >= 1 and shift Delta >= 1 in any even base b >= 2 with palindromic slopes c_i = c_{k-1-i}, every mirror-paired run is locked to extremal {0, b - 1} or symDigitMap-periodic identical digits d with 2 * d != b - 1."
     - name: "base10_symDigitMap_orbits"
       informal: "Base-10 symDigitMap orbit partition: fixed points 0 and 9, 2-cycle {3, 6}, and 6-cycle {1, 2, 4, 8, 7, 5}."
     - name: "outer_zero_zero_impossible"
@@ -203,7 +203,7 @@ alignment:
     - name: "base10_no_krun_small_tree_periods_nogo"
       informal: "Theorem 4A: unconditional Base-10 k-run no-go across all 10 strict-tree periods p in {1, 2, 3, 4, 5, 6, 7, 9, 10, 13} for arbitrary widths."
     - name: "base10_p8_non_alt01_outer_empty"
-      informal: "Unconditional Base-10 p = 8 outer emptiness across all 21/22 non-(01)^4 canonical necklaces with 2 * Lambda <= 8."
+      informal: "Unconditional Base-10 p = 8 outer emptiness for nonempty ValidOuterWalks with flag true from outerRootState ov on the 21 canonical end-true necklaces other than (01)^4 with 2 * Lambda <= 8."
     - name: "base10_p11_p12_outer_witnesses_exist"
       informal: "Constructive 29-column (p = 11) and 53-column (p = 12) Base-10 OUTER_PROP ValidOuterWalk witnesses."
     - name: "slope_budget_p11_lambda4"
@@ -211,9 +211,9 @@ alignment:
     - name: "slope_budget_p12_lambda3"
       informal: "Slope decomposition at p = 12, Lambda = 3: k <= 3, symmetric k = 2 is impossible, and every k >= 2 forces Delta = 1 and min(c_1, c_k) * Delta = 1."
     - name: "base10_p11_0x665_no_long_junction_walk"
-      informal: "Unconditional strict-tree elimination on Base-10 p = 11 stream 0x665 at d_buf = 1: no ValidJunctionWalk of length >= 5 exists."
+      informal: "At p = 11, rotating 0x47/0x665 by 7 list positions gives ov/aBits = 0x470/0x65c. No ValidJunctionWalk of length >= 5 starts with flag true at junctionRootState 10 ov aBits 1 with first pair (9, 0) forbidden."
     - name: "base10_p12_streams_no_long_junction_walk"
-      informal: "Unconditional strict-tree elimination on all three Base-10 p = 12 streams at d_buf = 1: no ValidJunctionWalk of length >= 4 exists."
+      informal: "At p = 12, rotating 0x111 and 0x5a9, 0x95a, 0xa95 by 9 list positions gives ov = 0x888 and aBits = 0xd4a, 0xad4, 0x4ad respectively. No ValidJunctionWalk of length >= 4 starts with flag true at junctionRootState 10 ov aBits 1 with first pair (9, 0), (9, 0) or (0, 9) forbidden respectively."
     - name: "duncan_base2_tworun_lychrel"
       informal: "Positive control: Duncan Base-2 2-run family (10 1^m 01 0^m)_2 satisfies IsLychrelTemplate 4 1 for some m_0."
     - name: "seal_1996_base4_cycle2_closes"

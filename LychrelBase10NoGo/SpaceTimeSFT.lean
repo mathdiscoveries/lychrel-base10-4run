@@ -33,8 +33,9 @@ arbitrary finite boundary/junction/center widths `|A_0|, ..., |A_k| ∈ ℕ`, ze
    **unique simple directed 4-cycle**
    `((9,8),(3,2),(0,0)) → ((9,8),(3,3),(5,6)) → ((9,8),(4,4),(8,9)) → ((9,8),(7,6),(7,7)) → ...`
    (each vertex having out-degree 1 and in-degree 1 inside the pruned graph), forcing **`4 ∣ r`**
-   and **`8 ∣ p`** — unconditionally eliminating `p = 2, 4, 6, 10, 12, 14, 18, 20, 22, ...` across
-   all widths and all `k`-run templates!
+   and **`8 ∣ p`** for closed templates of period `p = 2r` whose overflow stabilizes to
+   `(1, 0)^r` or `(0, 1)^r`. This excludes those two profiles at
+   `p = 2, 4, 6, 10, 12, 14, 18, 20, 22, ...` across all widths.
 3. **Base-6 All-`r` Fixed-Point Contrast (`base6_alt01_fixed_point_exists`,
    `base6_alt01_closed_walk_every_r`)**:
    In Base 6, `P2Edge 6` admits the explicit period-1 self-looping vertices
