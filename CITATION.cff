@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use this Lean 4 formalization package, please cite it using the metadata below."
-title: "Carry-Transducer No-Go Theorems for Base-10 Multi-Run Lychrel Templates"
+title: "Base-10 Lychrel Multi-Run No-Go (All k, p <= 15) & Band Rigidity"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

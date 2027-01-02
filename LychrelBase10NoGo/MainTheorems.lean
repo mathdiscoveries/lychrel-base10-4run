@@ -297,7 +297,7 @@ theorem base10_no_krun_small_tree_periods_nogo {T : KRunTemplate} {p Δ : ℕ}
     ¬ T.Closes p Δ :=
   fun hCl => base10_no_krun_small_tree_periods hV hb10 hCl hp_set
 
-/-- Existence of the 29-digit `p = 11` and 53-digit `p = 12` Base-10 `OUTER_PROP` outer
+/-- Existence of the 29-column `p = 11` and 53-column `p = 12` Base-10 `OUTER_PROP` outer
 transducer walks from `outerRootState` to `isOuterPropHit 10 = true`. -/
 theorem base10_p11_p12_outer_witnesses_exist :
     (∃ cols11 stEnd11,

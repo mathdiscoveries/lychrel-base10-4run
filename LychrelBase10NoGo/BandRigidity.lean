@@ -2531,7 +2531,7 @@ def checkBase10TwoRunSCCs : Bool :=
 theorem base10_two_run_sccs_verified : checkBase10TwoRunSCCs = true := by
   decide
 
-/-- Cyclic index wrap for `n ∈ {1, 2, 6}` and `k < 12` without `Nat.mod` (`WellFounded.fix`). -/
+/-- Cyclic index wrap without `Nat.mod` (`WellFounded.fix`): `k mod 2` for `k < 10`. -/
 def wrapIdx2 (k : ℕ) : ℕ :=
   match k with
   | 0 | 2 | 4 | 6 | 8 => 0

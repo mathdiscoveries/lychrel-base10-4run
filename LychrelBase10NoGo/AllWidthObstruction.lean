@@ -48,7 +48,7 @@ Summary of main theorems proved in this module:
    `base10_p11_p12_junction_trees_verified`, `junctionTreeEndTrueFast10_no_long_walk`,
    `seal_1996_base4_cycle2_verified`, `duncan_base2_tworun_verified`,
    `as4_base2_fourrun_zerodrift_verified`)**:
-   Constructs genuine `ValidOuterWalk`s for the 29-digit `p = 11` (`Λ = 4`) and 53-digit `p = 12`
+   Constructs genuine `ValidOuterWalk`s for the 29-column `p = 11` (`Λ = 4`) and 53-column `p = 12`
    (`Λ = 3`, Shadow `as4` Catch #3) `OUTER_PROP` witnesses, proves via strict-tree exhaustion that
    **no** `ValidJunctionWalk` of length `≥ 5` (period 11) or `≥ 4` (period 12) starts with
    flag `true` at `junctionRootState 10 ov aBits 1` on the following rotated inputs,
@@ -2035,7 +2035,7 @@ theorem base10_outer_empty_p10 :
     allBitVecs 9 4 [] (checkOvSkip10 [] 6) = true :=
   allBitVecs_step (allBitVecs_step p10_00 p10_01) p10_1
 
-/-- Cut-point decomposition for the three `> 550`-node trees at `p = 13` (`≤ 313` nodes per piece). -/
+/-- Cut-point decomposition for the three `> 550`-node trees at `p = 13` (`≤ 449` nodes per piece). -/
 def ov13Big1 : List Bool := [false, false, false, true, false, false, false, true, false, false, false, true, true]
 def ov13Big2 : List Bool := [false, false, false, true, false, false, false, true, false, false, true, false, true]
 def ov13Big3 : List Bool := [false, false, false, false, true, false, true, false, true, false, false, true, true]
@@ -2588,7 +2588,7 @@ private theorem p11_p12_det_witnesses_bool :
       base10P12DetWitness = true := by
   decide
 
-/-- **Kernel verification of the 29-digit `p = 11` and 53-digit `p = 12` Base-10 `OUTER_PROP`
+/-- **Kernel verification of the 29-column `p = 11` and 53-column `p = 12` Base-10 `OUTER_PROP`
 witnesses (`base10_p11_p12_outer_witnesses_verified`)**: both paths induce genuine `ValidOuterWalk`s
 from `outerRootState` to `isOuterPropHit 10 = true`! -/
 theorem base10_p11_p12_outer_witnesses_verified :
@@ -2978,10 +2978,10 @@ theorem symWordIterFast_eq (b : ℕ) :
     rw [htop]
     exact symWordIterFast_eq b t _
 
-/-- **David Seal's (1996) 13-digit Base-4 `CYCLE2` 1-run Lychrel family** (`m1-report.md` §5.1
-Plant #6):
-`W_{b=4}(m) = (2133010213211 1^m 1113213003312)_4` closes symbolically in `p = 6` reverse-and-add
-steps with parameter growth `Δ = 3`! -/
+/-- **David Seal's (1996) Base-4 `CYCLE2` 1-run family** (`m1-report.md` §5.1 Plant #6):
+`W_{b=4}(m) = (2133010213211 1^m 1113213003312)_4`, two fixed 13-digit blocks separated by a run
+of `m` ones (`26 + m` digits), closes symbolically in `p = 6` reverse-and-add steps with parameter
+growth `Δ = 3`! -/
 def seal1996Base4Segs : List Seg :=
   coalesceSegs
     (blockToSegs [2, 1, 3, 3, 0, 1, 0, 2, 1, 3, 2, 1, 1] ++

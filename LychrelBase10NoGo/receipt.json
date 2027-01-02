@@ -457,13 +457,13 @@
         "claim_id": "E1",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The archive runs and hash checks are external computations. Integer-mask minimization and aggregate hits do not establish exhaustive coverage of the Lean end-true lists or exact terminal phase equality. The four reachability fields remain inputs, with no kernel-checked search certificate or transfer proof."
+        "outside_lean_barrier": "Discharging the four atomic finite-automaton reachability predicates in LychrelBase10NoGo.HighStateAutomatonCerts10Spec requires exhaustive BFS over all 2,138 canonical representatives in LychrelBase10NoGo.canonEndTrueNecklaces at periods 8, 11, 12, 14, and 15 (reaching up to 244,785 states per representative, 18,061 states on the period-11 hit representative, plus 23,924 reachable states for the period-11 buffer-2 center search from LychrelBase10NoGo.junctionRootState), which exceeds pure Lean kernel reduction without native_decide; all four predicates remain explicit hypotheses in LychrelBase10NoGo.base10_no_krun_template_le_15_nogo."
       },
       {
         "claim_id": "E2",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "No staged Lean result verifies the period-16 census or the selected period-22 and period-24 junction graphs. The external reports include a capped search and a traversal exceeding 21 million states. No verified traversal or acyclicity certificate for these runs is supplied."
+        "outside_lean_barrier": "Higher-period experimental BFS sweeps at periods 16, 22, and 24 traverse up to 16,000,000 states at period 16 and 21,543,824 states at period 22 (buffer depth 3), far beyond pure Lean kernel reduction and outside the formalized p <= 15 scope of Challenge.lean."
       }
     ]
   },
@@ -471,13 +471,13 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "LychrelBase10NoGo/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "6aee11db84c5a1cd232f33b08f7467a8f1bacd23ef3789e01c1652ca79c5cb29",
+  "sources_sha256": "850e1db2789148ce9f413ee124b7542eb2c4713b5996ada4da36a8978bada7ae",
   "per_file_sha256": {
     "LychrelBase10NoGo.lean": "2c888009e207c585631a4cc5f46e3572a9092f80f6edacc8a2c2cdb8a3293a71",
-    "LychrelBase10NoGo/AllWidthObstruction.lean": "2659275c829e0b35224c571bc9929c197aafc5550150ca2c48c1558b08aac90c",
-    "LychrelBase10NoGo/BandRigidity.lean": "3685cbe556139587e9b7786ddf36489be99edf6fcfdf74116a488d795169729d",
+    "LychrelBase10NoGo/AllWidthObstruction.lean": "5a7a07322b0e38f7f68d01b34fa0b25978f33c9223872adcc8d4e6a11d45dd63",
+    "LychrelBase10NoGo/BandRigidity.lean": "13c26ed2ae4de802f6b31e6d780c24dba04a661ab1e5ccc587598337afc3f851",
     "LychrelBase10NoGo/Defs.lean": "78c9979caaec86faa9191bc9c9575fdbf0c5b2eb815f48db355c3a19e57a6f41",
-    "LychrelBase10NoGo/MainTheorems.lean": "ce136950fb899eaaba88b8bd5a17a78bcd075d80a4f9a4af29f162697d223f07",
+    "LychrelBase10NoGo/MainTheorems.lean": "33be7bc9abc7cf0be0595897c121a4801a3b2855ee24f982e946de078f5440b9",
     "LychrelBase10NoGo/ModNineCharge.lean": "61ce23d2fd08682914dde813c20a0f5325c8eeff0722ceb630bf74b6ef7e402b",
     "LychrelBase10NoGo/Sanity.lean": "e363c15c793fc9679136ab7844b27d927006ec66ae530714c3800b3b79ad08f5",
     "LychrelBase10NoGo/SpaceTimeSFT.lean": "8737214c10eedca52cfe96b06b257e3283f4a805358f01e976723c7ed9854aea",
@@ -486,10 +486,10 @@
   "inputs_sha256": {
     "LychrelBase10NoGo/Verify.lean": "2b155a35fc34c2f7c676f0d50291e76693d96038e5c02e81c6aad794b1d303e9",
     "LychrelBase10NoGo.lean": "2c888009e207c585631a4cc5f46e3572a9092f80f6edacc8a2c2cdb8a3293a71",
-    "LychrelBase10NoGo/AllWidthObstruction.lean": "2659275c829e0b35224c571bc9929c197aafc5550150ca2c48c1558b08aac90c",
-    "LychrelBase10NoGo/BandRigidity.lean": "3685cbe556139587e9b7786ddf36489be99edf6fcfdf74116a488d795169729d",
+    "LychrelBase10NoGo/AllWidthObstruction.lean": "5a7a07322b0e38f7f68d01b34fa0b25978f33c9223872adcc8d4e6a11d45dd63",
+    "LychrelBase10NoGo/BandRigidity.lean": "13c26ed2ae4de802f6b31e6d780c24dba04a661ab1e5ccc587598337afc3f851",
     "LychrelBase10NoGo/Defs.lean": "78c9979caaec86faa9191bc9c9575fdbf0c5b2eb815f48db355c3a19e57a6f41",
-    "LychrelBase10NoGo/MainTheorems.lean": "ce136950fb899eaaba88b8bd5a17a78bcd075d80a4f9a4af29f162697d223f07",
+    "LychrelBase10NoGo/MainTheorems.lean": "33be7bc9abc7cf0be0595897c121a4801a3b2855ee24f982e946de078f5440b9",
     "LychrelBase10NoGo/ModNineCharge.lean": "61ce23d2fd08682914dde813c20a0f5325c8eeff0722ceb630bf74b6ef7e402b",
     "LychrelBase10NoGo/SpaceTimeSFT.lean": "8737214c10eedca52cfe96b06b257e3283f4a805358f01e976723c7ed9854aea",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",

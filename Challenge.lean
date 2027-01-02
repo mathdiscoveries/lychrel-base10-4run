@@ -776,8 +776,8 @@ reaches `isOuterAnyHit 10 ov stEnd = true`. -/
 theorem base10_p8_non_alt01_outer_empty {ov : List Bool} (hmem : ov ∈ canonEndTrueNecklaces 8) (hnot_alt : isAlt01BoolList ov = false) {cols : List (ℕ × ℕ)} {stEnd : TransducerState} (hne : cols ≠ []) (hwalk : ValidOuterWalk 10 ov true (outerRootState ov) cols stEnd) :
     isOuterAnyHit 10 ov stEnd = false := by
   sorry
-/-- Existence of the 29-digit `p = 11` and 53-digit `p = 12` Base-10 `OUTER_PROP` walks from
-`outerRootState` to `isOuterPropHit 10 = true`. -/
+/-- Existence of the 29-column `p = 11` and 53-column `p = 12` Base-10 `OUTER_PROP` walks
+from `outerRootState` to `isOuterPropHit 10 = true`. -/
 theorem base10_p11_p12_outer_witnesses_exist : (∃ cols11 stEnd11,
       cols11.length = 29 ∧
       ValidOuterWalk 10 base10P11Ov true (outerRootState base10P11Ov) cols11 stEnd11 ∧

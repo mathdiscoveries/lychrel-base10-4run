@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Carry-Transducer No-Go Theorems for Base-10 Multi-Run Lychrel Templates",
+  "title": "Base-10 Lychrel Multi-Run No-Go (All k, p <= 15) & Band Rigidity",
   "description": "Lean 4 + Mathlib formalization (lychrel-base10-4run): 33 of 34 compared theorems are proved unconditionally in pure-kernel Lean 4, and the master 1 <= p <= 15 theorem base10_no_krun_template_le_15_nogo is parameterized by four atomic finite-automaton BFS predicates in HighStateAutomatonCerts10Spec. Solution.lean and the supporting LychrelBase10NoGo library modules use zero sorry, zero native_decide, and standard axioms only (Challenge.lean intentionally holds 34 sorry specification stubs). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -53,6 +53,31 @@
       "identifier": "https://doi.org/10.63427/wlmt0800",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://zbmath.org/6145163",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.mathpages.com/home/dseal.htm",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://oeis.org/A058042",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/dew-web/lychrel-self-similar",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/taco-jpg/p196-algorithm",
+      "relation": "references",
+      "resource_type": "software"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

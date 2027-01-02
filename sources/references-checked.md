@@ -63,6 +63,13 @@
       "opened": "https://github.com/taco-jpg/p196-algorithm/blob/948dfe556c9d5375c42678f8b83a83689e1eb374/calculation/decimal_frontier/uniform_bands/calib.sh",
       "edition": "948dfe556c9d5375c42678f8b83a83689e1eb374",
       "words": "base 4 band {2,4} at height 13 (Seal's 13-digit block)"
+    },
+    {
+      "key": "p196repo2026",
+      "place": "UniformBandLeftEndsT24.md, line 33",
+      "opened": "https://github.com/taco-jpg/p196-algorithm/blob/948dfe556c9d5375c42678f8b83a83689e1eb374/reports/UniformBandLeftEndsT24.md",
+      "edition": "948dfe556c9d5375c42678f8b83a83689e1eb374",
+      "words": "- Base 4, clock 011001, T=6: band {2,4} at height 13 (= Seal's 13-digit block) and 18; complete (956)."
     }
   ]
 }

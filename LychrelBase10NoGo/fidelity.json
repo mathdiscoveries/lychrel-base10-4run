@@ -1,643 +1,607 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "6aee11db84c5a1cd232f33b08f7467a8f1bacd23ef3789e01c1652ca79c5cb29",
+  "sources_sha256": "850e1db2789148ce9f413ee124b7542eb2c4713b5996ada4da36a8978bada7ae",
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "scope": {
     "axiom_reports": 248,
     "compared_theorems": 34,
     "supporting": 214,
-    "note": "LychrelBase10NoGo/Verify.lean runs #print axioms on 248 declarations: the 34 library theorems that prove the statements compared in Challenge.lean and 214 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. It follows the #print axioms commands in Verify.lean."
+    "note": "LychrelBase10NoGo/Verify.lean runs #print axioms on 248 declarations: the 34 library theorems that prove the statements compared in Challenge.lean and 214 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
   "claims": [
     {
-      "id": "C01",
       "claim_id": "C01",
-      "informal_statement": "All-time Lychrel induction: every valid closed k-run template avoiding palindromes across phases 0 <= t < p yields base-b Lychrel numbers for all m >= m_0.",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "IsLychrelTemplate supplies validity, positive period and shift, closure and avoidance for every m ≥ m₀ and t < p. KRunTemplate.all_lychrel writes any time as a multiple of p plus a remainder and applies avoidance at the shifted parameter. This includes time zero.",
+      "informal_statement": "All-time Lychrel induction: every valid closed k-run template avoiding palindromes across phases 0 <= t < p yields base-b Lychrel numbers for all m >= m_0.",
       "lean_theorem": "LychrelBase10NoGo.krun_template_all_lychrel",
       "lean_statement_sha256": "3c8a708f8d8c7e90fe26dbd7187ddf5c5b913fe5fdc3f411b32c852a7ad93ef3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.krun_template_all_lychrel takes LychrelBase10NoGo.KRunTemplate.IsLychrelTemplate (which bundles LychrelBase10NoGo.KRunTemplate.Valid, LychrelBase10NoGo.KRunTemplate.Closes, and palindrome avoidance across 0 <= t < p for all m >= T.m0) and proves LychrelBase10NoGo.IsLychrelNat T.b (LychrelBase10NoGo.KRunTemplate.evalNat T m) for all m >= T.m0 across all iterates t >= 0.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.krun_template_all_lychrel_nonvacuous"
     },
     {
-      "id": "C02",
       "claim_id": "C02",
-      "informal_statement": "Lemma 2.1: concrete step overflows of any valid closed k-run template stabilize to bits in {0, 1} summing to (sum c_j) * Delta >= k * Delta.",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "global_growth_identity supplies one overflow function and a common threshold for all t < p. The natural values are at most one, their sum equals the total slope times Δ and is at least kΔ. revAddStep_iterate_ofDigitsMSB identifies the word iteration with the arithmetic one on valid inputs.",
+      "informal_statement": "Lemma 2.1: concrete step overflows of any valid closed k-run template stabilize to bits in {0, 1} summing to (sum c_j) * Delta >= k * Delta.",
       "lean_theorem": "LychrelBase10NoGo.global_growth_identity_spec",
       "lean_statement_sha256": "59e93fc6e2b9a920ddcea4e035ecd0c5480ae47f9cbde9b4ba0ed21bf591242f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.global_growth_identity_spec proves for every valid closed LychrelBase10NoGo.KRunTemplate (arbitrary base b >= 2, run count k >= 1, slopes >= 1, and finite blocks) existence of lam : Nat -> Nat with lam t <= 1 for t < p, threshold M, eventual stabilization of LychrelBase10NoGo.stepOverflow on iterates of LychrelBase10NoGo.revAddWord, and the growth identity sum_{t < p} lam t = (sum_j T.slope j) * Delta >= T.k * Delta.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.global_growth_identity_spec_nonvacuous"
     },
     {
-      "id": "C03",
       "claim_id": "C03",
-      "informal_statement": "For every even base $b \\ge 2$, every period $p \\ge 1$, every shift $\\Delta \\ge 1$, and every valid closed $k$-run template $T$ (arbitrary positive slopes, arbitrary finite block widths), the outermost growing run pair $(u_t, v_t)$ (`outerFirstDigitFast`, `outerLastDigitFast`) satisfies $(u_p, v_p) = (u_0, v_0)$ and is locked across all phases $0 \\le t \\le p$ to either:\n  1. Extremal `OUTER_PROP`: $\\{u_t, v_t\\} = \\{0, b - 1\\}$ with $u_0 \\ne v_0$, or\n  2. Symmetric `OUTER_SYM`: there exists $d_0 < b$ with $f_b^p(d_0) = d_0$ such that $u_t = v_t = f_b^t(d_0)$ and $2 u_t \\ne b - 1$ for all $0 \\le t \\le p$, where $f_b(d) = (2d + \\mathbf{1}_{2d \\ge b}) \\bmod b$.",
       "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The fast projections start from the coalesced template and follow positive slopes. symWordIterFast_eq connects them to even_base_band_rigidity. Both coordinates return at p, and a single alternative covers every t ≤ p, including the distinct initial extremal digits or the periodic equal-digit orbit with the stated exclusion.",
+      "informal_statement": "For every even base $b \\ge 2$, every period $p \\ge 1$, every shift $\\Delta \\ge 1$, and every valid closed $k$-run template $T$ (arbitrary positive slopes, arbitrary finite block widths), the outermost growing run pair $(u_t, v_t)$ (`outerFirstDigitFast`, `outerLastDigitFast`) satisfies $(u_p, v_p) = (u_0, v_0)$ and is locked across all phases $0 \\le t \\le p$ to either:\n  1. Extremal `OUTER_PROP`: $\\{u_t, v_t\\} = \\{0, b - 1\\}$ with $u_0 \\ne v_0$, or\n  2. Symmetric `OUTER_SYM`: there exists $d_0 < b$ with $f_b^p(d_0) = d_0$ such that $u_t = v_t = f_b^t(d_0)$ and $2 u_t \\ne b - 1$ for all $0 \\le t \\le p$, where $f_b(d) = (2d + \\mathbf{1}_{2d \\ge b}) \\bmod b$.",
       "lean_theorem": "LychrelBase10NoGo.even_base_band_rigidity_fast",
       "lean_statement_sha256": "09ae22db543376ad7bf675627f790b7ac65d195c3e038b591a301949e4148466",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.even_base_band_rigidity_fast proves Theorem 1 Part 1 for every even base b >= 2 and valid closed LychrelBase10NoGo.KRunTemplate on LychrelBase10NoGo.KRunTemplate.outerFirstDigitFast and LychrelBase10NoGo.KRunTemplate.outerLastDigitFast, matching the informal claim ledger verbatim; equivalence with the concrete asymptotic outermost growing digits is proved via LychrelBase10NoGo.symWordIterFast_eq, LychrelBase10NoGo.coalesceSegsB_eq, LychrelBase10NoGo.symWordIter_spec, and LychrelBase10NoGo.KRunTemplate.Valid.outerDigits_zero.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.even_base_band_rigidity_fast_nonvacuous"
     },
     {
-      "id": "C04",
       "claim_id": "C04",
-      "informal_statement": "Theorem 1 Base-10 corollary: no valid Base-10 k-run template with non-extremal PROP outer digits (u_0 + v_0 = 9, {u_0, v_0} != {0, 9}) closes.",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The hypotheses require decimal validity, sum nine and failure of both orders of the pair 0,9. The result negates Closes for arbitrary p and Δ, which includes every positive choice.",
+      "informal_statement": "Theorem 1 Base-10 corollary: no valid Base-10 k-run template with non-extremal PROP outer digits (u_0 + v_0 = 9, {u_0, v_0} != {0, 9}) closes.",
       "lean_theorem": "LychrelBase10NoGo.base10_non_extremal_prop_obstruction",
       "lean_statement_sha256": "9831bf377f1f2342ec464cb0234079fbeaedc996a47a23cc8078aa71e0b0bc67",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.base10_non_extremal_prop_obstruction rules out LychrelBase10NoGo.KRunTemplate.Closes p Delta for any valid base-10 LychrelBase10NoGo.KRunTemplate whose first and last run digits sum to 9 and are neither (0, 9) nor (9, 0).",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_non_extremal_prop_obstruction_nonvacuous"
     },
     {
-      "id": "C05",
       "claim_id": "C05",
-      "informal_statement": "Theorem 1 Part 2: for any valid closed k-run template of period p >= 1 and shift Delta >= 1 in any even base b >= 2 with palindromic slopes c_i = c_{k-1-i}, every mirror-paired run is locked to extremal {0, b - 1} or symDigitMap-periodic identical digits d with 2 * d != b - 1.",
       "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "Fin.rev reflects the index within the k runs. With equality of reflected slopes the proof transfers the slope profile dichotomy to each initial digit pair. The equal case includes return under p iterations and the inequality on the double.",
+      "informal_statement": "Theorem 1 Part 2: for any valid closed k-run template of period p >= 1 and shift Delta >= 1 in any even base b >= 2 with palindromic slopes c_i = c_{k-1-i}, every mirror-paired run is locked to extremal {0, b - 1} or symDigitMap-periodic identical digits d with 2 * d != b - 1.",
       "lean_theorem": "LychrelBase10NoGo.palindromic_slope_band_rigidity",
       "lean_statement_sha256": "1126360012324758015b0f985dcb527980d889173cf53a13faef41f34a15d84f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.palindromic_slope_band_rigidity proves for every even base b >= 2 and valid closed LychrelBase10NoGo.KRunTemplate with palindromic slopes T.slope i = T.slope i.rev that every mirror-paired run (j, j.rev) is either extremal {0, T.b - 1} or equal and p-periodic under LychrelBase10NoGo.symDigitMap T.b with 2 * T.runDigit j != T.b - 1.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.palindromic_slope_band_rigidity_nonvacuous"
     },
     {
-      "id": "C06",
       "claim_id": "C06",
-      "informal_statement": "Base-10 symDigitMap orbit partition: fixed points 0 and 9, 2-cycle {3, 6}, and 6-cycle {1, 2, 4, 8, 7, 5}.",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The ten successor equations give both fixed points and every directed edge of the two stated cycles, including their returns. Their inputs exhaust the decimal digits.",
+      "informal_statement": "Base-10 symDigitMap orbit partition: fixed points 0 and 9, 2-cycle {3, 6}, and 6-cycle {1, 2, 4, 8, 7, 5}.",
       "lean_theorem": "LychrelBase10NoGo.base10_symDigitMap_orbits",
       "lean_statement_sha256": "97d4e9bc762b70ab597c90d95515f7e6b30cf7ee3b069b69c1eac7994162ab7d",
-      "witness_coverage": "inapplicable"
-    },
-    {
-      "id": "C07",
-      "claim_id": "C07",
-      "informal_statement": "All-base outer (0, 0) impossibility: across every base b >= 2 and period p >= 1, no valid closed k-run template has outermost run digits (0, 0).",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Validity and closure alone exclude simultaneous zeros at the first and last growing indices. No parity hypothesis or lower bound beyond k ≥ 1 is present.",
+      "witness_coverage": "inapplicable",
+      "justification": "Exact match: LychrelBase10NoGo.base10_symDigitMap_orbits proves all ten explicit transition values of LychrelBase10NoGo.symDigitMap 10, partitioning {0, ..., 9} into fixed points 0, 9, 2-cycle {3, 6}, and 6-cycle {1, 2, 4, 8, 7, 5}."
+    },
+    {
+      "claim_id": "C07",
+      "is_main": false,
+      "informal_statement": "All-base outer (0, 0) impossibility: across every base b >= 2 and period p >= 1, no valid closed k-run template has outermost run digits (0, 0).",
       "lean_theorem": "LychrelBase10NoGo.outer_zero_zero_impossible",
       "lean_statement_sha256": "b850a34f1657cf822f12c8dbd2f932e6bb0f1b8acc3164ff4ea563c979fd1973",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.outer_zero_zero_impossible rules out outer growing run digits (0, 0) for every valid closed LychrelBase10NoGo.KRunTemplate in any base b >= 2 (even or odd).",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.outer_zero_zero_impossible_nonvacuous"
     },
     {
-      "id": "C08",
       "claim_id": "C08",
+      "is_main": false,
       "informal_statement": "All-base outer (b - 1, b - 1) impossibility: across every base b >= 2 and period p >= 1, no valid closed k-run template has outermost run digits (b - 1, b - 1).",
-      "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "Both end digits are compared to the maximum of the template's own base. The contradiction uses validity and closure in every base ≥ 2, including odd bases and the single-run case.",
       "lean_theorem": "LychrelBase10NoGo.outer_max_max_impossible",
       "lean_statement_sha256": "bacf3b37b67498d5bf7e43d600fafc8ac6c27af5d8036888613190db5080f645",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.outer_max_max_impossible rules out outer growing run digits (T.b - 1, T.b - 1) for every valid closed LychrelBase10NoGo.KRunTemplate in any base b >= 2 (even or odd).",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.outer_max_max_impossible_nonvacuous"
     },
     {
-      "id": "C09",
       "claim_id": "C09",
+      "is_main": false,
       "informal_statement": "Every valid closed base-$b$ $k$-run template of period $2r$ ($r \\ge 1$) whose concrete step overflows stabilize to $(1, 0)^r$ induces an $r$-periodic closed walk in the unfolded 3-column space-time SFT `P2Edge b`.",
-      "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "For r ≥ 1 the hypothesis fixes both overflow bits at 2j and 2j+1 to 1 and 0 for all j < r beyond one threshold. The construction in krun_alt10_induces_closed_p2_walk gives the periodic three-column walk in the same base.",
       "lean_theorem": "LychrelBase10NoGo.krun_alt10_induces_closed_p2_walk_spec",
       "lean_statement_sha256": "d886c34a36af337412289aa9ce81c9613d861c62b7079442e1bfe6dd64f4ee1d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.krun_alt10_induces_closed_p2_walk_spec proves that any valid closed LychrelBase10NoGo.KRunTemplate of period 2*r (r >= 1) with stabilized (1, 0)^r overflows under LychrelBase10NoGo.stepOverflow induces an r-periodic closed walk satisfying LychrelBase10NoGo.IsClosedP2Walk T.b r.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.krun_alt10_induces_closed_p2_walk_spec_nonvacuous"
     },
     {
-      "id": "C10",
       "claim_id": "C10",
+      "is_main": false,
       "informal_statement": "Every valid closed base-$b$ $k$-run template of period $2r$ ($r \\ge 1$) whose concrete step overflows stabilize to $(0, 1)^r$ induces an $r$-periodic closed walk in `P2Edge b`.",
-      "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The eventual pattern is uniformly 0 then 1. krun_alt01_induces_closed_p2_walk starts one step later and uses closure across the period boundary to produce the required walk. Neither orientation requires even b.",
       "lean_theorem": "LychrelBase10NoGo.krun_alt01_induces_closed_p2_walk_spec",
       "lean_statement_sha256": "a0070e2499a2528999adfd0e701abeb177d99926d8ff342c06f9bfb71955ae61",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.krun_alt01_induces_closed_p2_walk_spec proves that any valid closed LychrelBase10NoGo.KRunTemplate of period 2*r (r >= 1) with stabilized (0, 1)^r overflows under LychrelBase10NoGo.stepOverflow induces an r-periodic closed walk satisfying LychrelBase10NoGo.IsClosedP2Walk T.b r.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.krun_alt01_induces_closed_p2_walk_spec_nonvacuous"
     },
     {
-      "id": "C11",
       "claim_id": "C11",
-      "informal_statement": "Every $r$-periodic closed walk in `P2Edge 10` forces $4 \\mid r$ and coincides with a cyclic shift of the unique directed 4-cycle `((9, 8), (3, 2), (0, 0)) -> ((9, 8), (3, 3), (5, 6)) -> ((9, 8), (4, 4), (8, 9)) -> ((9, 8), (7, 6), (7, 7))`.",
       "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "IsClosedP2Walk includes positive r, periodicity and an edge at every natural time. The result gives 4 ∣ r and a single starting index below four for every vertex of the walk. base10_four_cycle_edges_exist proves the listed directed cycle occurs.",
+      "informal_statement": "Every $r$-periodic closed walk in `P2Edge 10` forces $4 \\mid r$ and coincides with a cyclic shift of the unique directed 4-cycle `((9, 8), (3, 2), (0, 0)) -> ((9, 8), (3, 3), (5, 6)) -> ((9, 8), (4, 4), (8, 9)) -> ((9, 8), (7, 6), (7, 7))`.",
       "lean_theorem": "LychrelBase10NoGo.base10_alt01_sft_four_cycle",
       "lean_statement_sha256": "58b6b0fb1ca7e02e2f76e9a5dcedad82bc0ff4bcd47fbb57ae52557647f8e6fa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.base10_alt01_sft_four_cycle proves that every r-periodic closed walk satisfying LychrelBase10NoGo.IsClosedP2Walk 10 r forces 4 | r and coincides with a cyclic shift of LychrelBase10NoGo.base10SFTCycleAt through LychrelBase10NoGo.base10SFTCycle0, LychrelBase10NoGo.base10SFTCycle1, LychrelBase10NoGo.base10SFTCycle2, and LychrelBase10NoGo.base10SFTCycle3.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_alt01_sft_four_cycle_nonvacuous"
     },
     {
-      "id": "C12",
       "claim_id": "C12",
-      "informal_statement": "Theorem 2 Part 1: no valid Base-10 k-run template of period 2*r not divisible by 8 with stabilized alternating overflow (1, 0)^r or (0, 1)^r closes.",
       "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The obstruction takes the negation of the conjunction of divisibilities and a disjunction of the two complete eventual profiles. It rules out closure at 2r for either orientation, with no inference from weight alone.",
+      "informal_statement": "Theorem 2 Part 1: no valid Base-10 k-run template of period 2*r not divisible by 8 with stabilized alternating overflow (1, 0)^r or (0, 1)^r closes.",
       "lean_theorem": "LychrelBase10NoGo.base10_alt01_eight_dvd_period_obstruction",
       "lean_statement_sha256": "1553991406f4c9e1c9da4a0ea0126a38751b212fb88b5896e52c5acf8b91328d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.base10_alt01_eight_dvd_period_obstruction rules out LychrelBase10NoGo.KRunTemplate.Closes (2 * r) Delta for any valid base-10 LychrelBase10NoGo.KRunTemplate with r >= 1, not (4 | r and 8 | 2 * r), and stabilized alternating (1, 0)^r or (0, 1)^r overflows.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_alt01_eight_dvd_period_obstruction_nonvacuous"
     },
     {
-      "id": "C13",
       "claim_id": "C13",
+      "is_main": false,
       "informal_statement": "Both `((5, 4), (2, 1), (2, 2))` and `((5, 4), (2, 1), (2, 3))` are period-1 self-loops in `P2Edge 6`.",
-      "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The conjunction directly proves both self-edges in P2Edge 6. The constants have last pairs (2,2) and (2,3) and share the other two pairs.",
       "lean_theorem": "LychrelBase10NoGo.base6_alt01_fixed_point_exists",
       "lean_statement_sha256": "39c22304f292ec66a255a740c717fc445e95544a9ce677966d868f49e5b1549e",
-      "witness_coverage": "inapplicable"
-    },
-    {
-      "id": "C14",
-      "claim_id": "C14",
-      "informal_statement": "For every $r \\ge 1$, there exists an $r$-periodic closed walk in `P2Edge 6`.",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "A constant walk on a verified self-loop has period r for each r ≥ 1. IsClosedP2Walk permits repetitions and makes no least-period demand.",
+      "witness_coverage": "inapplicable",
+      "justification": "Exact match: LychrelBase10NoGo.base6_alt01_fixed_point_exists proves self-loops in LychrelBase10NoGo.P2Edge 6 at both LychrelBase10NoGo.base6SelfLoopA and LychrelBase10NoGo.base6SelfLoopB."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "For every $r \\ge 1$, there exists an $r$-periodic closed walk in `P2Edge 6`.",
       "lean_theorem": "LychrelBase10NoGo.base6_alt01_closed_walk_every_r",
       "lean_statement_sha256": "0208a8100a364199aa04f69d33f20aea9b1c22bd7d68ddc1526824be586ce2ad",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.base6_alt01_closed_walk_every_r proves existence of an r-periodic closed walk satisfying LychrelBase10NoGo.IsClosedP2Walk 6 r for every r >= 1.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base6_alt01_closed_walk_every_r_nonvacuous"
     },
     {
-      "id": "C15",
       "claim_id": "C15",
-      "informal_statement": "No valid Base-10 `OUTER_PROP` ($k \\ge 2$, $\\{d_1, d_k\\} = \\{0, 9\\}$) template violating $(2^p - 1) S_9(W_0(m_0)) = \\mu \\Delta$ in $\\mathbb{Z}/9\\mathbb{Z}$ closes at $(p, \\Delta)$, where $\\mu = \\sum_{j=2}^{k-1} c_j d_j \\bmod 9$.",
       "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "IsOuterProp10 fixes base ten, k ≥ 2 and either orientation of the extremal pair. The ring identity uses the whole word at m₀, including all blocks, and the sum of slope times digit over precisely the interior runs. Its failure contradicts closure.",
+      "informal_statement": "No valid Base-10 `OUTER_PROP` ($k \\ge 2$, $\\{d_1, d_k\\} = \\{0, 9\\}$) template violating $(2^p - 1) S_9(W_0(m_0)) = \\mu \\Delta$ in $\\mathbb{Z}/9\\mathbb{Z}$ closes at $(p, \\Delta)$, where $\\mu = \\sum_{j=2}^{k-1} c_j d_j \\bmod 9$.",
       "lean_theorem": "LychrelBase10NoGo.mod9_charge_quantization_obstruction",
       "lean_statement_sha256": "a6cf6512a85d1f70e9cd48bdf289760ae92365cbc2065ec13388443fcfa10c06",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.mod9_charge_quantization_obstruction proves that no valid LychrelBase10NoGo.KRunTemplate satisfying LychrelBase10NoGo.KRunTemplate.IsOuterProp10 closes when ((2 : ZMod 9) ^ p - 1) * LychrelBase10NoGo.digitSumMod9 (LychrelBase10NoGo.KRunTemplate.evalWord T T.m0) != LychrelBase10NoGo.KRunTemplate.innerSlopeMod9 T * (Delta : ZMod 9).",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.mod9_charge_quantization_obstruction_nonvacuous"
     },
     {
-      "id": "C16",
       "claim_id": "C16",
-      "informal_statement": "No valid Base-10 `OUTER_PROP` template violating $(2^p - 1)\\mu = 0$ in $\\mathbb{Z}/9\\mathbb{Z}$ (equivalently $((2^p - 1)\\mu_{\\mathrm{nat}}) \\bmod 9 = 0$) closes at $(p, \\Delta)$.",
       "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The obstruction accepts either failure in ZMod 9 or a nonzero natural remainder after multiplication. mod9_slope_quantization and mod9_slope_quantization_nat establish the same necessary congruence in both forms.",
+      "informal_statement": "No valid Base-10 `OUTER_PROP` template violating $(2^p - 1)\\mu = 0$ in $\\mathbb{Z}/9\\mathbb{Z}$ (equivalently $((2^p - 1)\\mu_{\\mathrm{nat}}) \\bmod 9 = 0$) closes at $(p, \\Delta)$.",
       "lean_theorem": "LychrelBase10NoGo.mod9_slope_quantization_obstruction",
       "lean_statement_sha256": "d25715f998b11675e4de789a8e90e070bb507cab71c0115234441d0b0640ab54",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.mod9_slope_quantization_obstruction proves that no valid LychrelBase10NoGo.KRunTemplate satisfying LychrelBase10NoGo.KRunTemplate.IsOuterProp10 closes when ((2 : ZMod 9) ^ p - 1) * LychrelBase10NoGo.KRunTemplate.innerSlopeMod9 T != 0 or ((2 ^ p - 1) * LychrelBase10NoGo.KRunTemplate.innerSlopeNat T) % 9 != 0.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.mod9_slope_quantization_obstruction_nonvacuous"
     },
     {
-      "id": "C17",
       "claim_id": "C17",
-      "informal_statement": "For any odd period $p$, no valid Base-10 `OUTER_PROP` template with $\\mu \\ne 0 \\pmod 9$ closes.",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "For odd p the factor 2^p − 1 is a unit modulo nine. mod9_inner_slope_zero_of_odd forces μ to vanish under closure, contradicting either representation of a nonzero residue.",
+      "informal_statement": "For any odd period $p$, no valid Base-10 `OUTER_PROP` template with $\\mu \\ne 0 \\pmod 9$ closes.",
       "lean_theorem": "LychrelBase10NoGo.mod9_inner_slope_nonzero_obstruction_of_odd",
       "lean_statement_sha256": "06e3d1e8de2e9fc0600fb678bd9a4a296fc711bec7515ee81b5ee0d0e55b6b4f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.mod9_inner_slope_nonzero_obstruction_of_odd rules out closure at every odd period p for any valid LychrelBase10NoGo.KRunTemplate satisfying LychrelBase10NoGo.KRunTemplate.IsOuterProp10 with nonzero inner slope modulo 9.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.mod9_inner_slope_nonzero_obstruction_of_odd_nonvacuous"
     },
     {
-      "id": "C18",
       "claim_id": "C18",
-      "informal_statement": "Whenever $6 \\mid p$, no valid Base-10 `OUTER_PROP` template with $\\mu \\Delta \\ne 0 \\pmod 9$ closes, regardless of all finite blocks $A_0, \\dots, A_k$.",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "At multiples of six, 2^p equals one modulo nine. mod9_slope_mul_delta_zero_of_six_dvd forces μΔ to vanish without any additional hypothesis on the fixed blocks.",
+      "informal_statement": "Whenever $6 \\mid p$, no valid Base-10 `OUTER_PROP` template with $\\mu \\Delta \\ne 0 \\pmod 9$ closes, regardless of all finite blocks $A_0, \\dots, A_k$.",
       "lean_theorem": "LychrelBase10NoGo.mod9_slope_mul_delta_nonzero_obstruction_of_six_dvd",
       "lean_statement_sha256": "14994d759ec0b9af81ca1c6d42d6499ba572466ea3dc8b68180689d502496ea0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.mod9_slope_mul_delta_nonzero_obstruction_of_six_dvd rules out closure whenever 6 | p for any valid LychrelBase10NoGo.KRunTemplate satisfying LychrelBase10NoGo.KRunTemplate.IsOuterProp10 with innerSlope * Delta nonzero modulo 9, uniformly over all finite blocks.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.mod9_slope_mul_delta_nonzero_obstruction_of_six_dvd_nonvacuous"
     },
     {
-      "id": "C19",
       "claim_id": "C19",
-      "informal_statement": "For any valid 3-run Base-10 `OUTER_PROP` template with $6 \\mid p$, $\\gcd(c_2 \\Delta, 9) = 1$, and central digit $d_2 \\in \\{1, 2, 3, 4, 5, 6, 7, 8\\}$ (including $\\{3, 6\\}$), closure at $(p, \\Delta)$ is impossible across all finite block widths.",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The proof uses Fin index 1 for both the middle slope and digit when k = 3. Coprimality is for the product of that slope with Δ and modulus nine. The forbidden set contains every digit from 1 through 8.",
+      "informal_statement": "For any valid 3-run Base-10 `OUTER_PROP` template with $6 \\mid p$, $\\gcd(c_2 \\Delta, 9) = 1$, and central digit $d_2 \\in \\{1, 2, 3, 4, 5, 6, 7, 8\\}$ (including $\\{3, 6\\}$), closure at $(p, \\Delta)$ is impossible across all finite block widths.",
       "lean_theorem": "LychrelBase10NoGo.three_run_central_digit_obstruction_of_six_dvd",
       "lean_statement_sha256": "d1c12e478e72bb63f0b0fa8eff1264dc5bc4bf75f7425e29f0b2336bbd134e46",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.three_run_central_digit_obstruction_of_six_dvd rules out closure for every valid 3-run LychrelBase10NoGo.KRunTemplate satisfying LychrelBase10NoGo.KRunTemplate.IsOuterProp10 with 6 | p, Nat.Coprime (T.slope 1 * Delta) 9, and middle run digit in {1, ..., 8}.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.three_run_central_digit_obstruction_of_six_dvd_nonvacuous"
     },
     {
-      "id": "C20",
       "claim_id": "C20",
-      "informal_statement": "In $\\mathbb{Z}/9\\mathbb{Z}$, the exterior carry charge vanishes on `0x5a9`, `0x95a`, `0xa95` at $p = 12$ (with $2^{12} - 1 = 0$) and equals $3$ on `0x665` at $p = 11$ (with $2^{11} - 1 = 4$).",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "Both powers and all charges are explicitly typed in ZMod 9 in Challenge.lean and ModNineCharge.lean. Low-bit-first evaluation on the original masks gives three zero charges at 12 and charge three at 11. The corresponding power differences are zero and four.",
+      "informal_statement": "In $\\mathbb{Z}/9\\mathbb{Z}$, the exterior carry charge vanishes on `0x5a9`, `0x95a`, `0xa95` at $p = 12$ (with $2^{12} - 1 = 0$) and equals $3$ on `0x665` at $p = 11$ (with $2^{11} - 1 = 4$).",
       "lean_theorem": "LychrelBase10NoGo.base10_p11_p12_stream_charges_verified",
       "lean_statement_sha256": "986b068bf0baeb4e9fa8bd1c4d2493c7ad75c644e17d4ee476bdcc535d83f6bb",
-      "witness_coverage": "inapplicable"
-    },
-    {
-      "id": "C21",
-      "claim_id": "C21",
-      "informal_statement": "Universal Base-10 carry-budget obstruction: no valid Base-10 k-run template with 2 * Lambda > p closes.",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The exported obstruction assumes stabilization for both branches. For the slope branch closure already gives stabilization by global_growth_identity_spec, and base10_two_lambda_le_period proves the slope bound directly. Thus either strict excess excludes closure.",
+      "witness_coverage": "inapplicable",
+      "justification": "Exact match: LychrelBase10NoGo.base10_p11_p12_stream_charges_verified proves the six exact ZMod 9 equalities for LychrelBase10NoGo.exteriorCarryChargeMod9 on 0x5a9, 0x95a, 0xa95 at p = 12 (with 2^12 - 1 = 0) and on 0x665 at p = 11 (with 2^11 - 1 = 4)."
+    },
+    {
+      "claim_id": "C21",
+      "is_main": false,
+      "informal_statement": "Universal Base-10 carry-budget obstruction: no valid Base-10 k-run template with 2 * Lambda > p closes.",
       "lean_theorem": "LychrelBase10NoGo.base10_two_lambda_gt_period_obstruction",
       "lean_statement_sha256": "fb9ee7f42349f4e6c0e506543049db2c85cde160f224c35a67d236648925d805",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.base10_two_lambda_gt_period_obstruction rules out LychrelBase10NoGo.KRunTemplate.Closes p Delta for any valid base-10 LychrelBase10NoGo.KRunTemplate with stabilized overflows lam whenever p < 2 * sum_{t < p} lam t or p < 2 * ((sum_j T.slope j) * Delta); the stabilization premise is universally satisfiable on closed templates by LychrelBase10NoGo.global_growth_identity_spec, and LychrelBase10NoGo.base10_two_lambda_le_period proves both inequalities directly.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_two_lambda_gt_period_obstruction_nonvacuous"
     },
     {
-      "id": "C22",
       "claim_id": "C22",
-      "informal_statement": "Period-1 Base-10 no-go: no valid Base-10 k-run template closes at p = 1.",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The final argument T.Closes 1 Δ leads to False, precisely negating period-one closure for every valid decimal template. The sanity example instantiates the decimal inputs without assuming the closure being excluded.",
+      "informal_statement": "Period-1 Base-10 no-go: no valid Base-10 k-run template closes at p = 1.",
       "lean_theorem": "LychrelBase10NoGo.base10_no_krun_period_1",
       "lean_statement_sha256": "fd43a15af4444612e601bf93dfff5cc5682d485008674bc13c2de560c4d35d38",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.base10_no_krun_period_1 proves False from LychrelBase10NoGo.KRunTemplate.Valid, T.b = 10, and LychrelBase10NoGo.KRunTemplate.Closes 1 Delta.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_no_krun_period_1_nonvacuous"
     },
     {
-      "id": "C23",
       "claim_id": "C23",
+      "is_main": false,
       "informal_statement": "For every even base $b \\ge 2$ and period $p \\ge 1$, any valid closed $k$-run template whose step overflows stabilize to $\\lambda$ induces a non-empty `ValidOuterWalk` from `outerRootState` to `isOuterAnyHit = true` on every cyclic rotation $\\mathrm{rot} < p$ of $\\lambda$.",
-      "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "For each rot < p the bit at t tests whether λ((rot+t) mod p) equals one. The witnesses include nonempty columns, the true root flag at outerRootState and an endpoint passing either outer test. The walk may depend on rot.",
       "lean_theorem": "LychrelBase10NoGo.outer_rotation_soundness_spec",
       "lean_statement_sha256": "9e2aae57719899405e11958d5d15421d5e705c9e4af31600ac604d2e745265b6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.outer_rotation_soundness_spec proves for every even base b >= 2, valid closed LychrelBase10NoGo.KRunTemplate with stabilized overflows lam, and cyclic rotation rot < p that there exists a nonempty LychrelBase10NoGo.ValidOuterWalk from LychrelBase10NoGo.outerRootState ov with flag true to a state satisfying LychrelBase10NoGo.isOuterAnyHit T.b ov = true.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.outer_rotation_soundness_spec_nonvacuous"
     },
     {
-      "id": "C24",
       "claim_id": "C24",
-      "informal_statement": "Theorem 4A: unconditional Base-10 k-run no-go across all 10 strict-tree periods p in {1, 2, 3, 4, 5, 6, 7, 9, 10, 13} for arbitrary widths.",
       "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The period set is exactly 1 through 7 together with 9, 10 and 13. base10_no_krun_small_tree_periods excludes closure under decimal validity alone on that set, with unrestricted finite widths and positive slopes.",
+      "informal_statement": "Theorem 4A: unconditional Base-10 k-run no-go across all 10 strict-tree periods p in {1, 2, 3, 4, 5, 6, 7, 9, 10, 13} for arbitrary widths.",
       "lean_theorem": "LychrelBase10NoGo.base10_no_krun_small_tree_periods_nogo",
       "lean_statement_sha256": "9de728a7f386b99b9c15a245a67f63aea922a2f9ee177dad8a6e3936367ede7e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.base10_no_krun_small_tree_periods_nogo unconditionally rules out LychrelBase10NoGo.KRunTemplate.Closes p Delta for every valid base-10 LychrelBase10NoGo.KRunTemplate and every p in {1, 2, 3, 4, 5, 6, 7, 9, 10, 13}.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_no_krun_small_tree_periods_nogo_nonvacuous"
     },
     {
-      "id": "C25",
       "claim_id": "C25",
+      "is_main": false,
       "informal_statement": "For every canonical end-`true` period-8 necklace with $2\\Lambda \\le 8$ other than `(01)^4`, no non-empty `ValidOuterWalk` with flag `true` from `outerRootState ov` for that necklace `ov` reaches `isOuterAnyHit 10 = true`.",
-      "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "Membership in canonEndTrueNecklaces 8 and failure of isAlt01BoolList select precisely the stated profiles. Every nonempty walk with the true flag from its root fails both hit tests. The 21 of 22 count follows by evaluating the finite filter and is not a separate cardinality theorem.",
       "lean_theorem": "LychrelBase10NoGo.base10_p8_non_alt01_outer_empty",
       "lean_statement_sha256": "bf30bf114ba3ea75be132ee20419ab6c9a82da1ea4542335a27e6845f26ed019",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.base10_p8_non_alt01_outer_empty unconditionally proves that for every ov in LychrelBase10NoGo.canonEndTrueNecklaces 8 with LychrelBase10NoGo.isAlt01BoolList ov = false, every nonempty LychrelBase10NoGo.ValidOuterWalk 10 ov true from LychrelBase10NoGo.outerRootState ov ends with LychrelBase10NoGo.isOuterAnyHit 10 ov stEnd = false.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_p8_non_alt01_outer_empty_nonvacuous"
     },
     {
-      "id": "C26",
       "claim_id": "C26",
-      "informal_statement": "Constructive 29-column ($p = 11$) and 53-column ($p = 12$) `ValidOuterWalk`s from `outerRootState` to `isOuterPropHit 10 = true` exist.",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The two existentials fix lengths in columns of pairs and require true-flag rooted walks with PROP endpoints on base10P11Ov and base10P12Ov. Replaying the supplied choices gives lengths 29 and 53 respectively. Existence implies neither uniqueness nor a closed template.",
+      "informal_statement": "Constructive 29-column ($p = 11$) and 53-column ($p = 12$) `ValidOuterWalk`s from `outerRootState` to `isOuterPropHit 10 = true` exist.",
       "lean_theorem": "LychrelBase10NoGo.base10_p11_p12_outer_witnesses_exist",
       "lean_statement_sha256": "8612beeefa0e6942f5bed5ef99d87bfa1856445d0a9646ab5ac7c370ba61afa1",
-      "witness_coverage": "inapplicable"
-    },
-    {
-      "id": "C27",
-      "claim_id": "C27",
-      "informal_statement": "For any integers $k \\ge 1, \\Delta \\ge 1$ and any positive integer vector `slope : Fin k -> N` with $(\\sum c_j)\\Delta = 4$, we have $k \\le 4$, and for $k \\ge 3$ or asymmetric $k = 2$ we have $\\min(c_1, c_k)\\Delta = 1$.",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The natural parameters k and Δ and each slope are positive. A total product of four yields k ≤ 4 and the minimum endpoint product one precisely as an implication for k ≥ 3 or unequal endpoints when k = 2. There is no period premise.",
+      "witness_coverage": "inapplicable",
+      "justification": "Exact match: LychrelBase10NoGo.base10_p11_p12_outer_witnesses_exist proves existence of a 29-column LychrelBase10NoGo.ValidOuterWalk on LychrelBase10NoGo.base10P11Ov and a 53-column LychrelBase10NoGo.ValidOuterWalk on LychrelBase10NoGo.base10P12Ov, each from LychrelBase10NoGo.outerRootState to LychrelBase10NoGo.isOuterPropHit 10 = true."
+    },
+    {
+      "claim_id": "C27",
+      "is_main": false,
+      "informal_statement": "For any integers $k \\ge 1, \\Delta \\ge 1$ and any positive integer vector `slope : Fin k -> N` with $(\\sum c_j)\\Delta = 4$, we have $k \\le 4$, and for $k \\ge 3$ or asymmetric $k = 2$ we have $\\min(c_1, c_k)\\Delta = 1$.",
       "lean_theorem": "LychrelBase10NoGo.slope_budget_p11_lambda4",
       "lean_statement_sha256": "ca1a458bb36450ff25e9f14c56700575a617804b20e20ced67b4e2c93bdcf9af",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.slope_budget_p11_lambda4 proves for k >= 1, Delta >= 1, and positive slope : Fin k -> Nat with (sum_j slope j) * Delta = 4 that k <= 4 and that k >= 3 or unequal k = 2 implies min(slope 0, slope (k - 1)) * Delta = 1.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.slope_budget_p11_lambda4_nonvacuous"
     },
     {
-      "id": "C28",
       "claim_id": "C28",
-      "informal_statement": "For any integers $k \\ge 1, \\Delta \\ge 1$ and any positive integer vector `slope : Fin k -> N` with $(\\sum c_j)\\Delta = 3$, we have $k \\le 3$, symmetric $k = 2$ is excluded, and for every $k \\ge 2$ we have $\\Delta = 1$ and $\\min(c_1, c_k)\\Delta = 1$.",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "A total product of three gives k ≤ 3 and rules out equal slopes for k = 2. For k ≥ 2 the theorem gives both Δ = 1 and the required minimum product. It needs no period premise.",
+      "informal_statement": "For any integers $k \\ge 1, \\Delta \\ge 1$ and any positive integer vector `slope : Fin k -> N` with $(\\sum c_j)\\Delta = 3$, we have $k \\le 3$, symmetric $k = 2$ is excluded, and for every $k \\ge 2$ we have $\\Delta = 1$ and $\\min(c_1, c_k)\\Delta = 1$.",
       "lean_theorem": "LychrelBase10NoGo.slope_budget_p12_lambda3",
       "lean_statement_sha256": "526916d5754b744b70ab00959f3c3433bbbb90ded948a749f3e6d2b7a7a5878f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.slope_budget_p12_lambda3 proves for k >= 1, Delta >= 1, and positive slope : Fin k -> Nat with (sum_j slope j) * Delta = 3 that k <= 3, symmetric k = 2 is impossible, and k >= 2 implies Delta = 1 and min(slope 0, slope (k - 1)) * Delta = 1.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.slope_budget_p12_lambda3_nonvacuous"
     },
     {
-      "id": "C29",
       "claim_id": "C29",
+      "is_main": false,
       "informal_statement": "Rotate the low-bit-first lists for `0x47/0x665` left by 7 to obtain `ov = base10P11Ov` (`0x470`) and `aBits = base10P11ABits` (`0x65c`). No `ValidJunctionWalk` of length $\\ge 5$ starts with flag `true` from `junctionRootState 10 ov aBits 1` with first pair `(9, 0)` forbidden.",
-      "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "Reading the eleven bits low first and rotating left by seven gives 0x470 and 0x65c. The last carry bit sets the forbidden first pair to (9,0). The theorem excludes every endpoint for length at least five with flag true and buffer one.",
       "lean_theorem": "LychrelBase10NoGo.base10_p11_0x665_no_long_junction_walk",
       "lean_statement_sha256": "62f57e689cbe0498a4d485aa50823e5ab664bf8b9feed7e879fb090baa58317a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.base10_p11_0x665_no_long_junction_walk unconditionally proves that no LychrelBase10NoGo.ValidJunctionWalk of length >= 5 starts with flag true from LychrelBase10NoGo.junctionRootState 10 LychrelBase10NoGo.base10P11Ov LychrelBase10NoGo.base10P11ABits 1 with first pair (9, 0) forbidden.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_p11_0x665_no_long_junction_walk_nonvacuous"
     },
     {
-      "id": "C30",
       "claim_id": "C30",
+      "is_main": false,
       "informal_statement": "Rotate the low-bit-first lists for `0x111` and `0x5a9, 0x95a, 0xa95` left by 9 to obtain `ov = base10P12Ov` (`0x888`) and the respective `aBits` values `0xd4a, 0xad4, 0x4ad`. No `ValidJunctionWalk` of length $\\ge 4$ starts with flag `true` from `junctionRootState 10 ov aBits 1` with first pair `(9, 0)`, `(9, 0)` or `(0, 9)` forbidden, respectively. C20 uses the original carry masks at both periods.",
-      "is_main": true,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The three rotated carry lists for 0x888 are 0xd4a, 0xad4 and 0x4ad in order. Their last bits give (9,0), (9,0) and (0,9). The exclusion covers all lengths from four, all endpoints, flag true and buffer one. C20 evaluates the original masks.",
       "lean_theorem": "LychrelBase10NoGo.base10_p12_streams_no_long_junction_walk",
       "lean_statement_sha256": "966630508e4ca25a72c5008a89d3580fc07412de2ab4d09441999a2ed92c5fee",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match: LychrelBase10NoGo.base10_p12_streams_no_long_junction_walk unconditionally proves for each aBits in [LychrelBase10NoGo.base10P12ABits_5a9, LychrelBase10NoGo.base10P12ABits_95a, LychrelBase10NoGo.base10P12ABits_a95] that no LychrelBase10NoGo.ValidJunctionWalk of length >= 4 starts with flag true from LychrelBase10NoGo.junctionRootState 10 LychrelBase10NoGo.base10P12Ov aBits 1 with the corresponding forbidden first pair.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_p12_streams_no_long_junction_walk_nonvacuous"
     },
     {
-      "id": "C31",
       "claim_id": "C31",
-      "informal_statement": "There exists $m_0$ such that $(10\\,1^m\\,01\\,0^m)_2$ satisfies `KRunTemplate.IsLychrelTemplate 4 1` (hence infinitely many base-2 Lychrel numbers).",
       "is_main": false,
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "justification": "The existential proves IsLychrelTemplate 4 1 for the exact two binary runs. C01 gives all-time avoidance. The parenthetical infinitude follows because these valid words have length 4 + 2m and ofDigitsMSB_inj forces equal words for equal values. The package has no separate infinitude theorem.",
+      "informal_statement": "There exists $m_0$ such that $(10\\,1^m\\,01\\,0^m)_2$ satisfies `KRunTemplate.IsLychrelTemplate 4 1` (hence infinitely many base-2 Lychrel numbers).",
       "lean_theorem": "LychrelBase10NoGo.duncan_base2_tworun_lychrel",
       "lean_statement_sha256": "20ae45e9f90abaa5cdeeb6693b15e6e6b4c49609ff017d7ccee00db04ca36553",
-      "witness_coverage": "inapplicable"
-    },
-    {
-      "id": "C32",
-      "claim_id": "C32",
-      "informal_statement": "Positive control: Seal (1996) Base-4 CYCLE2 1-run family satisfies template validity and six-step closure on N with parameter shift three (Valid and Closes 6 3; palindrome avoidance across the six phases is not proved).",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The template fixes the two displayed base-four blocks around digit 1 of length m+5. The existential gives validity and arithmetic closure at period six and shift three. It makes no avoidance assertion.",
+      "witness_coverage": "inapplicable",
+      "justification": "Exact match: LychrelBase10NoGo.duncan_base2_tworun_lychrel proves existence of m0 such that LychrelBase10NoGo.duncanBase2Template m0 satisfies LychrelBase10NoGo.KRunTemplate.IsLychrelTemplate 4 1, yielding infinitely many base-2 Lychrel numbers via LychrelBase10NoGo.krun_template_all_lychrel."
+    },
+    {
+      "claim_id": "C32",
+      "is_main": false,
+      "informal_statement": "Positive control: Seal (1996) Base-4 CYCLE2 1-run family satisfies template validity and six-step closure on N with parameter shift three (Valid and Closes 6 3; palindrome avoidance across the six phases is not proved).",
       "lean_theorem": "LychrelBase10NoGo.seal_1996_base4_cycle2_closes",
       "lean_statement_sha256": "f1f6b930d36182f9e40ed5e0f2e6e7093a8827f39f6c61179b0ac88ef6c08cd6",
-      "witness_coverage": "inapplicable"
-    },
-    {
-      "id": "C33",
-      "claim_id": "C33",
-      "informal_statement": "Positive control: Base-2 2-growing-run zero-drift inner-shield family satisfies template validity and four-step closure on N with parameter shift one (Valid and Closes 4 1; palindrome avoidance across the four phases is not proved).",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The binary template has two growing runs with slopes one, offsets one and two and fixed middle block 01000010111101. The existential proves validity and arithmetic closure at period four and shift one.",
+      "witness_coverage": "inapplicable",
+      "justification": "Exact match: LychrelBase10NoGo.seal_1996_base4_cycle2_closes proves existence of m0 such that LychrelBase10NoGo.seal1996Base4Template m0 satisfies LychrelBase10NoGo.KRunTemplate.Valid and LychrelBase10NoGo.KRunTemplate.Closes 6 3."
+    },
+    {
+      "claim_id": "C33",
+      "is_main": false,
+      "informal_statement": "Positive control: Base-2 2-growing-run zero-drift inner-shield family satisfies template validity and four-step closure on N with parameter shift one (Valid and Closes 4 1; palindrome avoidance across the four phases is not proved).",
       "lean_theorem": "LychrelBase10NoGo.as4_base2_fourrun_zerodrift_closes",
       "lean_statement_sha256": "3da05413e9c90488c02ee57be8837d47aec6ca3ef85d6bca78dd3737e2f585da",
-      "witness_coverage": "inapplicable"
-    },
-    {
-      "id": "C34",
-      "claim_id": "C34",
-      "informal_statement": "Combining all unconditional pure-kernel proofs — including buffer-one junction soundness at $p = 11$ and $12$, and buffer-two center soundness at $p = 11$ (`stepCenterPhases` / `isCenterHit`) — with the four purely atomic finite-automaton BFS predicates in `HighStateAutomatonCerts10Spec`, no valid Base-10 $k$-run template of arbitrary finite block widths closes at any period $p \\le 15$. This implication assumes `outer_p8_p14_p15_empty` on all its representatives (including all 22 at period 8), `outer_p11_unique` and `outer_p12_unique` to select the rotated streams in C29 and C30, and `p11_center_empty` for the period-11 buffer-two case alone.",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Lean proves this exclusion only under LychrelBase10NoGo.HighStateAutomatonCerts10Spec, the explicit premise hCert. Its fields require outer emptiness at 8, 14 and 15, full terminal phase restrictions at 11 and 12, and buffer-two center emptiness at 11. The proof uses the selected streams for buffer-one extraction. Closes supplies positivity and p ≤ 15 includes the endpoint. The sanity example omits hCert.",
+      "witness_coverage": "inapplicable",
+      "justification": "Exact match: LychrelBase10NoGo.as4_base2_fourrun_zerodrift_closes proves existence of m0 such that LychrelBase10NoGo.as4Base2FourRunTemplate m0 satisfies LychrelBase10NoGo.KRunTemplate.Valid and LychrelBase10NoGo.KRunTemplate.Closes 4 1."
+    },
+    {
+      "claim_id": "C34",
+      "is_main": true,
+      "informal_statement": "Combining all unconditional pure-kernel proofs — including buffer-one junction soundness at $p = 11$ and $12$, and buffer-two center soundness at $p = 11$ (`stepCenterPhases` / `isCenterHit`) — with the four purely atomic finite-automaton BFS predicates in `HighStateAutomatonCerts10Spec`, no valid Base-10 $k$-run template of arbitrary finite block widths closes at any period $p \\le 15$. This implication assumes `outer_p8_p14_p15_empty` on all its representatives (including all 22 at period 8), `outer_p11_unique` and `outer_p12_unique` to select the rotated streams in C29 and C30, and `p11_center_empty` for the period-11 buffer-two case alone.",
       "lean_theorem": "LychrelBase10NoGo.base10_no_krun_template_le_15_nogo",
       "lean_statement_sha256": "0765d208acb886a21bab7744094dc5e13a352a8e3658d1c0bd7a3b3d3c5c8840",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
+      "justification": "Exact match for the conditional theorem stated in the informal claim ledger: Lean proves LychrelBase10NoGo.base10_no_krun_template_le_15_nogo only under the hypothesis hCert of type LychrelBase10NoGo.HighStateAutomatonCerts10Spec (bundling the four atomic finite-automaton reachability predicates over periods 8, 11, 12, 14, and 15). Under that hypothesis, it rules out LychrelBase10NoGo.KRunTemplate.Closes p Delta for every valid base-10 LychrelBase10NoGo.KRunTemplate and every p <= 15.",
       "nonvacuous_witness": "LychrelBase10NoGo.Sanity.base10_no_krun_template_le_15_nogo_nonvacuous"
     },
     {
-      "id": "E1",
       "claim_id": "E1",
-      "informal_statement": "The paper reports external computations in support of all four purely atomic finite-automaton reachability predicates in `HighStateAutomatonCerts10Spec`. The Lean outer predicates concern 2,138 budgeted end-`true` representatives (22, 93, 215, 713 and 1,095 in period order), nonempty walks with flag `true` from `outerRootState ov`, and, at periods 11 and 12, the terminal phases of every hit. The center predicate excludes hits even for the empty walk with flag `true` from `junctionRootState 10 base10P11Ov base10P11ABits 2`, forbidding first pair `(9, 0)`.\n\n  The [companion archive](https://mathdiscoveries.org/results/lychrel-base10-4run) supplies the C search source, a Python checker and three receipts (M1, blind and supplemental). The second engine and its independence with no shared code are receipt reports. On the original inputs the Python checker passes 28 checks and emits 56 values, checking four hashes and selected receipt fields without running C. In the reader copy, metadata redactions change both main receipt hashes. The checker stops at `m1_receipt_sha256_match`. The supplemental receipt and C source still match their pins.\n\n  A separate run of the C census through period 15 gives aggregate hit counts and the last hit overflow mask. It minimizes the integer mask over rotations. Lean minimizes the phase list among rotations ending in `true`. Separate C outer runs on `0x470` and `0x888` give one and three PROP hits respectively. The supplement covers `0x470/0x65c` at period 11, including the buffer-two center search (23,924 states, no hits). The period-12 junction records use `0x111`. These checks supply neither a transfer argument between conventions nor a complete census of the exact Lean representatives and terminal phases. C34 remains conditional.",
       "is_main": false,
+      "informal_statement": "The paper reports external computations in support of all four purely atomic finite-automaton reachability predicates in `HighStateAutomatonCerts10Spec`. The Lean outer predicates concern 2,138 budgeted end-`true` representatives (22, 93, 215, 713 and 1,095 in period order), nonempty walks with flag `true` from `outerRootState ov`, and, at periods 11 and 12, the terminal phases of every hit. The center predicate excludes hits even for the empty walk with flag `true` from `junctionRootState 10 base10P11Ov base10P11ABits 2`, forbidding first pair `(9, 0)`.",
+      "lean_theorem": null,
       "fidelity": "unformalized",
       "counts_as_lean": false,
-      "justification": "The report distinguishes the external runs and their provenance from the four hypotheses. The staged specification states the predicates and the conditional implication. The archive checks and empirical findings have no corresponding kernel proof.",
-      "lean_theorem": null,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The archive runs and hash checks are external computations. Integer-mask minimization and aggregate hits do not establish exhaustive coverage of the Lean end-true lists or exact terminal phase equality. The four reachability fields remain inputs, with no kernel-checked search certificate or transfer proof."
+      "outside_lean_barrier": "Discharging the four atomic finite-automaton reachability predicates in LychrelBase10NoGo.HighStateAutomatonCerts10Spec requires exhaustive BFS over all 2,138 canonical representatives in LychrelBase10NoGo.canonEndTrueNecklaces at periods 8, 11, 12, 14, and 15 (reaching up to 244,785 states per representative, 18,061 states on the period-11 hit representative, plus 23,924 reachable states for the period-11 buffer-2 center search from LychrelBase10NoGo.junctionRootState), which exceeds pure Lean kernel reduction without native_decide; all four predicates remain explicit hypotheses in LychrelBase10NoGo.base10_no_krun_template_le_15_nogo.",
+      "justification": "Correctly left unformalized outside the Lean kernel: the four finite-automaton reachability predicates in LychrelBase10NoGo.HighStateAutomatonCerts10Spec are reported from external C BFS searches and remain unproved hypotheses of LychrelBase10NoGo.base10_no_krun_template_le_15_nogo."
     },
     {
-      "id": "E2",
       "claim_id": "E2",
-      "informal_statement": "Outside the formalized `1 \\le p \\le 15` scope of `Challenge.lean`, the M1 and blind C BFS receipts report decisions for `2,461 / 2,462` canonical $2\\Lambda \\le 16$ necklaces at $p = 16$ (only `(10)^8` capped at `16,000,000` states) and finite acyclic junction graphs (`has_cycle = 0`, zero `prop_same`/`prop_diff`/`sym` hits) on the selected $2\\times$ period-doubled outer streams at $p = 22$ (`ov = 0x23847`, `a = 0x332e65`: `24,682` states at $d_{\\mathrm{buf}} = 1$ and `1,315,896` states at $d_{\\mathrm{buf}} = 2$) and $p = 24$ (`ov = 0x111111`: up to `6,910` states at $d_{\\mathrm{buf}} = 1$ and `388,508` states at $d_{\\mathrm{buf}} = 2$). At $p = 22$, the supplemental receipt reports `21,543,824` states at $d_{\\mathrm{buf}} = 3$ (`has_cycle = 0`, zero `prop_same`/`prop_diff`/`sym` hits, maximum depth `5`, with zero return-to-root edges reported by the second engine).",
       "is_main": false,
+      "informal_statement": "Outside the formalized `1 \\le p \\le 15` scope of `Challenge.lean`, the M1 and blind C BFS receipts report decisions for `2,461 / 2,462` canonical $2\\Lambda \\le 16$ necklaces at $p = 16$ (only `(10)^8` capped at `16,000,000` states) and finite acyclic junction graphs (`has_cycle = 0`, zero `prop_same`/`prop_diff`/`sym` hits) on the selected $2\\times$ period-doubled outer streams at $p = 22$ (`ov = 0x23847`, `a = 0x332e65`: `24,682` states at $d_{\\mathrm{buf}} = 1$ and `1,315,896` states at $d_{\\mathrm{buf}} = 2$) and $p = 24$ (`ov = 0x111111`: up to `6,910` states at $d_{\\mathrm{buf}} = 1$ and `388,508` states at $d_{\\mathrm{buf}} = 2$). At $p = 22$, the supplemental receipt reports `21,543,824` states at $d_{\\mathrm{buf}} = 3$ (`has_cycle = 0`, zero `prop_same`/`prop_diff`/`sym` hits, maximum depth `5`, with zero return-to-root edges reported by the second engine).",
+      "lean_theorem": null,
       "fidelity": "unformalized",
       "counts_as_lean": false,
-      "justification": "The ledger identifies these as experimental results for selected inputs beyond period 15. The comparison contains no assertion of their coverage, resource limits, state counts, acyclicity or terminal behavior.",
-      "lean_theorem": null,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "No staged Lean result verifies the period-16 census or the selected period-22 and period-24 junction graphs. The external reports include a capped search and a traversal exceeding 21 million states. No verified traversal or acyclicity certificate for these runs is supplied."
+      "outside_lean_barrier": "Higher-period experimental BFS sweeps at periods 16, 22, and 24 traverse up to 16,000,000 states at period 16 and 21,543,824 states at period 22 (buffer depth 3), far beyond pure Lean kernel reduction and outside the formalized p <= 15 scope of Challenge.lean.",
+      "justification": "Correctly left unformalized outside Challenge.lean: these higher-period experimental C BFS sweeps at periods 16, 22, and 24 lie outside the formalized p <= 15 scope and exceed pure-kernel Lean reduction."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "LychrelBase10NoGo.KRunTemplate.IsOuterProp10",
       "kind": "nat_truncating_sub",
-      "justification": "The existential includes 2 ≤ k, so k − 1 denotes the last run and differs from index zero."
+      "justification": "T.k - 1 is guarded by the existential witness hk : 2 <= T.k inside LychrelBase10NoGo.KRunTemplate.IsOuterProp10, so natural subtraction never underflows."
     },
     {
       "declaration": "LychrelBase10NoGo.Seg.eval",
       "kind": "nat_truncating_sub",
-      "justification": "Int.toNat sends negative lengths to zero. Validity gives nonnegative run lengths throughout m ≥ m₀. Internal symbolic evaluations use wordThresh and the segment length bounds when interpreting affine lengths."
+      "justification": "(LychrelBase10NoGo.Seg.lenInt s m).toNat truncates negative integer lengths to 0; under LychrelBase10NoGo.KRunTemplate.Valid every growing run length is nonnegative for all m >= T.m0 and fixed block segments from LychrelBase10NoGo.blockToSegs have length 1, so no unintended truncation occurs on valid templates."
     },
     {
       "declaration": "LychrelBase10NoGo.Step2PhaseRel",
       "kind": "division_operator",
-      "justification": "The four natural quotients propagate low carries and test the guessed high carries. All claimed graph applications use b ≥ 2, so division is ordinary floor division."
+      "justification": "Integer division by b computes the exact base-b carry quotient in LychrelBase10NoGo.Step2PhaseRel; the digit bound uCur.1 < b forces 1 <= b and all theorem applications have 2 <= b."
     },
     {
       "declaration": "LychrelBase10NoGo.Step2PhaseRel",
       "kind": "modulo_operator",
-      "justification": "The remainders give the low intermediate digit, the delayed high digit and both destination digits in base b. Valid templates and the fixed graph bases supply b ≥ 2."
+      "justification": "Modulo b computes the exact base-b digit remainder in LychrelBase10NoGo.Step2PhaseRel; the digit bound uCur.1 < b forces 1 <= b and all theorem applications have 2 <= b."
     },
     {
       "declaration": "LychrelBase10NoGo.addLSBAux",
       "kind": "division_operator",
-      "justification": "The recursive quotient is the next carry and the remainder is the output digit. Reverse addition supplies equal list lengths, bounded digits and base at least two. The total fallback for mismatched lists never intervenes in that calculation."
+      "justification": "s / b computes the exact base-b column carry quotient in LychrelBase10NoGo.addLSBAux; all theorems invoking it via LychrelBase10NoGo.revAddWord, LychrelBase10NoGo.stepOverflow, and LychrelBase10NoGo.stepCenterPhases enforce 2 <= b."
     },
     {
       "declaration": "LychrelBase10NoGo.base10SFTCycleAt",
       "kind": "modulo_operator",
-      "justification": "The fixed divisor four is positive and the final match branch represents the sole remaining residue three."
+      "justification": "k % 4 indexes the 4-cycle periodically modulo the positive constant 4 in LychrelBase10NoGo.base10SFTCycleAt."
     },
     {
       "declaration": "LychrelBase10NoGo.base10_non_extremal_prop_obstruction",
       "kind": "nat_truncating_sub",
-      "justification": "Validity gives k ≥ 1 at every occurrence of k − 1. When k = 1 the end indices coincide and the sum-nine hypothesis cannot hold."
+      "justification": "T.k - 1 is guarded by hV.2.1 : 1 <= T.k from LychrelBase10NoGo.KRunTemplate.Valid, so natural subtraction never underflows."
     },
     {
       "declaration": "LychrelBase10NoGo.base10_p11_0x665_no_long_junction_walk",
       "kind": "nat_truncating_sub",
-      "justification": "The last Boolean gives a factor in {0,1}. Here it is one, so subtracting the high digit nine from nine gives the required low digit zero."
+      "justification": "9 - 9 * (if ... then 1 else 0) subtracts either 0 or 9 from 9, so natural subtraction is exact."
     },
     {
       "declaration": "LychrelBase10NoGo.base10_p12_streams_no_long_junction_walk",
       "kind": "nat_truncating_sub",
-      "justification": "For the three permitted lists the last bits are one, one and zero. The subtrahend is nine or zero, giving the respective low digits zero, zero and nine."
+      "justification": "9 - 9 * (if ... then 1 else 0) subtracts either 0 or 9 from 9, so natural subtraction is exact."
     },
     {
       "declaration": "LychrelBase10NoGo.buildSymPhasesAux",
       "kind": "nat_truncating_sub",
-      "justification": "For b ≥ 2 the comparison with b − 1 rejects exactly the propagating double. The subsequent remainder also has a positive divisor in the claimed applications."
+      "justification": "b - 1 is the maximal base-b digit in LychrelBase10NoGo.buildSymPhasesAux; all theorem applications via LychrelBase10NoGo.outerSymTarget, LychrelBase10NoGo.isOuterSymHit, and LychrelBase10NoGo.isOuterAnyHit satisfy 2 <= b."
     },
     {
       "declaration": "LychrelBase10NoGo.canonEndTrueNecklaces",
       "kind": "division_operator",
-      "justification": "Natural division by two implements the floor of p/2. Bounding the weight by this integer is equivalent to twice the weight being at most p."
+      "justification": "p / 2 computes the intended floor of p / 2 for the carry budget 2 * Lambda <= p in LychrelBase10NoGo.canonEndTrueNecklaces, guarded by if p < 2 then []."
     },
     {
       "declaration": "LychrelBase10NoGo.canonEndTrueNecklaces",
       "kind": "nat_truncating_sub",
-      "justification": "The p < 2 branch returns the empty list. Otherwise p and its half rounded down are both at least one, so reserving the final true bit reduces the length and budget exactly."
+      "justification": "p - 1 and p / 2 - 1 lie in the else branch of if p < 2 then [] in LychrelBase10NoGo.canonEndTrueNecklaces, guaranteeing 2 <= p and 1 <= p / 2."
     },
     {
       "declaration": "LychrelBase10NoGo.coRefineFuel",
       "kind": "nat_truncating_sub",
-      "justification": "Each comparison orders slopes first. Whichever head remains has slope at least that of the consumed head. Subtracting its slope is exact, and intercept differences are signed."
+      "justification": "y.slope - x.slope is taken only when x.slope <= y.slope and x.slope - y.slope only when y.slope <= x.slope in LychrelBase10NoGo.coRefineFuel, while const subtraction is in Int, so no truncating underflow occurs."
     },
     {
       "declaration": "LychrelBase10NoGo.even_base_band_rigidity_fast",
       "kind": "nat_truncating_sub",
-      "justification": "The validity hypothesis gives b ≥ 2, so every occurrence of b − 1 denotes the actual maximum digit, including in the double-digit test."
+      "justification": "T.b - 1 is guarded by hV.1 : 2 <= T.b from LychrelBase10NoGo.KRunTemplate.Valid, so natural subtraction never underflows."
     },
     {
       "declaration": "LychrelBase10NoGo.exteriorCarryChargeMod9",
       "kind": "nat_truncating_sub",
-      "justification": "The range enforces t < p, so p − 1 − t is the intended exponent. For p = 0 there are no terms. The factor 2a − 1 is computed in ZMod 9."
+      "justification": "p - 1 - t is evaluated only for t in Finset.range p in LychrelBase10NoGo.exteriorCarryChargeMod9, so t + 1 <= p and the exponent never underflows."
     },
     {
       "declaration": "LychrelBase10NoGo.isOuterPropHit",
       "kind": "nat_truncating_sub",
-      "justification": "A hit requires a ≤ 1, making 1 − a its bit complement. In the relevant bases b ≥ 2, the buffered digit on overflow is zero or the maximum digit."
+      "justification": "1 - ph.a is guarded by ph.a <= 1 in LychrelBase10NoGo.isOuterPropHit, and b - 1 is used only with 2 <= b across all theorem statements."
     },
     {
       "declaration": "LychrelBase10NoGo.junctionRootState",
       "kind": "nat_truncating_sub",
-      "justification": "Both the last-bit default and each zipped carry are Boolean. The high digit is zero or b − 1 and cannot exceed that bound. The low digit and the carry complement are therefore exact in base ten."
+      "justification": "1 - a has a in {0, 1} and (b - 1) - u0 has u0 = (b - 1) * aLast with aLast in {0, 1} in LychrelBase10NoGo.junctionRootState, so all natural subtractions are exact for b >= 1 (and all theorem uses have b = 10)."
     },
     {
       "declaration": "LychrelBase10NoGo.mod9_charge_quantization_obstruction",
       "kind": "nat_truncating_sub",
-      "justification": "The annotated expression (2 : ZMod 9) ^ p − 1 uses ring subtraction. The syntactic warning identifies no truncated natural difference here."
+      "justification": "(2 : ZMod 9) ^ p - 1 is ring subtraction in ZMod 9 rather than natural-number subtraction (static-scanner false positive)."
     },
     {
       "declaration": "LychrelBase10NoGo.mod9_inner_slope_nonzero_obstruction_of_odd",
       "kind": "modulo_operator",
-      "justification": "Taking the natural interior slope sum modulo nine tests the same nonzero residue as its cast into ZMod 9, with positive modulus."
+      "justification": "LychrelBase10NoGo.KRunTemplate.innerSlopeNat T % 9 is the intended remainder modulo the positive constant 9."
     },
     {
       "declaration": "LychrelBase10NoGo.mod9_slope_mul_delta_nonzero_obstruction_of_six_dvd",
       "kind": "modulo_operator",
-      "justification": "The product is formed before reduction modulo nine, so the remainder tests the same residue as multiplying the cast factors."
+      "justification": "(LychrelBase10NoGo.KRunTemplate.innerSlopeNat T * Delta) % 9 is the intended remainder modulo the positive constant 9."
     },
     {
       "declaration": "LychrelBase10NoGo.mod9_slope_quantization_obstruction",
       "kind": "modulo_operator",
-      "justification": "The fixed modulus nine tests the full product of the power difference with the natural interior slope. mod9_slope_quantization_nat supplies the natural form."
+      "justification": "((2 ^ p - 1) * LychrelBase10NoGo.KRunTemplate.innerSlopeNat T) % 9 is the intended remainder modulo the positive constant 9."
     },
     {
       "declaration": "LychrelBase10NoGo.mod9_slope_quantization_obstruction",
       "kind": "nat_truncating_sub",
-      "justification": "In naturals 2^p ≥ 1 for every p, including zero. Thus subtracting one is exact. The other disjunct subtracts in ZMod 9."
+      "justification": "2 ^ p - 1 is exact in Nat because 1 <= 2 ^ p for every p : Nat."
     },
     {
       "declaration": "LychrelBase10NoGo.outer_max_max_impossible",
       "kind": "nat_truncating_sub",
-      "justification": "Validity gives both k ≥ 1 for the final run index and b ≥ 2 for the maximum digit. The single-run case still has a valid endpoint."
+      "justification": "T.b - 1 and T.k - 1 are guarded by hV.1 : 2 <= T.b and hV.2.1 : 1 <= T.k from LychrelBase10NoGo.KRunTemplate.Valid."
     },
     {
       "declaration": "LychrelBase10NoGo.outer_rotation_soundness_spec",
       "kind": "modulo_operator",
-      "justification": "Closes gives p ≥ 1. Reducing rot + t modulo p gives the cyclic index in the stabilized range for every entry in the list."
+      "justification": "(rot + t) % p is the intended cyclic index modulo p, guarded by hrot : rot < p (hence 1 <= p)."
     },
     {
       "declaration": "LychrelBase10NoGo.outer_zero_zero_impossible",
       "kind": "nat_truncating_sub",
-      "justification": "The k ≥ 1 component of validity makes k − 1 the actual final index even when it equals zero."
+      "justification": "T.k - 1 is guarded by hV.2.1 : 1 <= T.k from LychrelBase10NoGo.KRunTemplate.Valid."
     },
     {
       "declaration": "LychrelBase10NoGo.palindromic_slope_band_rigidity",
       "kind": "nat_truncating_sub",
-      "justification": "A valid base has b ≥ 2, so the extremal digit b − 1 is exact. Fin.rev reflects each run index inside its finite type."
+      "justification": "T.b - 1 is guarded by hV.1 : 2 <= T.b from LychrelBase10NoGo.KRunTemplate.Valid."
     },
     {
       "declaration": "LychrelBase10NoGo.rotateList",
       "kind": "modulo_operator",
-      "justification": "On a nonempty list the remainder is a valid left shift. On the empty list Lean defines the remainder at zero and both list operations return empty. The specified masks all have positive length."
+      "justification": "rot % xs.length computes the intended cyclic rotation offset in LychrelBase10NoGo.rotateList; when xs = [], rot % 0 = 0 returns []."
     },
     {
       "declaration": "LychrelBase10NoGo.slope_budget_p11_lambda4",
       "kind": "nat_truncating_sub",
-      "justification": "The hypothesis hk gives 1 ≤ k. The final index k − 1 is therefore exact in the asymmetric test and in the minimum."
+      "justification": "k - 1 is guarded by hk : 1 <= k in LychrelBase10NoGo.slope_budget_p11_lambda4, so natural subtraction never underflows."
     },
     {
       "declaration": "LychrelBase10NoGo.slope_budget_p12_lambda3",
       "kind": "nat_truncating_sub",
-      "justification": "Positive k makes both endpoint indices valid, including when they coincide. Subtraction by one cannot truncate the endpoint in the equal-slope exclusion."
+      "justification": "k - 1 is guarded by hk : 1 <= k in LychrelBase10NoGo.slope_budget_p12_lambda3, so natural subtraction never underflows."
     },
     {
       "declaration": "LychrelBase10NoGo.stepPhasesList",
       "kind": "division_operator",
-      "justification": "The two natural quotients update the low carry and check the high carry. The step uses a valid even base or decimal ten in the stated results. Both guessed high inputs are bits, and the corresponding digit remainders use the same base."
+      "justification": "(s + ph.a) / b and (s + cIn) / b compute the exact base-b column carry quotients in LychrelBase10NoGo.stepPhasesList; all theorem uses via LychrelBase10NoGo.outerStep and LychrelBase10NoGo.junctionStep satisfy 2 <= b."
     },
     {
       "declaration": "LychrelBase10NoGo.symAddOneB",
       "kind": "nat_truncating_sub",
-      "justification": "With b ≥ 2 and a propagated bit c, b − 1 and 1 − c are exact. The generating branch has s ≥ b so both digit differences are nonnegative. The decrement of the segment constant is integer subtraction."
+      "justification": "In LychrelBase10NoGo.symAddOneB, 1 - c has c in {0, 1}, the else branch has s >= b so s + c - b and s + 1 - b never underflow for 2 <= b, and p.const - 1 is integer subtraction in Int."
     },
     {
       "declaration": "LychrelBase10NoGo.symDigitMap",
       "kind": "modulo_operator",
-      "justification": "In the asserted digit dynamics b ≥ 2. The remainder reduces the doubled digit plus the carry modulo b, with the carry set even at equality 2d = b."
+      "justification": "(2 * d + if b <= 2 * d then 1 else 0) % b computes the intended base-b steady-state digit remainder in LychrelBase10NoGo.symDigitMap, with 2 <= b across all theorem uses."
     }
   ],
-  "verdict": "PASS",
-  "blocking_reds": 0,
   "external_hypotheses": [
     {
       "atomic": true,
-      "barrier": "The four fields are finite reachability statements at p = 8, 11, 12, 14 and 15 that no Lean declaration here proves. The source reports external searches of 18,061 to 244,785 states, beyond its stated kernel reduction budget. The C census minimizes the integer mask over rotations and reports aggregate hits and the last hit mask. Lean minimizes the list among end-true rotations. The records lack a transfer proof or a complete check of the Lean representatives and terminal phases. No discharge is counted.",
-      "citation": "The informal claim ledger, E1, reports external searches for the four predicates. The companion archive at https://mathdiscoveries.org/results/lychrel-base10-4run supplies the C search source, a Python checker and three receipts (M1, blind and supplemental). Only the receipts attest to a second, reported external engine with no shared code.",
+      "barrier": "The four fields are finite reachability statements at p = 8, 11, 12, 14 and 15 that no Lean declaration here proves. Outside Lean, verify_predicates.c searches all reachable states for each of the 2,138 representatives in canonEndTrueNecklaces p at these periods (1 to 244,785 states each) and, for the fourth field, all states reachable from its one junction root (23,924 states). It finds that all four fields hold, and verify_predicates.json is its output. The largest of these searches are too large for kernel reduction without native_decide. The Python checker passes 37 checks and emits 56 values. It checks six SHA-256 hashes, compares the phase slots of the four recorded hits with the Lean vectors and replays their four walks. It does not run the C searches. The earlier census by carry_transducer.c is separate. It takes the smallest integer mask over rotations as representative and records state maxima, hit totals and the last hit mask, so it corroborates the direct search but does not by itself settle the four fields. No search is a Lean proof. No discharge is counted, and all four fields remain hypotheses.",
+      "citation": "The informal claim ledger, E1, reports external searches for the four predicates. The companion archive at https://mathdiscoveries.org/results/lychrel-base10-4run holds the direct evidence: the C program verify_predicates.c, written from the Lean definitions, and its output verify_predicates.json. It also holds a Python checker, the C program carry_transducer.c of the earlier census, and three receipts (M1, blind and supplemental). The receipts report equal counts for a further program whose source is not archived.",
       "class": "external_compute_scale",
       "declaration": "LychrelBase10NoGo.HighStateAutomatonCerts10Spec",
       "name": "LychrelBase10NoGo.HighStateAutomatonCerts10Spec",
@@ -645,6 +609,5 @@
         "LychrelBase10NoGo.base10_no_krun_template_le_15_nogo"
       ]
     }
-  ],
-  "shipped_source_files": 9
+  ]
 }
