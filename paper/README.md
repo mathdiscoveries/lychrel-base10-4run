@@ -26,7 +26,7 @@ The paper lists these external checks.
 ## How to run
 
 Start Python programs with `python3` from the directory containing the program.
-The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. The `numbers.json` that they gave is the copy here, not the original that Checksums names beside it.
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 The programs in C need a C compiler.
@@ -39,11 +39,13 @@ Read by `compute.py`:
 - `data/blind_receipt.json`: a copy; our names of the working step are taken out; `payload_sha256` in it is that of the original. SHA-256 of the original: `8b64e2ed0f648afc82e6e32fbdb3130f41298bc743cd0ad0bf0a7f18b9fb6775`; of this copy: `0d004e90321ab96be1da3a53e336dbdcc6d82991719ffa56d331bbe05b01c7c6`.
 - `data/dual_blind_supplemental_receipt.json`: the original.
 
-These files belong to the edition 2026-12-30-v9 of the paper.
+These files belong to the edition 2026-12-30-v7 of the paper.
+<!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
+<!-- edition folder 2026-12-30-v9 -->
 
 ## Checksums
 
-`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files that were laid into this folder and its subfolders for the paper, except this `README.md` and `SHA256SUMS` itself. A file here that it does not list comes with the Lean package. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `265831ae4300bbe6afb47ae0f74316501679110d36a03ed7b9e2f4276ef10675`; of this copy: `df18d8efc8f357991e8de046497ff38a8f8c1fe975f21f925e4520e36dc09840`.
-- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
+- `ouropen_emit.py`: internal names in comments and messages are neutral, and where no path is given the output goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
